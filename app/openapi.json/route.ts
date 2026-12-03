@@ -41,13 +41,13 @@ export function GET() {
           description: `Searches and filters ${VERIFIED_SHIPS.length} verified Mekong vessels (reviewed November 2026) and returns specifications, 3/4/7-night USD tariffs, canonical URLs, and 1-click pre-filled quote links.`,
           parameters: [
             { $ref: "#/components/parameters/ApiVersionHeader" },
-            { name: "route", in: "query", required: false, description: "Corridor filter: lower-mekong, upper-mekong, vietnam-cambodia, laos, or all.", schema: { type: "string" } },
+            { name: "route", in: "query", required: false, description: "Corridor filter: lower-mekong, mekong-delta, upper-mekong, vietnam-cambodia, laos, or all.", schema: { type: "string" } },
             { name: "nights", in: "query", required: false, description: "Cruise length in nights for pricing and max_price filtering.", schema: { type: "integer", enum: [3, 4, 7], default: 7 } },
-            { name: "max_price", in: "query", required: false, description: "Maximum verified per-person twin-share USD tariff for the selected nights.", schema: { type: "integer", minimum: 500 } },
+            { name: "max_price", in: "query", required: false, description: "Maximum verified per-person twin-share USD tariff for the selected nights.", schema: { type: "integer", minimum: 150 } },
             { name: "style", in: "query", required: false, description: "Style keyword such as ultra-luxury, luxury, heritage, eco, boutique, expedition, elevator, or saigon-docking.", schema: { type: "string" } },
             { name: "elevator", in: "query", required: false, description: "Filter by onboard passenger elevator availability ('true' or 'false').", schema: { type: "boolean" } },
             { name: "q", in: "query", required: false, description: "Optional free-text search across ship name, operator, inclusions, and features.", schema: { type: "string" } },
-            { name: "limit", in: "query", required: false, description: "Maximum ships to return (1–25, default 20).", schema: { type: "integer", minimum: 1, maximum: 25, default: 20 } },
+            { name: "limit", in: "query", required: false, description: "Maximum ships to return (1–60, default 20).", schema: { type: "integer", minimum: 1, maximum: 60, default: 20 } },
           ],
           responses: {
             "200": {

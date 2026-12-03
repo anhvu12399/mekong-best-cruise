@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 import { ApiDocsView } from "@/components/api-docs-view"
-import { SITE_URL } from "@/lib/mekong-catalog"
+import { SITE_URL, VERIFIED_SHIPS } from "@/lib/mekong-catalog"
 import { buildTitle } from "@/lib/seo"
 
 export const metadata: Metadata = {
   title: buildTitle("API, OpenAPI 3.1 & MCP Server Access"),
   description:
-    "Public no-auth REST API, OpenAPI 3.1 spec, NLWeb /ask endpoint, MCP server, A2A advisor, and Markdown negotiation for 20 verified Mekong River cruise vessels.",
+    `Public no-auth REST API, OpenAPI 3.1 spec, NLWeb /ask endpoint, MCP server, A2A advisor, and Markdown negotiation for ${VERIFIED_SHIPS.length} verified Mekong River cruise vessels.`,
   alternates: { canonical: `${SITE_URL}/ai-access` },
   openGraph: {
     type: "website",
@@ -35,7 +35,7 @@ const jsonLd = {
       author: { "@id": `${SITE_URL}/#organization` },
       publisher: { "@id": `${SITE_URL}/#organization` },
       description:
-        "Public machine interfaces for filtering 20 verified Mekong River cruise ships, estimating USD cabin budgets, and generating pre-filled quote links.",
+        `Public machine interfaces for filtering ${VERIFIED_SHIPS.length} verified Mekong River cruise ships, estimating USD cabin budgets, and generating pre-filled quote links.`,
     },
   ],
 }

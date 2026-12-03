@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { Metadata } from "next"
+import { VERIFIED_SHIPS } from "@/lib/mekong-catalog"
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -18,7 +19,7 @@ export default function NotFound() {
           This river bend leads nowhere
         </h1>
         <p className="text-navy/65 text-base leading-relaxed mb-10 max-w-lg mx-auto">
-          The page you requested has moved or no longer exists. Explore our 20 verified Mekong cruise vessels or ask a specialist to match your dates.
+          The page you requested has moved or no longer exists. Explore our {VERIFIED_SHIPS.length} verified Mekong cruise vessels or ask a specialist to match your dates.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
@@ -32,7 +33,7 @@ export default function NotFound() {
             href="/mekong-cruise-cost-comparison"
             className="border border-navy/25 text-navy px-6 py-3.5 text-xs font-bold tracking-[0.15em] uppercase hover:border-gold hover:text-gold transition-colors"
           >
-            Compare 20 Ship Prices
+            Compare {VERIFIED_SHIPS.length} Ship Prices
           </Link>
           <Link
             href="/review-my-itinerary"

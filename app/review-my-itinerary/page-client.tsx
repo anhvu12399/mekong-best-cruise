@@ -48,6 +48,7 @@ type ShipItem = {
   name: string
   operator: string
   sevenNightFrom: number
+  tariffTag?: string
 }
 
 type FaqItem = { q: string; a: string }
@@ -161,7 +162,7 @@ export default function ReviewItineraryClient({ shipList, faqs, entity }: Props)
 
           {matchedShip && (
             <div className="mb-6 bg-[#FAF9F5] border-l-4 border-gold px-4 py-3 text-sm text-navy">
-              Checking availability &amp; alternatives against <strong>{matchedShip.name}</strong> ({matchedShip.operator}, 7N from US${matchedShip.sevenNightFrom.toLocaleString()} pp).
+              Checking availability &amp; alternatives against <strong>{matchedShip.name}</strong> ({matchedShip.operator}, {matchedShip.tariffTag || "7N"} from US${matchedShip.sevenNightFrom.toLocaleString()} pp).
             </div>
           )}
 
@@ -174,7 +175,7 @@ export default function ReviewItineraryClient({ shipList, faqs, entity }: Props)
                 We will review your ship shortlist and route timing, then send our findings and verified USD cabin options to <strong>{email}</strong> within 24 hours.
               </p>
               <Link href="/mekong-cruise-cost-comparison" className="underline text-sm font-semibold">
-                Browse the 20-ship cost comparison while you wait →
+                Browse the full {shipList.length}-ship cost comparison while you wait →
               </Link>
             </div>
           ) : (
@@ -337,7 +338,7 @@ export default function ReviewItineraryClient({ shipList, faqs, entity }: Props)
             <ul className="space-y-3 text-sm text-navy/80 leading-relaxed">
               <li><strong>Tonle Sap crossing reality:</strong> We check whether your sailing date crosses the lake by ship (Aug–Nov) or requires a 4.5-hour road transfer from Kampong Cham (Dec–Jul).</li>
               <li><strong>Saigon docking port:</strong> We flag which ships dock 1.5–2 hours south in My Tho versus Emerald Harmony docking in central Saigon (District 4).</li>
-              <li><strong>Elevators &amp; stair angles:</strong> We match travelers with mobility needs to vessels with elevators (Victoria Mekong, Scenic Spirit, Viking Saigon, Mekong Jewel, Mekong Navigator).</li>
+              <li><strong>Elevators &amp; stair angles:</strong> We match travelers with mobility needs to vessels with elevators (Victoria Mekong, Scenic Spirit, APT Mekong Serenity, Viking Saigon, Viking Tonle, Mekong Jewel, Mekong Navigator).</li>
               <li><strong>True total cost:</strong> We itemize cabin tariff, port taxes ($65–$120), Cambodia visa ($30–$35 cash), and recommended gratuities ($15–$20/day).</li>
             </ul>
           </div>
@@ -355,7 +356,7 @@ export default function ReviewItineraryClient({ shipList, faqs, entity }: Props)
               <strong className="text-white">{entity.tripAdvisor.rating}/5</strong> across {entity.tripAdvisor.reviewCount} verified TripAdvisor reviews.
             </p>
             <div className="flex flex-wrap gap-4 text-xs text-gold underline underline-offset-4">
-              <Link href="/mekong-cruise-cost-comparison">20-Ship Cost Comparison</Link>
+              <Link href="/mekong-cruise-cost-comparison">{shipList.length}-Ship Cost Comparison</Link>
               <Link href="/travel-ideas/best-mekong-river-cruise-for-seniors">Senior Elevator Guide</Link>
               <Link href="/best-time-to-travel">Water Level Calendar</Link>
             </div>

@@ -31,9 +31,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const { data, hasVerifiedTariff } = found
   const canonicalUrl = `${SITE_URL}/ships/${slug}`
-  const priceSnippet = hasVerifiedTariff
-    ? ` 3N from US$${data.pricing.threeNight.from.toLocaleString("en-US")}, 7N from US$${data.pricing.sevenNight.from.toLocaleString("en-US")} pp.`
-    : ""
+  const isDelta = data.corridor === "mekong-delta"
+  const priceParts: string[] = []
+  if (hasVerifiedTariff) {
+    if (data.pricing.threeNight.from > 0) {
+      priceParts.push(`${isDelta ? "1N" : data.pricingLabels?.[0] || "3N"} from US$${data.pricing.threeNight.from.toLocaleString("en-US")}`)
+    }
+    if (data.pricing.sevenNight.from > 0) {
+      priceParts.push(`${data.pricingLabels?.[2] || "7N"} from US$${data.pricing.sevenNight.from.toLocaleString("en-US")}`)
+    } else if (data.pricing.fourNight.from > 0) {
+      priceParts.push(`${isDelta ? "2N" : data.pricingLabels?.[1] || "4N"} from US$${data.pricing.fourNight.from.toLocaleString("en-US")}`)
+    }
+  }
+  const priceSnippet = priceParts.length ? ` ${priceParts.join(", ")} pp.` : ""
   const description = `${data.name} (${data.operator}) — ${data.stats.cabins} cabins, ${data.stats.guests} guests.${priceSnippet} ${data.tagline}`.slice(0, 160)
 
   return {
@@ -90,41 +100,51 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
     caption: `${data.name} — Luxury Mekong River Cruise vessel and suites`,
   }))
 
-  const verifiedOffers = hasVerifiedTariff
-    ? {
-        "@type": "AggregateOffer",
-        lowPrice: data.pricing.threeNight.from,
-        highPrice: data.pricing.sevenNight.from,
-        offerCount: 3,
-        priceCurrency: "USD",
-        priceValidUntil: "2027-12-31",
-        availability: "https://schema.org/InStock",
-        url: canonicalUrl,
-        offers: [
-          {
-            "@type": "Offer",
-            name: `${data.name} — 3-Night ${data.pricing.threeNight.route}`,
-            price: data.pricing.threeNight.from,
-            priceCurrency: "USD",
-            url: `${SITE_URL}/plan-your-journey?ship=${data.slug}&nights=3`,
-          },
-          {
-            "@type": "Offer",
-            name: `${data.name} — 4-Night ${data.pricing.fourNight.route}`,
-            price: data.pricing.fourNight.from,
-            priceCurrency: "USD",
-            url: `${SITE_URL}/plan-your-journey?ship=${data.slug}&nights=4`,
-          },
-          {
-            "@type": "Offer",
-            name: `${data.name} — 7-Night ${data.pricing.sevenNight.route}`,
-            price: data.pricing.sevenNight.from,
-            priceCurrency: "USD",
-            url: `${SITE_URL}/plan-your-journey?ship=${data.slug}&nights=7`,
-          },
-        ],
-      }
-    : undefined
+  const rawOffers = [
+    data.pricing.threeNight.from > 0
+      ? {
+          "@type": "Offer",
+          name: `${data.name} — ${data.pricingLabels?.[0] || (data.corridor === "mekong-delta" ? "1-Night (2D/1N)" : "3-Night")} ${data.pricing.threeNight.route}`,
+          price: data.pricing.threeNight.from,
+          priceCurrency: "USD",
+          url: `${SITE_URL}/plan-your-journey?ship=${data.slug}&nights=${data.corridor === "mekong-delta" ? 1 : 3}`,
+        }
+      : null,
+    data.pricing.fourNight.from > 0
+      ? {
+          "@type": "Offer",
+          name: `${data.name} — ${data.pricingLabels?.[1] || (data.corridor === "mekong-delta" ? "2-Night (3D/2N)" : "4-Night")} ${data.pricing.fourNight.route}`,
+          price: data.pricing.fourNight.from,
+          priceCurrency: "USD",
+          url: `${SITE_URL}/plan-your-journey?ship=${data.slug}&nights=${data.corridor === "mekong-delta" ? 2 : 4}`,
+        }
+      : null,
+    data.pricing.sevenNight.from > 0
+      ? {
+          "@type": "Offer",
+          name: `${data.name} — ${data.pricingLabels?.[2] || "7-Night"} ${data.pricing.sevenNight.route}`,
+          price: data.pricing.sevenNight.from,
+          priceCurrency: "USD",
+          url: `${SITE_URL}/plan-your-journey?ship=${data.slug}&nights=7`,
+        }
+      : null,
+  ].filter((o): o is NonNullable<typeof o> => Boolean(o))
+
+  const offerPrices = rawOffers.map((o) => o.price)
+  const verifiedOffers =
+    hasVerifiedTariff && rawOffers.length > 0
+      ? {
+          "@type": "AggregateOffer",
+          lowPrice: Math.min(...offerPrices),
+          highPrice: Math.max(...offerPrices),
+          offerCount: rawOffers.length,
+          priceCurrency: "USD",
+          priceValidUntil: "2027-12-31",
+          availability: "https://schema.org/InStock",
+          url: canonicalUrl,
+          offers: rawOffers,
+        }
+      : undefined
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -188,7 +208,7 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ShipsClient data={data} />
+      <ShipsClient data={data} totalShips={Object.keys(shipsData).length} />
     </>
   )
 }

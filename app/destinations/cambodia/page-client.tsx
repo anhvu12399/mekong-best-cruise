@@ -150,6 +150,28 @@ const featuredShips = [
     length: "76.8m",
     vibe: "Green Eco-Cruising & Observation Pool",
   },
+  {
+    slug: "apt-mekong-serenity",
+    name: "APT Mekong Serenity",
+    tagline: "Every suite features a twin panoramic & outside balcony.",
+    image: "/images/apt_mekong_serenity_exterior.jpg",
+    cabins: "44 Suites",
+    guests: "88 Guests",
+    crew: "44 Crew",
+    length: "92m",
+    vibe: "Dual-Balcony All-Inclusive Luxury & Atrium Lift",
+  },
+  {
+    slug: "viking-tonle",
+    name: "Viking Tonle",
+    tagline: "Scandinavian calm, midship lift & infinity pool.",
+    image: "/images/viking_tonle_exterior.jpg",
+    cabins: "40 Cabins",
+    guests: "80 Guests",
+    crew: "58 Crew",
+    length: "79m",
+    vibe: "Modern Nordic 2025/2026 Sister Vessel",
+  },
 ]
 
 export default function CambodiaClient() {

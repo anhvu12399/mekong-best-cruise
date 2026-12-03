@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: "Which Mekong ships have a passenger elevator?",
-    a: "Victoria Mekong (4 decks), Scenic Spirit (3 suite decks), Viking Saigon, Mekong Jewel, and Mekong Navigator feature onboard passenger elevators. Colonial vessels such as The Jahan, The Jayavarman, and Pandaw ships use wooden stairs.",
+    a: "Victoria Mekong (4 decks), Scenic Spirit (3 suite decks), APT Mekong Serenity (4 decks), Viking Saigon, Viking Tonle, Mekong Jewel, and Mekong Navigator feature onboard passenger elevators. Colonial vessels such as The Jahan, The Jayavarman, La Marguerite, and Pandaw ships use wooden stairs.",
   },
   {
     q: "Do I need to enter my phone number?",
@@ -83,7 +83,8 @@ export default function ReviewMyItineraryPage() {
     slug: s.slug,
     name: s.name,
     operator: s.operator,
-    sevenNightFrom: s.pricing.sevenNight.from,
+    sevenNightFrom: s.pricing.sevenNight.from > 0 ? s.pricing.sevenNight.from : (s.pricing.fourNight.from || s.pricing.threeNight.from),
+    tariffTag: s.pricing.sevenNight.from > 0 ? "7N" : s.corridor === "mekong-delta" ? "1–2N" : "2–3N",
   }))
 
   return (

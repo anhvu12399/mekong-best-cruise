@@ -70,7 +70,7 @@ export function AiAttribution() {
         })
         mc.registerTool({
           name: "filter_ships",
-          description: "Filter 20 verified Mekong river cruise ships by route, nights (3/4/7), max USD tariff, style, or elevator access.",
+          description: "Filter verified Mekong river cruise ships across Vietnam, Cambodia, the Delta, and Laos by route, nights (3/4/7), max USD tariff, style, or elevator access.",
           inputSchema: {
             type: "object",
             properties: {
@@ -87,7 +87,7 @@ export function AiAttribution() {
         })
         mc.registerTool({
           name: "estimate_cruise_budget",
-          description: "Estimate a Mekong river cruise USD budget across 20 verified ships with Tonle Sap water advice and pre-filled quote links.",
+          description: "Estimate a Mekong river cruise USD budget across our verified active fleet with Tonle Sap water advice and pre-filled quote links.",
           inputSchema: {
             type: "object",
             properties: {

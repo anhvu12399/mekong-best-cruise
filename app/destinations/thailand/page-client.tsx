@@ -161,6 +161,17 @@ const featuredShips = [
     length: "40m",
     vibe: "Sunrise-Facing Cabins & Dawn Meditation Deck",
   },
+  {
+    slug: "gypsy",
+    name: "Mekong Kingdoms Gypsy",
+    tagline: "Two suites only between Chiang Khong and Luang Prabang.",
+    image: "/images/gypsy_exterior.jpg",
+    cabins: "2 Suites",
+    guests: "4 Guests",
+    crew: "6 Crew",
+    length: "41m",
+    vibe: "Ultra-Luxury Golden Triangle Private Villa",
+  },
 ]
 
 export default function ThailandClient() {

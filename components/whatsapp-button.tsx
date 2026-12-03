@@ -32,7 +32,7 @@ function buildContextMessage(pathname: string): { headline: string; message: str
   if (pathname.startsWith("/mekong-cruise-cost-comparison")) {
     return {
       headline: "Compare Mekong ship rates",
-      message: "Hello, I'm comparing the 20 Mekong ships on mekongrivercruise.com and would like help matching a vessel to my budget and dates.",
+      message: "Hello, I'm comparing all 48 Mekong ships on mekongrivercruise.com and would like help matching a vessel to my budget and dates.",
     }
   }
   if (pathname.startsWith("/review-my-itinerary")) {

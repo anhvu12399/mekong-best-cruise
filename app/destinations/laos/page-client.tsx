@@ -161,6 +161,28 @@ const featuredShips = [
     length: "40m",
     vibe: "Sunrise-Facing Cabins & Dawn Meditation Deck",
   },
+  {
+    slug: "vat-phou",
+    name: "RV Vat Phou",
+    tagline: "Twelve teak cabins drifting past UNESCO Wat Phou ruins.",
+    image: "/images/vat_phou_exterior.jpg",
+    cabins: "12 Cabins",
+    guests: "24 Guests",
+    crew: "14 Crew",
+    length: "34m",
+    vibe: "Southern Laos Pakse ↔ 4,000 Islands Pioneer",
+  },
+  {
+    slug: "gypsy",
+    name: "Mekong Kingdoms Gypsy",
+    tagline: "Two opposing suites — wholly yours.",
+    image: "/images/gypsy_exterior.jpg",
+    cabins: "2 Suites",
+    guests: "4 Guests",
+    crew: "6 Crew",
+    length: "41m",
+    vibe: "Ultra-Luxury Private Floating Villa",
+  },
 ]
 
 export default function LaosClient() {

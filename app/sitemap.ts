@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { destinationsData } from '@/lib/destinations-data'
 import { SHIPS_BY_STYLE } from '@/lib/ships-data'
+import { KNOWN_SHIP_SLUGS } from '@/lib/mekong-catalog'
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 
@@ -23,15 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'rivers-of-indochina',
   ]
 
-  const ships = [
-    'aqua-mekong', 'scenic-spirit', 'viking-saigon', 'emerald-harmony',
-    'amadara', 'avalon-saigon', 'mekong-jewel', 'the-jahan', 'jayavarman',
-    'mekong-navigator', 'victoria-mekong', 'toum-tiou-ii', 'lan-diep',
-    'anouvong', 'boheme', 'mekong-pearl', 'mekong-sun', 'bassac-pandaw',
-    'mekong-pandaw', 'tonle-pandaw', 'indochina-pandaw', 'laos-pandaw',
-    'champa-pandaw', 'indochine-i', 'indochine-ii', 'mekong-princess',
-    'mekong-symphony', 'mekong-star', 'sabaidee-pandaw',
-  ]
+  const ships = Array.from(KNOWN_SHIP_SLUGS)
 
   const staticPages = [
     { url: BASE_URL, priority: 1.0, changeFrequency: 'daily' as const },

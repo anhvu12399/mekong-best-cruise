@@ -207,7 +207,7 @@ export function ApiDocsView({ heading = "Mekong River Cruise Public API, MCP Ser
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/mekong-cruise-cost-comparison" className="bg-navy text-white px-5 py-3 text-xs font-bold uppercase tracking-wider hover:bg-gold hover:text-navy transition-colors">
-              Compare 20 Verified Ships
+              Compare {VERIFIED_SHIPS.length} Verified Ships
             </Link>
             <Link href="/review-my-itinerary" className="border border-navy px-5 py-3 text-xs font-bold uppercase tracking-wider text-navy hover:bg-navy hover:text-white transition-colors">
               Free Draft Itinerary Check

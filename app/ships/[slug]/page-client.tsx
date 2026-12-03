@@ -6,11 +6,12 @@ import Link from "next/link"
 import { ChevronDown, ChevronLeft, ChevronRight, Check, User, Grid, Link2, Droplets, Wind, Coffee, Lock, Speaker, Scissors, Bed, Bath, ArrowRight, Sparkles, Maximize2, X, Camera } from "lucide-react"
 import { ShipData } from "../data"
 
-export default function ShipsClient({ data }: { data: ShipData }) {
+export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData; totalShips?: number }) {
   const [activeSection, setActiveSection] = useState("overview")
   const [isScrolled, setIsScrolled] = useState(false)
 
   const isUpperMekong = data.corridor === "upper-mekong"
+  const isDelta = data.corridor === "mekong-delta"
   const cabinPhotos = (data.cabins || []).map((c) => c.image).filter(Boolean)
   const uniquePhotos = Array.from(
     new Set([
@@ -90,7 +91,10 @@ export default function ShipsClient({ data }: { data: ShipData }) {
     const matchedCabin = data.cabins?.find((c) => c.image === imgSrc)
     if (matchedCabin) return matchedCabin.name
     if (imgSrc === data.suites.image) return data.suites.title
-    return `${data.name} - Suite View ${index + 1}`
+    if (imgSrc === data.dining?.image) return data.dining.title
+    if (imgSrc === data.design?.image) return data.design.title
+    if (imgSrc === data.heroImage) return `${data.name} Exterior View`
+    return `${data.name} — Vessel Photograph ${index + 1}`
   }
 
   // Handle scroll spy and sticky nav
@@ -687,9 +691,19 @@ export default function ShipsClient({ data }: { data: ShipData }) {
       {/* ── CHOOSE YOUR ITINERARY ── */}
       <section id="itineraries" className="py-20 lg:py-32 bg-[#f5f5f5]">
         <div className="max-w-[1400px] mx-auto px-6 text-center">
-          <h2 className="font-serif text-3xl md:text-5xl text-[#222] mb-6">Verified Itineraries & Tariff</h2>
+          <h2 className="font-serif text-3xl md:text-5xl text-[#222] mb-6">Verified Itineraries &amp; Tariff</h2>
           <p className="text-[#555] text-[15px] font-light max-w-2xl mx-auto mb-16">
-            {data.name} sails key route segments across {isUpperMekong ? "Laos and the Golden Triangle" : "Vietnam and Cambodia"}. Select an itinerary below to check schedules or cabin availability with our specialists.
+            {data.name} sails key route segments across{" "}
+            {data.slug === "vat-phou"
+              ? "Southern Laos (Pakse, Wat Phou & the 4,000 Islands)"
+              : isUpperMekong
+                ? "Laos and the Golden Triangle"
+                : isDelta
+                  ? "Vietnam's Mekong Delta"
+                  : data.slug === "mekong-dawn"
+                    ? "Cambodia's Mekong & Tonle Sap"
+                    : "Vietnam and Cambodia"}
+            . Select an itinerary below to check schedules or cabin availability with our specialists.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
@@ -703,20 +717,22 @@ export default function ShipsClient({ data }: { data: ShipData }) {
                        fill
                        className="object-cover group-hover:scale-105 transition-transform duration-700"
                      />
-                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">Short Voyage</div>
+                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">
+                       {data.pricingLabels?.[0] || (isDelta ? "1 Night (2D/1N)" : "3-Night Short Voyage")}
+                     </div>
                   </div>
                   <div className="p-8 flex flex-col items-center text-center">
                      <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Discovery</h3>
                      <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.threeNight?.route || (isUpperMekong ? "Huay Xai ↔ Luang Prabang" : "Ho Chi Minh City ↔ Phnom Penh")}</p>
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
-                       From ${data.pricing?.threeNight?.from?.toLocaleString() || "1,260"}
+                       {(data.pricing?.threeNight?.from ?? 0) > 0 ? `From $${data.pricing.threeNight.from.toLocaleString()}` : "Quote on Request"}
                      </p>
-                     <p className="text-[#999] text-[11px] mb-8">per person (twin-share)</p>
+                     <p className="text-[#999] text-[11px] mb-8">{(data.pricing?.threeNight?.from ?? 0) > 0 ? "per person (twin-share)" : "bespoke sailing window"}</p>
                   </div>
                 </div>
                 <div className="px-8 pb-8">
                   <Link
-                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.threeNight?.route || (isUpperMekong ? "Huay Xai ↔ Luang Prabang" : "Ho Chi Minh City ↔ Phnom Penh"))}&nights=3`}
+                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.threeNight?.route || (isUpperMekong ? "Huay Xai ↔ Luang Prabang" : "Ho Chi Minh City ↔ Phnom Penh"))}&nights=${isDelta ? 1 : 3}`}
                     className="w-full bg-[#505a5f] text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#3d4549] transition-colors block text-center"
                   >
                      Inquire Availability
@@ -729,25 +745,27 @@ export default function ShipsClient({ data }: { data: ShipData }) {
                 <div>
                   <div className="relative aspect-[4/3] overflow-hidden">
                      <Image
-                       src={isUpperMekong ? "/images/dest_thailand.avif" : "/images/dest_cambodia.avif"}
-                       alt={isUpperMekong ? "Golden Triangle & Laos Itinerary" : "Cambodia Mekong Itinerary"}
+                       src={isUpperMekong ? "/images/dest_thailand.avif" : isDelta ? "/images/floating-markets-v2.avif" : "/images/dest_cambodia.avif"}
+                       alt={isUpperMekong ? "Golden Triangle & Laos Itinerary" : isDelta ? "Mekong Delta Floating Market Itinerary" : "Cambodia Mekong Itinerary"}
                        fill
                        className="object-cover group-hover:scale-105 transition-transform duration-700"
                      />
-                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">Mid Voyage</div>
+                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">
+                       {data.pricingLabels?.[1] || (isDelta ? "2 Nights (3D/2N)" : "4-Night Mid Voyage")}
+                     </div>
                   </div>
                   <div className="p-8 flex flex-col items-center text-center">
                      <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Explorer</h3>
                      <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.fourNight?.route || (isUpperMekong ? "Luang Prabang ↔ Vientiane" : "Phnom Penh ↔ Siem Reap")}</p>
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
-                       From ${data.pricing?.fourNight?.from?.toLocaleString() || "1,680"}
+                       {(data.pricing?.fourNight?.from ?? 0) > 0 ? `From $${data.pricing.fourNight.from.toLocaleString()}` : "Quote on Request"}
                      </p>
-                     <p className="text-[#999] text-[11px] mb-8">per person (twin-share)</p>
+                     <p className="text-[#999] text-[11px] mb-8">{(data.pricing?.fourNight?.from ?? 0) > 0 ? "per person (twin-share)" : "bespoke sailing window"}</p>
                   </div>
                 </div>
                 <div className="px-8 pb-8">
                   <Link
-                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.fourNight?.route || (isUpperMekong ? "Luang Prabang ↔ Vientiane" : "Phnom Penh ↔ Siem Reap"))}&nights=4`}
+                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.fourNight?.route || (isUpperMekong ? "Luang Prabang ↔ Vientiane" : "Phnom Penh ↔ Siem Reap"))}&nights=${isDelta ? 2 : 4}`}
                     className="w-full bg-[#505a5f] text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#3d4549] transition-colors block text-center"
                   >
                      Inquire Availability
@@ -765,20 +783,22 @@ export default function ShipsClient({ data }: { data: ShipData }) {
                        fill
                        className="object-cover group-hover:scale-105 transition-transform duration-700"
                      />
-                     <div className="absolute top-4 left-4 bg-gold text-white text-[10px] tracking-widest uppercase px-3 py-1 font-bold">Classic Full Route</div>
+                     <div className="absolute top-4 left-4 bg-gold text-white text-[10px] tracking-widest uppercase px-3 py-1 font-bold">
+                       {data.pricingLabels?.[2] || (isDelta ? "Private Charter" : "7-Night Classic Route")}
+                     </div>
                   </div>
                   <div className="p-8 flex flex-col items-center text-center">
                      <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Expedition</h3>
                      <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap")}</p>
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
-                       From ${data.pricing?.sevenNight?.from?.toLocaleString() || "2,403"}
+                       {(data.pricing?.sevenNight?.from ?? 0) > 0 ? `From $${data.pricing.sevenNight.from.toLocaleString()}` : "Bespoke Charter Quote"}
                      </p>
-                     <p className="text-[#999] text-[11px] mb-8">per person (twin-share)</p>
+                     <p className="text-[#999] text-[11px] mb-8">{(data.pricing?.sevenNight?.from ?? 0) > 0 ? "per person (twin-share)" : "full-vessel exclusive dates"}</p>
                   </div>
                 </div>
                 <div className="px-8 pb-8">
                   <Link
-                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap"))}&nights=7`}
+                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap"))}&nights=${(data.pricing?.sevenNight?.from ?? 0) > 0 && !isDelta ? 7 : 2}`}
                     className="w-full bg-navy text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-gold transition-colors block text-center"
                   >
                      Book With Best Price Guarantee
@@ -837,13 +857,13 @@ export default function ShipsClient({ data }: { data: ShipData }) {
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link href="/mekong-cruise-cost-comparison" className="text-[#222] text-[10px] tracking-widest uppercase font-bold border border-[#222] px-8 py-3 hover:bg-[#222] hover:text-white transition-colors inline-block">
-              Compare All 29 Ship Prices →
+              Compare All {totalShips} Ship Prices →
             </Link>
             <Link
-              href={isUpperMekong ? "/destinations/laos" : "/itineraries/vietnam-cambodia"}
+              href={isDelta ? "/itineraries/mekong-delta" : isUpperMekong ? "/destinations/laos" : "/itineraries/vietnam-cambodia"}
               className="text-[#222] text-[10px] tracking-widest uppercase font-bold border border-[#222]/40 px-8 py-3 hover:border-[#222] transition-colors inline-block"
             >
-              {isUpperMekong ? "Explore Laos & Upper Mekong Routes →" : "View Classic 7-Night Route →"}
+              {isDelta ? "Explore 2–4 Day Mekong Delta Routes →" : isUpperMekong ? "Explore Laos & Upper Mekong Routes →" : "View Classic 7-Night Route →"}
             </Link>
           </div>
         </div>

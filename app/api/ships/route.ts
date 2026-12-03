@@ -32,7 +32,7 @@ export function GET(request: NextRequest) {
       "invalid_route",
       "Invalid parameter: route",
       `Unsupported route '${routeRaw}'.`,
-      "Use route=lower-mekong, upper-mekong, vietnam-cambodia, laos, or all.",
+      "Use route=lower-mekong, mekong-delta, upper-mekong, vietnam-cambodia, laos, or all.",
     )
   }
 
@@ -56,12 +56,12 @@ export function GET(request: NextRequest) {
   let maxPrice: number | undefined
   if (maxPriceRaw !== null && maxPriceRaw !== "") {
     const p = Number(maxPriceRaw)
-    if (!Number.isFinite(p) || p < 500 || p > 100000) {
+    if (!Number.isFinite(p) || p < 150 || p > 100000) {
       return problemJson(
         400,
         "invalid_max_price",
         "Invalid parameter: max_price",
-        `max_price must be a number between 500 and 100000 USD; received '${maxPriceRaw}'.`,
+        `max_price must be a number between 150 and 100000 USD; received '${maxPriceRaw}'.`,
         "Use a valid USD figure such as ?max_price=3500.",
       )
     }
@@ -88,13 +88,13 @@ export function GET(request: NextRequest) {
   let limit = 20
   if (limitRaw !== null && limitRaw !== "") {
     const l = Number(limitRaw)
-    if (!Number.isInteger(l) || l < 1 || l > 25) {
+    if (!Number.isInteger(l) || l < 1 || l > 60) {
       return problemJson(
         400,
         "invalid_limit",
         "Invalid parameter: limit",
-        `limit must be an integer between 1 and 25; received '${limitRaw}'.`,
-        "Use ?limit=10.",
+        `limit must be an integer between 1 and 60; received '${limitRaw}'.`,
+        "Use ?limit=48.",
       )
     }
     limit = l

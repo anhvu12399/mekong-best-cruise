@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server"
 import {
   PUBLIC_API_HEADERS,
+  VERIFIED_SHIPS,
   VERIFIED_SHIP_MAP,
   estimateCruiseBudget,
   normalizeRouteParam,
@@ -31,7 +32,7 @@ export function GET(request: NextRequest) {
       "invalid_route",
       "Invalid parameter: route",
       `Unsupported route '${routeRaw}'.`,
-      "Use route=lower-mekong, upper-mekong, vietnam-cambodia, laos, or all.",
+      "Use route=lower-mekong, mekong-delta, upper-mekong, vietnam-cambodia, laos, or all.",
     )
   }
 
@@ -73,8 +74,8 @@ export function GET(request: NextRequest) {
       400,
       "unknown_ship",
       "Invalid parameter: ship",
-      `Ship slug '${shipRaw}' is not in the verified 20-vessel tariff catalog.`,
-      "Call GET /api/ships to see all 20 verified ship slugs (e.g. aqua-mekong, the-jahan, victoria-mekong, anouvong).",
+      `Ship slug '${shipRaw}' is not in the verified ${VERIFIED_SHIPS.length}-vessel tariff catalog.`,
+      `Call GET /api/ships?limit=60 to see all ${VERIFIED_SHIPS.length} verified ship slugs (e.g. aqua-mekong, the-jahan, victoria-mekong, apt-mekong-serenity, viking-tonle).`,
     )
   }
 

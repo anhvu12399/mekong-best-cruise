@@ -8,7 +8,7 @@ import { MapPin, Phone, Mail, ArrowRight } from "lucide-react"
 const footerLinks = {
   journeys: [
     { label: "All Cruises", href: "/cruises" },
-    { label: "20-Ship Cost Comparison", href: "/mekong-cruise-cost-comparison" },
+    { label: "Full Fleet Cost Comparison", href: "/mekong-cruise-cost-comparison" },
     { label: "Free Itinerary Check", href: "/review-my-itinerary" },
     { label: "Vietnam & Cambodia", href: "/itineraries/vietnam-cambodia" },
     { label: "Thailand & Laos", href: "/destinations/thailand" },

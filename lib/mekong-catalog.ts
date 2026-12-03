@@ -52,7 +52,7 @@ export const ENTITY_FACTS = {
   responseTime: "Within 24 hours",
 } as const
 
-export type Corridor = "lower-mekong" | "upper-mekong"
+export type Corridor = "lower-mekong" | "mekong-delta" | "upper-mekong"
 
 export interface VerifiedShipRecord {
   slug: string
@@ -91,40 +91,76 @@ const UPPER_MEKONG_SLUGS = new Set([
   "champa-pandaw",
   "sabaidee-pandaw",
   "mekong-star",
+  "vat-phou",
+  "gypsy",
 ])
+
+const DELTA_MEKONG_SLUGS = new Set([
+  "mekong-saga",
+  "mekong-eyes-classic",
+  "bassac",
+  "le-cochinchine",
+  "song-xanh-sampan",
+  "dragon-eyes",
+  "gecko-eyes",
+  "mango-mekong",
+])
+
 const ELEVATOR_SLUGS = new Set([
   "victoria-mekong",
   "scenic-spirit",
   "viking-saigon",
+  "viking-tonle",
+  "apt-mekong-serenity",
   "mekong-jewel",
   "mekong-navigator",
 ])
+
 const DIRECT_SAIGON_SLUGS = new Set(["emerald-harmony"])
 
 const SHIP_STYLE_MAP: Record<string, string> = {
   "aqua-mekong": "Ultra-Luxury Expedition",
   "scenic-spirit": "All-Inclusive Ultra-Luxury",
+  "apt-mekong-serenity": "All-Suite Twin-Balcony Luxury",
   "viking-saigon": "Scandinavian Luxury",
+  "viking-tonle": "Scandinavian Modern Luxury",
   "emerald-harmony": "Contemporary Urban Luxury",
   amadara: "French Colonial Luxury",
+  "ama-maya": "Twin-Balcony Luxury (2027)",
   "avalon-saigon": "Suite Ship Luxury",
+  "avalon-siem-reap": "All-Suite Boutique",
   "mekong-jewel": "All-Suite Eco-Luxury",
   "the-jahan": "Colonial Heritage Luxury",
   jayavarman: "French-Indochine Heritage",
   "mekong-princess": "Boutique All-Suite",
   "mekong-navigator": "Grand French Colonial",
+  "la-marguerite": "French Colonial Classic",
+  "mekong-prestige": "Boutique French-Balcony",
   "victoria-mekong": "Eco-Boutique Comfort",
   "mekong-symphony": "Modern Comfort Cruise",
   "bassac-pandaw": "Classic Teak Expedition",
   "mekong-pandaw": "Expedition Heritage",
   "tonle-pandaw": "Heritage Expedition",
   "indochina-pandaw": "Cross-Border Heritage Expedition",
+  "toum-tiou-i": "Shallow-Draft Boutique",
   "toum-tiou-ii": "Shallow-Draft Boutique",
   "lan-diep": "Traditional Heritage",
   "indochine-i": "Classic Colonial Heritage",
   "indochine-ii": "Classic Colonial Heritage",
+  "mekong-eyes-explorer": "Colonial Hardwood Cruiser",
+  "mekong-dawn": "Cambodia Boutique Riverboat",
+  "mekong-saga": "Delta Boutique Luxury",
+  "mekong-eyes-classic": "Delta Rice Barge",
+  bassac: "Delta Heritage Rice Barge",
+  "le-cochinchine": "Delta Colonial Wood Barge",
+  "song-xanh-sampan": "Private Luxury Delta Sampan",
+  "dragon-eyes": "Delta Boutique Canal Boat",
+  "gecko-eyes": "Private Delta Houseboat",
+  "mango-mekong": "Ben Tre Private Barge",
   anouvong: "Upper Mekong Heritage Boutique",
   boheme: "Upper Mekong Ultra-Luxury Boutique",
+  gypsy: "Upper Mekong Ultra-Luxury Private Villa",
+  "vat-phou": "Southern Laos Heritage Vessel",
   "mekong-pearl": "Upper Mekong Comfort Expedition",
   "mekong-sun": "Upper Mekong Classic Boutique",
   "laos-pandaw": "Upper Mekong Teak Expedition",
@@ -133,28 +169,65 @@ const SHIP_STYLE_MAP: Record<string, string> = {
   "mekong-star": "Upper Mekong Modern Comfort",
 }
 
-function classifyTier(sevenNightFrom: number): VerifiedShipRecord["tier"] {
-  if (sevenNightFrom >= 7000) return "ultra-luxury"
+function parseMaxStat(raw: string): number {
+  const nums = String(raw).match(/\d+/g)?.map(Number) || []
+  return nums.length ? Math.max(...nums) : 0
+}
+
+function representativeSevenNightPrice(s: ShipData): number {
+  return s.pricing.sevenNight.from || s.pricing.fourNight.from || s.pricing.threeNight.from
+}
+
+function classifyTier(ship: ShipData): VerifiedShipRecord["tier"] {
+  const sevenNightFrom = ship.pricing.sevenNight.from
+  if (sevenNightFrom >= 7000 || ship.slug === "gypsy") return "ultra-luxury"
   if (sevenNightFrom >= 3600) return "modern-luxury"
-  if (sevenNightFrom >= 2400) return "heritage-expedition"
+  if (sevenNightFrom >= 2400 || ship.slug === "song-xanh-sampan" || ship.slug === "mango-mekong") return "heritage-expedition"
   return "accessible-comfort"
 }
 
 function toVerifiedShip(ship: ShipData): VerifiedShipRecord {
-  const isUpper = UPPER_MEKONG_SLUGS.has(ship.slug)
+  const corridor: Corridor =
+    ship.corridor ||
+    (UPPER_MEKONG_SLUGS.has(ship.slug)
+      ? "upper-mekong"
+      : DELTA_MEKONG_SLUGS.has(ship.slug)
+        ? "mekong-delta"
+        : "lower-mekong")
+  const isUpper = corridor === "upper-mekong"
+  const isDelta = corridor === "mekong-delta"
+  const corridorLabel =
+    ship.slug === "vat-phou"
+      ? "Southern Laos (Pakse & 4,000 Islands)"
+      : isUpper
+        ? "Upper Mekong (Laos & Golden Triangle)"
+        : isDelta
+          ? "Vietnam Mekong Delta (1–3 Nights)"
+          : "Lower Mekong (Vietnam & Cambodia)"
+  const countries =
+    ship.slug === "vat-phou"
+      ? ["Laos"]
+      : isUpper
+        ? ["Laos", "Thailand"]
+        : isDelta
+          ? ["Vietnam"]
+          : ship.slug === "mekong-dawn"
+            ? ["Cambodia"]
+            : ["Vietnam", "Cambodia"]
+
   return {
     slug: ship.slug,
     name: ship.name,
     operator: ship.operator,
-    corridor: isUpper ? "upper-mekong" : "lower-mekong",
-    corridorLabel: isUpper ? "Upper Mekong (Laos & Golden Triangle)" : "Lower Mekong (Vietnam & Cambodia)",
-    countries: isUpper ? ["Laos", "Thailand"] : ["Vietnam", "Cambodia"],
+    corridor,
+    corridorLabel,
+    countries,
     style: SHIP_STYLE_MAP[ship.slug] || "Luxury River Cruise",
-    tier: classifyTier(ship.pricing.sevenNight.from),
+    tier: classifyTier(ship),
     length: ship.stats.length,
-    cabins: Number(ship.stats.cabins) || 0,
-    guests: Number(ship.stats.guests) || 0,
-    crew: Number(ship.stats.crew) || 0,
+    cabins: parseMaxStat(ship.stats.cabins),
+    guests: parseMaxStat(ship.stats.guests),
+    crew: parseMaxStat(ship.stats.crew),
     hasElevator: ELEVATOR_SLUGS.has(ship.slug),
     directSaigonDocking: DIRECT_SAIGON_SLUGS.has(ship.slug),
     tagline: ship.tagline,
@@ -173,7 +246,7 @@ function toVerifiedShip(ship: ShipData): VerifiedShipRecord {
 
 export const VERIFIED_SHIPS: VerifiedShipRecord[] = Object.values(shipsData)
   .map(toVerifiedShip)
-  .sort((a, b) => a.pricing.sevenNight.from - b.pricing.sevenNight.from)
+  .sort((a, b) => representativeSevenNightPrice(shipsData[a.slug]) - representativeSevenNightPrice(shipsData[b.slug]))
 
 export const VERIFIED_SHIP_MAP: Record<string, VerifiedShipRecord> = Object.fromEntries(
   VERIFIED_SHIPS.map((s) => [s.slug, s]),
@@ -197,15 +270,28 @@ export function formatUsd(amount: number): string {
 }
 
 export function priceForNights(ship: VerifiedShipRecord, nights: 3 | 4 | 7): { from: number; route: string } {
-  if (nights === 3) return ship.pricing.threeNight
-  if (nights === 4) return ship.pricing.fourNight
-  return ship.pricing.sevenNight
+  if (nights === 3 && ship.pricing.threeNight.from > 0) return ship.pricing.threeNight
+  if (nights === 4 && ship.pricing.fourNight.from > 0) return ship.pricing.fourNight
+  if (ship.pricing.sevenNight.from > 0) return ship.pricing.sevenNight
+  if (ship.pricing.fourNight.from > 0) return ship.pricing.fourNight
+  return ship.pricing.threeNight
 }
 
 export function normalizeRouteParam(raw?: string | null): Corridor | "all" | null {
   if (!raw || !raw.trim()) return "all"
   const v = raw.trim().toLowerCase()
   if (["all", "any", "mekong"].includes(v)) return "all"
+  if (
+    [
+      "delta",
+      "mekong-delta",
+      "ben-tre",
+      "can-tho",
+      "cai-be",
+    ].includes(v)
+  ) {
+    return "mekong-delta"
+  }
   if (
     [
       "lower",
@@ -215,8 +301,6 @@ export function normalizeRouteParam(raw?: string | null): Corridor | "all" | nul
       "vietnam-cambodia",
       "saigon-siem-reap",
       "saigon-phnom-penh",
-      "delta",
-      "mekong-delta",
     ].includes(v)
   ) {
     return "lower-mekong"
@@ -231,6 +315,8 @@ export function normalizeRouteParam(raw?: string | null): Corridor | "all" | nul
       "luang-prabang",
       "vientiane",
       "huay-xai",
+      "pakse",
+      "wat-phou",
       "laos-thailand",
     ].includes(v)
   ) {
@@ -314,7 +400,7 @@ export function filterShips(input: ShipFilterInput) {
     .filter((x) => queryWords.length === 0 || x.score > 1)
     .sort((a, b) => b.score - a.score || priceForNights(a.s, nights).from - priceForNights(b.s, nights).from)
 
-  const limit = Math.min(Math.max(input.limit || 20, 1), 25)
+  const limit = Math.min(Math.max(input.limit || 20, 1), 60)
   const src = input.source || "api"
 
   return scored.slice(0, limit).map(({ s }) => formatShipResult(s, nights, src))
@@ -322,6 +408,10 @@ export function filterShips(input: ShipFilterInput) {
 
 export function formatShipResult(s: VerifiedShipRecord, nights: 3 | 4 | 7 = 7, source = "api") {
   const tierPrice = priceForNights(s, nights)
+  const isDelta = s.corridor === "mekong-delta"
+  const tariffSummary = isDelta
+    ? `1N from ${formatUsd(s.pricing.threeNight.from)}${s.pricing.fourNight.from > 0 ? `, 2N from ${formatUsd(s.pricing.fourNight.from)}` : ""} pp`
+    : `from ${formatUsd(tierPrice.from)} per person for ${nights} nights`
   return {
     slug: s.slug,
     name: s.name,
@@ -342,7 +432,7 @@ export function formatShipResult(s: VerifiedShipRecord, nights: 3 | 4 | 7 = 7, s
     selectedNights: nights,
     selectedRoute: tierPrice.route,
     fromUsdPerPerson: tierPrice.from,
-    perNightUsdPerPerson: Math.round(tierPrice.from / nights),
+    perNightUsdPerPerson: tierPrice.from > 0 ? Math.round(tierPrice.from / nights) : null,
     tariffsUsdPerPerson: {
       threeNight: s.pricing.threeNight,
       fourNight: s.pricing.fourNight,
@@ -355,10 +445,10 @@ export function formatShipResult(s: VerifiedShipRecord, nights: 3 | 4 | 7 = 7, s
     prefilledQuoteUrl: buildQuoteLink({
       ship: s.slug,
       route: s.corridor,
-      nights,
+      nights: isDelta ? 2 : nights,
       source,
     }),
-    shortAnswer: `${s.name} (${s.operator}, ${s.cabins} cabins / ${s.guests} guests) sails ${tierPrice.route} from ${formatUsd(tierPrice.from)} per person for ${nights} nights (${s.basis}). Verified ${s.lastVerified}.`,
+    shortAnswer: `${s.name} (${s.operator}, ${s.cabins} cabins / ${s.guests} guests) sails ${tierPrice.route} ${tariffSummary} (${s.basis}). Verified ${s.lastVerified}.`,
   }
 }
 
@@ -434,10 +524,10 @@ export function estimateCruiseBudget(opts: {
     pool = VERIFIED_SHIPS.filter((s) => route === "all" || s.corridor === route)
   }
 
-  const prices = pool.map((s) => priceForNights(s, nights).from).sort((a, b) => a - b)
-  const lowPerPerson = prices[0]
-  const typicalPerPerson = prices[Math.floor(prices.length / 2)]
-  const highPerPerson = prices[prices.length - 1]
+  const prices = pool.map((s) => priceForNights(s, nights).from).filter((p) => p > 0).sort((a, b) => a - b)
+  const lowPerPerson = prices[0] || 0
+  const typicalPerPerson = prices[Math.floor(prices.length / 2)] || 0
+  const highPerPerson = prices[prices.length - 1] || 0
 
   const isLower = opts.shipSlug
     ? VERIFIED_SHIP_MAP[opts.shipSlug]?.corridor === "lower-mekong"
@@ -473,9 +563,11 @@ export function estimateCruiseBudget(opts: {
     ? VERIFIED_SHIP_MAP[opts.shipSlug]?.name || opts.shipSlug
     : route === "upper-mekong"
       ? "Upper Mekong (Laos & Golden Triangle)"
-      : route === "all"
-        ? "Lower & Upper Mekong"
-        : "Lower Mekong (Vietnam & Cambodia)"
+      : route === "mekong-delta"
+        ? "Vietnam Mekong Delta (1–3 Nights)"
+        : route === "all"
+          ? "Lower Mekong, Delta & Upper Mekong"
+          : "Lower Mekong (Vietnam & Cambodia)"
 
   return {
     provider: BRAND_NAME,
@@ -538,14 +630,18 @@ export const CORE_SITE_KNOWLEDGE: SiteKnowledgeItem[] = [
   ...VERIFIED_SHIPS.map((s) => ({
     title: `${s.name} (${s.operator}) — ${s.corridorLabel}`,
     url: s.url,
-    summary: `${s.style}. ${s.cabins} cabins, ${s.guests} guests, ${s.crew} crew, ${s.length}.${s.hasElevator ? " Passenger elevator onboard." : ""}${s.directSaigonDocking ? " Docks directly in central Ho Chi Minh City (District 4)." : ""} Verified tariffs: 3N from ${formatUsd(s.pricing.threeNight.from)}, 4N from ${formatUsd(s.pricing.fourNight.from)}, 7N from ${formatUsd(s.pricing.sevenNight.from)} pp.`,
+    summary: `${s.style}. ${s.cabins} cabins, ${s.guests} guests, ${s.crew} crew, ${s.length}.${s.hasElevator ? " Passenger elevator onboard." : ""}${s.directSaigonDocking ? " Docks directly in central Ho Chi Minh City (District 4)." : ""} Verified tariffs: ${
+      s.corridor === "mekong-delta"
+        ? `1N from ${formatUsd(s.pricing.threeNight.from)}${s.pricing.fourNight.from > 0 ? `, 2N from ${formatUsd(s.pricing.fourNight.from)}` : ""} pp.`
+        : `3N/short from ${formatUsd(s.pricing.threeNight.from)}${s.pricing.sevenNight.from > 0 ? `, 7N from ${formatUsd(s.pricing.sevenNight.from)}` : ""} pp.`
+    }`,
     category: "ship" as const,
-    prefilledQuoteUrl: buildQuoteLink({ ship: s.slug, route: s.corridor, nights: 7, source: "mcp" }),
+    prefilledQuoteUrl: buildQuoteLink({ ship: s.slug, route: s.corridor, nights: s.corridor === "mekong-delta" ? 2 : 7, source: "mcp" }),
   })),
   {
-    title: "Mekong River Cruise Cost Comparison (20 Verified Ships)",
+    title: `Mekong River Cruise Cost Comparison (${VERIFIED_SHIPS.length} Verified Ships)`,
     url: `${SITE_URL}/mekong-cruise-cost-comparison`,
-    summary: "Side-by-side USD cabin pricing table across all 20 verified Lower and Upper Mekong cruise ships for 3, 4, and 7 nights, plus port fees, visa, and gratuity guidance.",
+    summary: `Side-by-side USD cabin pricing table across all ${VERIFIED_SHIPS.length} verified Lower Mekong, Mekong Delta, and Upper Mekong cruise ships, plus port fees, visa, and gratuity guidance.`,
     category: "tool",
   },
   {

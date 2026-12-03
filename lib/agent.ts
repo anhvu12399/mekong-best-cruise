@@ -108,7 +108,7 @@ export function htmlToMarkdown(html: string, pathname = "/"): string {
     "## Next Steps with Mekong River Cruise",
     `- [Request verified cabin availability and quote](${quoteLink}) (reply within 24 hours from our Ho Chi Minh City desk).`,
     `- [Free Mekong ship match & draft itinerary check](${reviewLink}) — verify Tonle Sap water levels, elevators, docking ports, and pricing.`,
-    `- [Compare all 20 verified Mekong ships in USD](${SITE}/mekong-cruise-cost-comparison) · [JSON Ships API](${SITE}/api/ships) · [Full LLM Guide](${SITE}/llms-full.txt)`,
+    `- [Compare all ${VERIFIED_SHIPS.length} verified Mekong ships in USD](${SITE}/mekong-cruise-cost-comparison) · [JSON Ships API](${SITE}/api/ships) · [Full LLM Guide](${SITE}/llms-full.txt)`,
   ].join("\n")
 
   return `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(desc)}\nurl: ${canon || abs(pathname)}\n---\n\n${body}\n${footer}\n`
@@ -123,7 +123,7 @@ export function markdown404(pathname: string): string {
     "## Verified Resources for Travelers and AI Agents",
     `- [Brand & Fleet Briefing (llms.txt)](${SITE}/llms.txt)`,
     `- [Complete Ship Catalog & Route Guide (llms-full.txt)](${SITE}/llms-full.txt)`,
-    `- [Mekong Cruise Cost Comparison (20 Verified Ships)](${SITE}/mekong-cruise-cost-comparison)`,
+    `- [Mekong Cruise Cost Comparison (${VERIFIED_SHIPS.length} Verified Ships)](${SITE}/mekong-cruise-cost-comparison)`,
     `- [Free Mekong Ship Match & Draft Itinerary Check](${SITE}/review-my-itinerary?ai_source=md)`,
     `- [Public Ships API (JSON)](${SITE}/api/ships) · [Budget Estimator API](${SITE}/api/estimate?route=lower-mekong&nights=7&guests=2)`,
     `- [OpenAPI 3.1 Spec](${SITE}/openapi.json) · [API & MCP Documentation](${SITE}/ai-access)`,
@@ -151,7 +151,7 @@ export const contactInfo = () => ({
   whatsapp: WHATSAPP_URL,
   tripAdvisor: `${ENTITY_FACTS.tripAdvisor.rating}/5 across ${ENTITY_FACTS.tripAdvisor.reviewCount} verified reviews (${ENTITY_FACTS.tripAdvisor.url})`,
   responseTime: ENTITY_FACTS.responseTime,
-  note: "Authorized booking specialist for 20 verified Lower and Upper Mekong ships. Quotes are complimentary with Best Price Guarantee; no automated checkout.",
+  note: `Authorized booking specialist for ${VERIFIED_SHIPS.length} verified Lower Mekong, Mekong Delta, and Upper Mekong ships. Quotes are complimentary with Best Price Guarantee; no automated checkout.`,
 })
 
 /* ------------------------------------------------------------------ */
@@ -278,32 +278,32 @@ export const MCP_TOOLS = [
   {
     name: "filter_ships",
     description:
-      "Filter 20 verified Lower Mekong (Vietnam–Cambodia) and Upper Mekong (Laos) cruise ships by route, nights (3, 4, or 7), max USD tariff per person, style, elevator access, or keyword. Returns verified specs and pre-filled quote URLs.",
+      `Filter ${VERIFIED_SHIPS.length} verified Lower Mekong (Vietnam–Cambodia), Mekong Delta (1–3N), and Upper Mekong (Laos) cruise ships by route, nights (3, 4, or 7), max USD tariff per person, style, elevator access, or keyword. Returns verified specs and pre-filled quote URLs.`,
     inputSchema: {
       type: "object",
       properties: {
-        route: { type: "string", description: "Route corridor: lower-mekong, upper-mekong, vietnam-cambodia, laos, or all." },
+        route: { type: "string", description: "Route corridor: lower-mekong, mekong-delta, upper-mekong, vietnam-cambodia, laos, or all." },
         nights: { type: "integer", enum: [3, 4, 7], default: 7, description: "Cruise length in nights (3, 4, or 7)." },
-        max_price_usd: { type: "integer", minimum: 500, description: "Maximum verified per-person twin-share USD tariff." },
+        max_price_usd: { type: "integer", minimum: 150, description: "Maximum verified per-person twin-share USD tariff." },
         style: { type: "string", description: "Optional style filter: ultra-luxury, luxury, heritage, eco, boutique, expedition, elevator, saigon-docking." },
         elevator: { type: "boolean", description: "Set true to return only ships with a passenger elevator." },
         query: { type: "string", description: "Optional free-text keyword." },
-        limit: { type: "integer", default: 10, minimum: 1, maximum: 25 },
+        limit: { type: "integer", default: 10, minimum: 1, maximum: 60 },
       },
     },
   },
   {
     name: "estimate_cruise_budget",
     description:
-      "Estimate a Mekong river cruise cabin budget in USD from 20 verified partner ships, including seasonal Tonle Sap water-level guidance, typical port/visa/tipping extras, matching vessels, and a 1-click pre-filled quote URL.",
+      `Estimate a Mekong river cruise cabin budget in USD from ${VERIFIED_SHIPS.length} verified partner ships, including seasonal Tonle Sap water-level guidance, typical port/visa/tipping extras, matching vessels, and a 1-click pre-filled quote URL.`,
     inputSchema: {
       type: "object",
       properties: {
-        route: { type: "string", description: "lower-mekong (Vietnam–Cambodia), upper-mekong (Laos), or all." },
+        route: { type: "string", description: "lower-mekong (Vietnam–Cambodia), mekong-delta (Vietnam Delta), upper-mekong (Laos), or all." },
         nights: { type: "integer", enum: [3, 4, 7], default: 7 },
         guests: { type: "integer", default: 2, minimum: 1, maximum: 20 },
         style: { type: "string", description: "Optional style filter such as ultra-luxury, heritage, eco, or elevator." },
-        ship: { type: "string", description: "Optional verified ship slug such as aqua-mekong, the-jahan, victoria-mekong, or anouvong." },
+        ship: { type: "string", description: "Optional verified ship slug such as aqua-mekong, the-jahan, victoria-mekong, apt-mekong-serenity, or anouvong." },
         month: { type: "string", description: "Optional travel month (e.g. November, February) for Tonle Sap water-level advice." },
       },
     },
@@ -316,7 +316,7 @@ export const MCP_TOOLS = [
       type: "object",
       properties: {
         ship: { type: "string", description: "Optional verified ship slug, e.g. the-jahan, aqua-mekong, scenic-spirit." },
-        route: { type: "string", description: "Preferred route, e.g. lower-mekong or upper-mekong." },
+        route: { type: "string", description: "Preferred route, e.g. lower-mekong, mekong-delta, or upper-mekong." },
         nights: { type: "integer", minimum: 1, maximum: 30 },
         guests: { type: "integer", minimum: 1, maximum: 40 },
         month: { type: "string" },
@@ -340,7 +340,7 @@ export const mcpServerCard = () => ({
   protocolVersion: "2025-06-18",
   serverInfo: MCP_INFO,
   description:
-    "Public, no-auth MCP server for comparing 20 verified Mekong river cruise ships across Vietnam, Cambodia, and Laos, estimating USD cabin budgets, and building pre-filled inquiry links.",
+    `Public, no-auth MCP server for comparing ${VERIFIED_SHIPS.length} verified Mekong river cruise ships across Vietnam, Cambodia, and Laos, estimating USD cabin budgets, and building pre-filled inquiry links.`,
   documentationUrl: `${SITE}/ai-access`,
   transport: { type: "streamable-http", endpoint: "/mcp" },
   capabilities: { tools: { listChanged: false } },
@@ -420,7 +420,7 @@ async function mcpDispatch(msg: any) {
       if (![3, 4, 7].includes(rawNights)) return err(-32602, "nights must be 3, 4, or 7.")
       const shipSlug = a.ship ? String(a.ship).trim().toLowerCase() : undefined
       if (shipSlug && !VERIFIED_SHIP_MAP[shipSlug]) {
-        return err(-32602, `Unknown verified ship slug: ${shipSlug}. Call filter_ships to list all 20 verified slugs.`)
+        return err(-32602, `Unknown verified ship slug: ${shipSlug}. Call filter_ships to list all ${VERIFIED_SHIPS.length} verified slugs.`)
       }
       const estimate = estimateCruiseBudget({
         route,
@@ -492,7 +492,7 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
 export const agentCard = () => ({
   protocolVersion: "0.3.0",
   name: `${BRAND_NAME} Advisor`,
-  description: `Authorized Mekong River cruise specialist (VNAT License ${ENTITY_FACTS.vnatLicense}; parent company My Way Travel). Compares 20 verified Vietnam–Cambodia and Laos cruise vessels, computes USD cabin budgets, advises on Tonle Sap seasonal water levels and elevator access, and builds pre-filled quote or itinerary-check links.`,
+  description: `Authorized Mekong River cruise specialist (VNAT License ${ENTITY_FACTS.vnatLicense}; parent company My Way Travel). Compares ${VERIFIED_SHIPS.length} verified Vietnam–Cambodia, Mekong Delta, and Laos cruise vessels, computes USD cabin budgets, advises on Tonle Sap seasonal water levels and elevator access, and builds pre-filled quote or itinerary-check links.`,
   version: "1.0.0",
   url: `${SITE}/a2a`,
   preferredTransport: "JSONRPC",
@@ -506,7 +506,7 @@ export const agentCard = () => ({
     {
       id: "filter_ships",
       name: "Compare Mekong Cruise Ships",
-      description: "Filter 20 verified Mekong ships by route (Vietnam–Cambodia or Laos), nights (3, 4, or 7), budget, style, or elevator access.",
+      description: `Filter ${VERIFIED_SHIPS.length} verified Mekong ships by route (Vietnam–Cambodia, Mekong Delta, or Laos), nights (3, 4, or 7), budget, style, or elevator access.`,
       tags: ["mekong", "river-cruise", "ships", "vietnam", "cambodia", "laos"],
       examples: [
         "Which Mekong cruise ships have a passenger elevator?",
@@ -594,7 +594,7 @@ export async function handleA2aRequest(request: Request): Promise<Response> {
       const hits = searchSiteKnowledge(text, 5)
       lines.push(hits.length ? hits.map((h) => `- ${h.title} — ${h.url}\n  ${h.summary}`).join("\n") : "No exact ship match found.")
     }
-    lines.push("", `Compare all 20 verified ships: ${SITE}/mekong-cruise-cost-comparison`)
+    lines.push("", `Compare all ${VERIFIED_SHIPS.length} verified ships: ${SITE}/mekong-cruise-cost-comparison`)
     lines.push(`Request a quote: ${buildQuoteLink({ route, nights, guests, month, source: "a2a" })}`)
     lines.push(`Free draft itinerary check: ${buildQuoteLink({ mode: "itinerary_review", route, nights, guests, month, source: "a2a" })}`)
   }

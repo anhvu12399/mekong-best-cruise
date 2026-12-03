@@ -204,7 +204,29 @@ const featuredShips = [
     crew: "28 Crew",
     length: "63m",
     vibe: "Ultra-shallow Draft & Remote Tributaries",
-  }
+  },
+  {
+    slug: "mekong-saga",
+    name: "Mekong Saga",
+    tagline: "Viet-Champa luxury with an infinity pool in the Delta.",
+    image: "/images/mekong_saga_exterior.jpg",
+    cabins: "24 Suites",
+    guests: "48 Guests",
+    crew: "24 Crew",
+    length: "60m",
+    vibe: "Rooftop Pool & 1–2 Night Delta Suites",
+  },
+  {
+    slug: "song-xanh-sampan",
+    name: "Song Xanh Sampans",
+    tagline: "Your own bamboo & teak charter sampan in quiet arroyos.",
+    image: "/images/song_xanh_exterior.jpg",
+    cabins: "1–3 Cabins",
+    guests: "2–6 Guests",
+    crew: "4 Crew",
+    length: "18m",
+    vibe: "100% Private Boutique Delta Charter",
+  },
 ]
 
 export default function VietnamClient() {

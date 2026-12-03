@@ -69,36 +69,43 @@ function handleAsk(query: string, limit = 6) {
         })
       : null
 
-  let results: Array<Record<string, unknown>> = ships.map((s, i) => ({
-    url: s.url,
-    name: `${s.name} (${s.operator})`,
-    site: BRAND_NAME,
-    score: Math.max(50, 98 - i * 4),
-    description: s.shortAnswer,
-    prefilledQuoteUrl: s.prefilledQuoteUrl,
-    schema_object: {
-      "@context": "https://schema.org",
-      "@type": "TouristTrip",
-      name: `${s.name} — ${nights}-Night Mekong River Cruise (${s.selectedRoute})`,
+  let results: Array<Record<string, unknown>> = ships.map((s, i) => {
+    const posPrices = [
+      s.tariffsUsdPerPerson.threeNight.from,
+      s.tariffsUsdPerPerson.fourNight.from,
+      s.tariffsUsdPerPerson.sevenNight.from,
+    ].filter((p) => p > 0)
+    return {
       url: s.url,
+      name: `${s.name} (${s.operator})`,
+      site: BRAND_NAME,
+      score: Math.max(50, 98 - i * 4),
       description: s.shortAnswer,
-      provider: {
-        "@type": "TravelAgency",
-        "@id": `${SITE_URL}/#organization`,
-        name: BRAND_NAME,
-        url: SITE_URL,
-      },
-      offers: {
-        "@type": "AggregateOffer",
-        lowPrice: s.tariffsUsdPerPerson.threeNight.from,
-        highPrice: s.tariffsUsdPerPerson.sevenNight.from,
-        offerCount: 3,
-        priceCurrency: "USD",
+      prefilledQuoteUrl: s.prefilledQuoteUrl,
+      schema_object: {
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        name: `${s.name} — ${s.corridor === "mekong-delta" ? "Mekong Delta" : `${nights}-Night`} Mekong River Cruise (${s.selectedRoute})`,
         url: s.url,
-        description: s.basis,
+        description: s.shortAnswer,
+        provider: {
+          "@type": "TravelAgency",
+          "@id": `${SITE_URL}/#organization`,
+          name: BRAND_NAME,
+          url: SITE_URL,
+        },
+        offers: {
+          "@type": "AggregateOffer",
+          lowPrice: posPrices.length ? Math.min(...posPrices) : s.fromUsdPerPerson,
+          highPrice: posPrices.length ? Math.max(...posPrices) : s.fromUsdPerPerson,
+          offerCount: posPrices.length || 1,
+          priceCurrency: "USD",
+          url: s.url,
+          description: s.basis,
+        },
       },
-    },
-  }))
+    }
+  })
 
   if (!results.length) {
     const hits = searchSiteKnowledge(clean, safeLimit)

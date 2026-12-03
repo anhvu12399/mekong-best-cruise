@@ -12,13 +12,26 @@ export const dynamic = "force-static"
 export function GET() {
   const shipSections = VERIFIED_SHIPS.map((s) => {
     const raw = shipsData[s.slug]
-    const quote7 = buildQuoteLink({ ship: s.slug, route: s.corridor, nights: 7, source: "llms-full" })
-    const quote3 = buildQuoteLink({ ship: s.slug, route: s.corridor, nights: 3, source: "llms-full" })
+    const isDelta = s.corridor === "mekong-delta"
+    const quoteMain = buildQuoteLink({ ship: s.slug, route: s.corridor, nights: isDelta ? 2 : 7, source: "llms-full" })
+    const quoteShort = buildQuoteLink({ ship: s.slug, route: s.corridor, nights: isDelta ? 1 : 3, source: "llms-full" })
     const reviewLink = buildQuoteLink({ mode: "itinerary_review", ship: s.slug, route: s.corridor, source: "llms-full" })
 
     const cabinLines = (raw?.cabins || []).map(
       (c) => `  - **${c.name}** (${c.deck}, ${c.size}): ${c.balconyType}; ${c.bathroom}.`,
     )
+
+    const tariffLines = [
+      s.pricing.threeNight.from > 0
+        ? `  - ${raw?.pricingLabels?.[0] || (isDelta ? "1 Night (2D/1N)" : "3 Nights")} (${s.pricing.threeNight.route}): from ${formatUsd(s.pricing.threeNight.from)}`
+        : null,
+      s.pricing.fourNight.from > 0
+        ? `  - ${raw?.pricingLabels?.[1] || (isDelta ? "2 Nights (3D/2N)" : "4 Nights")} (${s.pricing.fourNight.route}): from ${formatUsd(s.pricing.fourNight.from)}`
+        : null,
+      s.pricing.sevenNight.from > 0
+        ? `  - ${raw?.pricingLabels?.[2] || "7 Nights"} (${s.pricing.sevenNight.route}): from ${formatUsd(s.pricing.sevenNight.from)}`
+        : null,
+    ].filter((x): x is string => Boolean(x))
 
     return [
       `### ${s.name} (${s.operator})`,
@@ -28,14 +41,12 @@ export function GET() {
       `- **Vessel Specs**: Length ${s.length} · ${s.cabins} cabins · ${s.guests} guests max · ${s.crew} crew`,
       `- **Accessibility / Docking**: ${s.hasElevator ? "Passenger elevator onboard." : "No passenger elevator (stair access between decks)."}${s.directSaigonDocking ? " Docks directly at central Ho Chi Minh City (District 4 / Nha Rong)." : ""}`,
       `- **Verified Tariffs (per person, twin-share, ${s.lastVerified})**:`,
-      `  - 3 Nights (${s.pricing.threeNight.route}): from ${formatUsd(s.pricing.threeNight.from)}`,
-      `  - 4 Nights (${s.pricing.fourNight.route}): from ${formatUsd(s.pricing.fourNight.from)}`,
-      `  - 7 Nights (${s.pricing.sevenNight.route}): from ${formatUsd(s.pricing.sevenNight.from)}`,
+      ...tariffLines,
       `- **Pricing Basis**: ${s.basis}`,
       `- **Inclusions**: ${s.inclusions}`,
       ...(cabinLines.length ? ["- **Verified Stateroom Categories**:", ...cabinLines] : []),
-      `- **Pre-filled 7-Night Quote Link**: ${quote7}`,
-      `- **Pre-filled 3-Night Quote Link**: ${quote3}`,
+      `- **Pre-filled Quote Link**: ${quoteMain}`,
+      `- **Pre-filled Short Voyage Link**: ${quoteShort}`,
       `- **Free Ship Match / Itinerary Check**: ${reviewLink}`,
       "",
     ].join("\n")

@@ -9,32 +9,42 @@ import {
 } from "@/lib/mekong-catalog"
 
 export const metadata: Metadata = {
-  title: buildTitle("Mekong River Cruise Cost Comparison (20 Verified Ships)"),
+  title: buildTitle(`Mekong River Cruise Cost Comparison (${VERIFIED_SHIPS.length} Verified Ships)`),
   description:
-    "Compare verified 3-, 4-, and 7-night USD cabin tariffs across 20 Lower Mekong (Vietnam–Cambodia) and Upper Mekong (Laos) cruise ships, plus port fees, visas, and elevator access.",
+    `Compare verified USD cabin tariffs across all ${VERIFIED_SHIPS.length} active Lower Mekong (Vietnam–Cambodia), Mekong Delta (1–3N), and Laos cruise ships, plus port fees, visas, and elevator access.`,
   alternates: { canonical: `${SITE_URL}/mekong-cruise-cost-comparison` },
   openGraph: {
     url: `${SITE_URL}/mekong-cruise-cost-comparison`,
-    title: "Mekong River Cruise Cost Comparison (20 Verified Ships)",
+    title: `Mekong River Cruise Cost Comparison (${VERIFIED_SHIPS.length} Verified Ships)`,
     description:
-      "Data-driven Mekong cruise pricing table covering 20 verified partner ships, cabins, onboard elevators, and mandatory extras.",
+      `Data-driven Mekong cruise pricing table covering all ${VERIFIED_SHIPS.length} active partner ships, cabins, onboard elevators, and mandatory extras.`,
   },
 }
 
 export default function MekongCruiseCostComparisonPage() {
   const lowerShips = VERIFIED_SHIPS.filter((s) => s.corridor === "lower-mekong")
+  const deltaShips = VERIFIED_SHIPS.filter((s) => s.corridor === "mekong-delta")
   const upperShips = VERIFIED_SHIPS.filter((s) => s.corridor === "upper-mekong")
 
-  const all7N = VERIFIED_SHIPS.map((s) => s.pricing.sevenNight.from).sort((a, b) => a - b)
-  const lowest7N = all7N[0]
-  const median7N = all7N[Math.floor(all7N.length / 2)]
-  const highest7N = all7N[all7N.length - 1]
+  const sevenNightShips = VERIFIED_SHIPS.filter(
+    (s) => s.pricing.sevenNight.from > 0 && s.slug !== "mekong-dawn" && s.slug !== "gypsy",
+  ).sort((a, b) => a.pricing.sevenNight.from - b.pricing.sevenNight.from)
+  const lowestShip = sevenNightShips[0]
+  const highestShip = sevenNightShips[sevenNightShips.length - 1]
+  const lowest7N = lowestShip.pricing.sevenNight.from
+  const median7N = sevenNightShips[Math.floor(sevenNightShips.length / 2)].pricing.sevenNight.from
+  const highest7N = highestShip.pricing.sevenNight.from
   const elevatorShips = VERIFIED_SHIPS.filter((s) => s.hasElevator)
+
+  const upperPrices7N = upperShips
+    .map((s) => s.pricing.sevenNight.from)
+    .filter((p) => p > 0)
+    .sort((a, b) => a - b)
 
   const faqs = [
     {
       q: "How much does a 7-night Mekong River cruise cost per person?",
-      a: `Across our ${VERIFIED_SHIPS.length} verified vessels (reviewed November 2026), 7-night twin-share starting tariffs range from ${formatUsd(lowest7N)} (Victoria Mekong) to ${formatUsd(highest7N)} (Aqua Mekong), with a median of ${formatUsd(median7N)} per person. International flights are excluded.`,
+      a: `Across our ${VERIFIED_SHIPS.length} verified vessels (reviewed November 2026), 7-night twin-share starting tariffs range from ${formatUsd(lowest7N)} (${lowestShip.name}) to ${formatUsd(highest7N)} (${highestShip.name}), with a median of ${formatUsd(median7N)} per person. Overnight Mekong Delta rice barges & sampans (1–2 nights) start from ${formatUsd(Math.min(...deltaShips.map((d) => d.pricing.threeNight.from)))} pp. International flights are excluded.`,
     },
     {
       q: "What mandatory extras are not included in the base cabin fare?",
@@ -42,11 +52,11 @@ export default function MekongCruiseCostComparisonPage() {
     },
     {
       q: "Which Mekong ships have a passenger elevator?",
-      a: `Five verified Lower Mekong vessels feature a passenger elevator: ${elevatorShips.map((s) => s.name).join(", ")}. Heritage vessels such as The Jahan, The Jayavarman, and Pandaw ships rely on wooden stairs.`,
+      a: `${elevatorShips.length} verified Lower Mekong vessels feature a passenger elevator: ${elevatorShips.map((s) => s.name).join(", ")}. Heritage vessels such as The Jahan, The Jayavarman, La Marguerite, and Pandaw ships rely on wooden stairs.`,
     },
     {
-      q: "How much do Upper Mekong cruises in Laos cost?",
-      a: `Our ${upperShips.length} verified Laos vessels (${upperShips.map((s) => s.name).join(", ")}) range from ${formatUsd(upperShips[0].pricing.sevenNight.from)} to ${formatUsd(upperShips[upperShips.length - 1].pricing.sevenNight.from)} per person for 7 nights between the Golden Triangle, Luang Prabang, and Vientiane.`,
+      q: "How much do Upper & Southern Laos Mekong cruises cost?",
+      a: `Our ${upperShips.length} verified Laos vessels (${upperShips.map((s) => s.name).join(", ")}) range from ${formatUsd(Math.min(...upperShips.map((s) => s.pricing.threeNight.from)))} (2-night Southern Laos Vat Phou) up to ${formatUsd(upperPrices7N[upperPrices7N.length - 1] || highest7N)} per person for 7 nights between the Golden Triangle, Luang Prabang, and Vientiane.`,
     },
   ]
 
@@ -67,11 +77,11 @@ export default function MekongCruiseCostComparisonPage() {
       },
       {
         "@type": "Dataset",
-        name: "Mekong River Cruise Ship & Cabin Tariff Dataset (20 Verified Vessels)",
+        name: `Mekong River Cruise Ship & Cabin Tariff Dataset (${VERIFIED_SHIPS.length} Verified Vessels)`,
         description:
-          "Verified 3-, 4-, and 7-night twin-share USD cabin tariffs, cabin capacities, operators, and accessibility specs across 20 Lower and Upper Mekong cruise ships.",
+          `Verified USD cabin tariffs, cabin capacities, operators, and accessibility specs across all ${VERIFIED_SHIPS.length} active Lower Mekong, Mekong Delta, and Laos cruise ships.`,
         url: `${SITE_URL}/mekong-cruise-cost-comparison`,
-        dateModified: "2026-11-25",
+        dateModified: "2026-12-03",
         creator: { "@id": `${SITE_URL}/#organization` },
         distribution: [
           {
@@ -117,17 +127,17 @@ export default function MekongCruiseCostComparisonPage() {
               <div className="bg-white/5 border border-white/15 p-5">
                 <p className="text-gold text-[11px] font-bold uppercase tracking-widest mb-1">Entry 7-Night Tariff</p>
                 <p className="font-serif text-2xl md:text-3xl">{formatUsd(lowest7N)}</p>
-                <p className="text-xs text-white/65 mt-1">Victoria Mekong (per person)</p>
+                <p className="text-xs text-white/65 mt-1">{lowestShip.name} (per person)</p>
               </div>
               <div className="bg-white/5 border border-white/15 p-5">
                 <p className="text-gold text-[11px] font-bold uppercase tracking-widest mb-1">Median 7-Night Tariff</p>
                 <p className="font-serif text-2xl md:text-3xl">{formatUsd(median7N)}</p>
-                <p className="text-xs text-white/65 mt-1">Across all {VERIFIED_SHIPS.length} verified ships</p>
+                <p className="text-xs text-white/65 mt-1">Across {VERIFIED_SHIPS.length} total fleet vessels</p>
               </div>
               <div className="bg-white/5 border border-white/15 p-5">
                 <p className="text-gold text-[11px] font-bold uppercase tracking-widest mb-1">Ultra-Luxury Ceiling</p>
                 <p className="font-serif text-2xl md:text-3xl">{formatUsd(highest7N)}+</p>
-                <p className="text-xs text-white/65 mt-1">Aqua Mekong (1:1 crew ratio)</p>
+                <p className="text-xs text-white/65 mt-1">{highestShip.name} (7N twin-share)</p>
               </div>
               <div className="bg-white/5 border border-white/15 p-5">
                 <p className="text-gold text-[11px] font-bold uppercase tracking-widest mb-1">Ships With Elevator</p>
@@ -189,15 +199,77 @@ export default function MekongCruiseCostComparisonPage() {
                         {s.hasElevator && <span className="ml-1.5 inline-block bg-navy/10 text-navy font-semibold px-2 py-0.5">Elevator</span>}
                         {s.directSaigonDocking && <span className="ml-1.5 inline-block bg-gold/25 text-navy font-semibold px-2 py-0.5">Central Saigon Dock</span>}
                       </td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">{formatUsd(s.pricing.threeNight.from)}</td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">{formatUsd(s.pricing.fourNight.from)}</td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap font-bold text-navy">{formatUsd(s.pricing.sevenNight.from)}</td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        {formatUsd(s.pricing.threeNight.from)}
+                        {s.slug === "mekong-dawn" ? " (1N)" : ""}
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        {formatUsd(s.pricing.fourNight.from)}
+                        {s.slug === "mekong-dawn" ? " (2N)" : ""}
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap font-bold text-navy">
+                        {formatUsd(s.pricing.sevenNight.from)}
+                        {s.slug === "mekong-dawn" ? " (3N)" : ""}
+                      </td>
                       <td className="px-4 py-3.5 text-right whitespace-nowrap text-navy/70">
-                        {formatUsd(Math.round(s.pricing.sevenNight.from / 7))}/n
+                        {formatUsd(Math.round(s.pricing.sevenNight.from / (s.slug === "mekong-dawn" ? 3 : 7)))}/n
                       </td>
                       <td className="px-4 py-3.5 text-right whitespace-nowrap">
                         <Link
-                          href={`/plan-your-journey?ship=${s.slug}&route=lower-mekong&nights=7`}
+                          href={`/plan-your-journey?ship=${s.slug}&route=lower-mekong&nights=${s.slug === "mekong-dawn" ? 3 : 7}`}
+                          className="inline-block text-xs font-bold uppercase tracking-wider text-[#8B4A2A] hover:text-navy underline"
+                        >
+                          Quote →
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Mekong Delta Overnight Vessels */}
+          <section aria-labelledby="delta-heading">
+            <p className="text-[#8B4A2A] text-xs font-bold uppercase tracking-[0.2em] mb-1">
+              Vietnam Mekong Delta ({deltaShips.length} Ships · 1–3 Nights)
+            </p>
+            <h2 id="delta-heading" className="font-serif text-2xl md:text-3xl text-navy mb-5">
+              Mekong Delta Overnight Barges &amp; Private Sampans
+            </h2>
+
+            <div className="overflow-x-auto bg-white border border-navy/15 shadow-sm">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead className="bg-navy text-white">
+                  <tr>
+                    <th scope="col" className="px-4 py-3.5 font-semibold">Ship &amp; Operator</th>
+                    <th scope="col" className="px-4 py-3.5 font-semibold">Capacity</th>
+                    <th scope="col" className="px-4 py-3.5 font-semibold">Route</th>
+                    <th scope="col" className="px-4 py-3.5 font-semibold text-right">1 Night (2D/1N)</th>
+                    <th scope="col" className="px-4 py-3.5 font-semibold text-right">2 Nights (3D/2N)</th>
+                    <th scope="col" className="px-4 py-3.5 font-semibold text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-navy/10">
+                  {deltaShips.map((s) => (
+                    <tr key={s.slug} className="hover:bg-[#FAF9F5]">
+                      <th scope="row" className="px-4 py-3.5 font-semibold">
+                        <Link href={`/ships/${s.slug}`} className="text-navy hover:text-[#8B4A2A] underline underline-offset-2">
+                          {s.name}
+                        </Link>
+                        <div className="text-xs font-normal text-navy/55">{s.operator}</div>
+                      </th>
+                      <td className="px-4 py-3.5 whitespace-nowrap text-navy/80">
+                        {s.cabins} cabins · {s.guests} guests
+                      </td>
+                      <td className="px-4 py-3.5 text-xs text-navy/75">{s.pricing.threeNight.route}</td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap font-bold text-navy">{formatUsd(s.pricing.threeNight.from)}</td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        {s.pricing.fourNight.from > 0 ? formatUsd(s.pricing.fourNight.from) : "Charter"}
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        <Link
+                          href={`/plan-your-journey?ship=${s.slug}&route=mekong-delta&nights=1`}
                           className="inline-block text-xs font-bold uppercase tracking-wider text-[#8B4A2A] hover:text-navy underline"
                         >
                           Quote →
@@ -216,7 +288,7 @@ export default function MekongCruiseCostComparisonPage() {
               Laos &amp; Golden Triangle ({upperShips.length} Ships)
             </p>
             <h2 id="upper-heading" className="font-serif text-2xl md:text-3xl text-navy mb-5">
-              Upper Mekong River Cruise Tariffs
+              Upper &amp; Southern Mekong Cruise Tariffs
             </h2>
 
             <div className="overflow-x-auto bg-white border border-navy/15 shadow-sm">
@@ -225,10 +297,10 @@ export default function MekongCruiseCostComparisonPage() {
                   <tr>
                     <th scope="col" className="px-4 py-3.5 font-semibold">Ship &amp; Operator</th>
                     <th scope="col" className="px-4 py-3.5 font-semibold">Capacity</th>
-                    <th scope="col" className="px-4 py-3.5 font-semibold">7-Night Route</th>
-                    <th scope="col" className="px-4 py-3.5 font-semibold text-right">3 Nights</th>
-                    <th scope="col" className="px-4 py-3.5 font-semibold text-right">4 Nights</th>
-                    <th scope="col" className="px-4 py-3.5 font-semibold text-right">7 Nights</th>
+                    <th scope="col" className="px-4 py-3.5 font-semibold">Primary Route</th>
+                    <th scope="col" className="px-4 py-3.5 font-semibold text-right">2–3 Nights</th>
+                    <th scope="col" className="px-4 py-3.5 font-semibold text-right">3–4 Nights</th>
+                    <th scope="col" className="px-4 py-3.5 font-semibold text-right">7 Nights / Ext.</th>
                     <th scope="col" className="px-4 py-3.5 font-semibold text-right">Action</th>
                   </tr>
                 </thead>
@@ -244,13 +316,21 @@ export default function MekongCruiseCostComparisonPage() {
                       <td className="px-4 py-3.5 whitespace-nowrap text-navy/80">
                         {s.cabins} cabins · {s.guests} guests
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-navy/75">{s.pricing.sevenNight.route}</td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">{formatUsd(s.pricing.threeNight.from)}</td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">{formatUsd(s.pricing.fourNight.from)}</td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap font-bold text-navy">{formatUsd(s.pricing.sevenNight.from)}</td>
+                      <td className="px-4 py-3.5 text-xs text-navy/75">
+                        {s.pricing.sevenNight.from > 0 ? s.pricing.sevenNight.route : s.pricing.threeNight.route}
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        {s.pricing.threeNight.from > 0 ? formatUsd(s.pricing.threeNight.from) : "Quote"}
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                        {s.pricing.fourNight.from > 0 ? formatUsd(s.pricing.fourNight.from) : "Quote"}
+                      </td>
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap font-bold text-navy">
+                        {s.pricing.sevenNight.from > 0 ? formatUsd(s.pricing.sevenNight.from) : "Charter"}
+                      </td>
                       <td className="px-4 py-3.5 text-right whitespace-nowrap">
                         <Link
-                          href={`/plan-your-journey?ship=${s.slug}&route=upper-mekong&nights=7`}
+                          href={`/plan-your-journey?ship=${s.slug}&route=upper-mekong&nights=${s.pricing.sevenNight.from > 0 ? 7 : 2}`}
                           className="inline-block text-xs font-bold uppercase tracking-wider text-[#8B4A2A] hover:text-navy underline"
                         >
                           Quote →

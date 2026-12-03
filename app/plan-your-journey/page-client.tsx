@@ -16,9 +16,10 @@ const TRAVEL_STYLES = [
   "Senior / Elevator Access",
   "Solo Adventure",
 ]
-const NIGHTS_OPTIONS = ["3", "4", "7", "10+"]
+const NIGHTS_OPTIONS = ["1–2", "3", "4", "7", "10+"]
 const TRAVELERS_OPTIONS = ["1", "2", "3–4", "5–8", "9–12", "13+"]
 const BUDGETS = [
+  "Under $1,000",
   "Under $2,500",
   "$2,500 – $4,000",
   "$4,000 – $6,000",
@@ -33,6 +34,7 @@ type ShipOption = {
   operator: string
   corridor: string
   sevenNightFrom: number
+  tariffTag?: string
 }
 
 type FormData = {
@@ -265,7 +267,7 @@ export default function PlanYourJourneyClient({ shipOptions }: { shipOptions: Sh
               href="/mekong-cruise-cost-comparison"
               className="inline-flex items-center gap-2 bg-navy text-cream px-7 py-3.5 text-xs font-bold tracking-wider uppercase hover:bg-navy/85 transition-colors"
             >
-              Compare All 20 Ships <ArrowRight size={15} />
+              Compare All 48 Ships <ArrowRight size={15} />
             </Link>
             <Link
               href="/"
@@ -419,7 +421,7 @@ export default function PlanYourJourneyClient({ shipOptions }: { shipOptions: Sh
                       <option value="">Not decided — recommend the best fit</option>
                       {shipOptions.map((s) => (
                         <option key={s.slug} value={s.slug}>
-                          {s.name} ({s.operator}) — 7N from ${s.sevenNightFrom.toLocaleString()}
+                          {s.name} ({s.operator}) — {s.tariffTag || "7N"} from ${s.sevenNightFrom.toLocaleString()}
                         </option>
                       ))}
                     </select>

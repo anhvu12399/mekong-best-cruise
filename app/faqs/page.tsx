@@ -129,8 +129,8 @@ const faqData: FAQCategory[] = [
     questions: [
       {
         q: "Which Mekong cruise ships have passenger elevators for guests with limited mobility?",
-        shortA: "Scenic Spirit, Viking Saigon, Emerald Harmony, and Mekong Jewel have passenger elevators connecting residential decks. Heritage wooden vessels do not.",
-        detailA: "Over 70% of traditional wooden Mekong ships (including The Jahan, Jayavarman, Bassac Pandaw, and Toum Tiou II) have steep wooden staircases angled at 40°–45° and zero elevators. If you have knee replacements, arthritis, or use a walking aid, you MUST book an elevator-equipped modern vessel like Scenic Spirit, Viking Saigon, Emerald Harmony, or Mekong Jewel. Aqua Mekong features an electric chair-lift between main decks.",
+        shortA: "Victoria Mekong, Scenic Spirit, APT Mekong Serenity, Viking Saigon, Viking Tonle, Mekong Jewel, and Mekong Navigator feature passenger elevators connecting residential decks. Heritage wooden vessels do not.",
+        detailA: "Over 70% of traditional wooden Mekong ships (including The Jahan, Jayavarman, La Marguerite, Bassac Pandaw, and Toum Tiou I & II) have steep wooden staircases angled at 40°–45° and zero elevators. If you have knee replacements, arthritis, or use a walking aid, book an elevator-equipped modern vessel like Victoria Mekong, Scenic Spirit, APT Mekong Serenity, Viking Saigon, Viking Tonle, Mekong Jewel, or Mekong Navigator (Aqua Mekong also offers Main Deck level suites and a stair chair-lift).",
         highlight: "Critical Warning: Never book a traditional teak vessel if you cannot climb steep stairs unassisted.",
         link: { text: "Read our Senior Cruise Accessibility Guide", href: "/travel-ideas/best-mekong-river-cruise-for-seniors" }
       },

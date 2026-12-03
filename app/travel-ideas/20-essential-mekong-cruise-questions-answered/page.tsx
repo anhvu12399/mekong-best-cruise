@@ -535,7 +535,7 @@ export default function MekongFAQEditorialPage() {
               </p>
               <ol className="space-y-3 text-sm text-[#4a5568] list-decimal pl-5 mb-6">
                 <li><strong>Guaranteed Best Pricing:</strong> As wholesale volume aggregators, our contracted rates are guaranteed equal to or below direct cruise line prices, with added perks such as complimentary private airport transfers and hotel upgrades.</li>
-                <li><strong>Unbiased Multi-Fleet Advice:</strong> Cruise lines will never tell you if their ship lacks an elevator or if low water will put you on a coach. We evaluate all 27 ships impartially.</li>
+                <li><strong>Unbiased Multi-Fleet Advice:</strong> Cruise lines will never tell you if their ship lacks an elevator or if low water will put you on a coach. We evaluate every active Mekong vessel impartially.</li>
                 <li><strong>24/7 Real-Time On-the-Ground Support:</strong> Our bilingual teams in Saigon, Phnom Penh, and Siem Reap handle immediate river frontier visas, flight adjustments, and dietary requests with zero timezone delay.</li>
               </ol>
             </article>

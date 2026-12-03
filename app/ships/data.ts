@@ -34,7 +34,8 @@ export type ShipData = {
   operatorNote: string;
   tagline: string;
   heroImage: string;
-  corridor?: "lower-mekong" | "upper-mekong";
+  corridor?: "lower-mekong" | "mekong-delta" | "upper-mekong";
+  pricingLabels?: [string, string, string];
   pricing: ShipPricing;
   stats: {
     length: string;
@@ -2958,6 +2959,1882 @@ export const shipsData: Record<string, ShipData> = {
       "/images/mekong_symphony_signature_suite.webp",
       "/images/mekong_symphony_vista_suite.webp",
       "/images/mekong_symphony_spa.webp"
+    ],
+  },
+
+  "apt-mekong-serenity": {
+    slug: "apt-mekong-serenity",
+    name: "APT Mekong Serenity",
+    operator: "APT Luxury Travel",
+    operatorNote: "Authorized partner rate for APT Luxury Travel's flagship 2023-built dual-balcony suite ship (88 guests max, 1:1 crew ratio).",
+    tagline: "Every suite features an indoor panoramic balcony and private outside terrace.",
+    heroImage: "/images/apt_mekong_serenity_exterior.jpg",
+    corridor: "lower-mekong",
+    pricing: {
+      threeNight: { from: 2190, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 2790, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 4195, route: "Ho Chi Minh City ↔ Siem Reap (7N Cruise / 9D Package)" },
+      basis: "Per person, twin-share Deluxe Twin Balcony Suite (APT 9-day Vietnam–Cambodia cruise package from A$6,195 / approx. US$4,195 pp)",
+      inclusions: "All dining across Lemongrass & Indochine private dining, house wines/local beers/spirits, daily shore excursions, port charges, transfers, gratuities & Wi-Fi.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "92m",
+      cabins: "44",
+      guests: "88",
+      crew: "44",
+    },
+    overview: {
+      title: "Boutique Dual-Balcony Elegance",
+      description: "Purpose-built for APT Luxury Travel along the Lower Mekong between Vietnam and Cambodia, the 92-meter Mekong Serenity delivers 1:1 hospitality across 44 dual-balcony suites arranged around a sunlit grand spiral atrium and central passenger elevator.",
+    },
+    design: {
+      title: "French-Indochine Craft & Atrium Lift",
+      description: "Across four spacious passenger decks, colonial brass filigree meets local Cambodian and Vietnamese artistry. A spiral staircase winds around the central elevator shaft connecting Lily, Orchid, and Lotus decks, crowned by a pool and Horizon Pool Bar.",
+      image: "/images/apt_mekong_serenity_foyer_elevator.jpg",
+    },
+    suites: {
+      title: "44 Twin-Balcony Suites with Butler Service",
+      description: "Every stateroom features both a floor-to-ceiling enclosed indoor panoramic lounge window and an open-air sit-out terrace, topped by two 63 m² Angkor two-room owner suites.",
+      image: "/images/apt_mekong_serenity_angkor_suite.jpg",
+      amenities: ["Indoor panoramic lounge & private step-out balcony", "Personal butler service for all suites", "Central elevator connecting accommodation decks", "Spa bath & dual vanity in Lotus Deck suites"],
+    },
+    cabins: [
+      {
+        id: "angkor-suite",
+        name: "Angkor Two-Room Suite (Lotus Deck)",
+        deck: "Lotus Deck (Deck 3)",
+        size: "63 m² (677 sq ft)",
+        balconyType: "Twin Balcony + oversized private terrace with sun loungers",
+        bedOrientation: "Separate bedroom with king bed & private salon",
+        bathroom: "Marble-trimmed bathroom with freestanding spa bath & rain shower",
+        image: "/images/apt_mekong_serenity_angkor_suite.jpg",
+        imageAlt: "APT Mekong Serenity Angkor Two-Room Suite living salon",
+        description: "Flagship Lotus Deck sanctuary with a separate lounge, expansive balcony terrace, walk-in robe, and spa tub.",
+        features: ["Butler service", "Separate bedroom & living room", "Spa bath & shower", "Complimentary laundry"]
+      },
+      {
+        id: "bayon-suite",
+        name: "Bayon Suite (Lotus Deck)",
+        deck: "Lotus Deck (Deck 3)",
+        size: "43 m² (460 sq ft)",
+        balconyType: "Private Twin Balcony (indoor sunroom + outdoor terrace)",
+        bedOrientation: "Queen/king bed facing the river",
+        bathroom: "En-suite with deep soaking spa bath & walk-in shower",
+        image: "/images/apt_mekong_serenity_deluxe_king.jpg",
+        imageAlt: "APT Mekong Serenity King Twin-Balcony Suite overlooking river",
+        description: "Generous Lotus Deck suite near the Harmony Lounge and Horizon Pool, upgraded with oversized terrace seating and spa bath.",
+        features: ["King-size bed", "Indoor & outdoor twin balconies", "Spa tub", "Butler service"]
+      },
+      {
+        id: "deluxe-twin-balcony",
+        name: "Deluxe Twin Balcony Suite (Cat A–E)",
+        deck: "Lily & Orchid Decks",
+        size: "28 m² (300 sq ft)",
+        balconyType: "Panoramic sunroom window + private outdoor balcony",
+        bedOrientation: "Convertible King or twin bedding overlooking water",
+        bathroom: "Contemporary walk-in rain shower with botanical toiletries",
+        image: "/images/apt_mekong_serenity_deluxe_twin.jpg",
+        imageAlt: "APT Mekong Serenity Deluxe Twin Balcony Suite",
+        description: "Light-filled signature suite spanning Lily and Orchid decks with convertible bedding, writing desk, and twin balcony doors.",
+        features: ["Twin Balcony configuration", "Sofa & reading chair", "Individual climate control", "Butler service"]
+      }
+    ],
+    decks: [
+      {
+        name: "Sun Deck",
+        description: "Open-air observation deck with shaded daybeds and 360-degree Mekong panoramas.",
+        features: ["Observation Loungers", "Twilight Sunset Deck", "Open-Air Tai Chi Area"]
+      },
+      {
+        name: "Lotus Deck",
+        description: "Premier deck hosting Angkor and Bayon suites, outdoor swimming pool, Horizon Pool Bar & Grill, fitness room, and Serenity Spa.",
+        features: ["Angkor & Bayon Suites", "Swimming Pool & Horizon Pool Bar", "Serenity Spa & Gym"]
+      },
+      {
+        name: "Orchid Deck",
+        description: "Midship reception atrium with spiral staircase and central elevator, Harmony Lounge & Bar, and Indochine Private Dining.",
+        features: ["Harmony Lounge & Bar", "Indochine Private Dining", "Central Lift Access"]
+      },
+      {
+        name: "Lily Deck",
+        description: "Deluxe Twin Balcony Suites and the main Lemongrass Restaurant serving regional and Western cuisine.",
+        features: ["Lemongrass Restaurant", "Deluxe Twin Balcony Suites", "Reception Stair & Lift"]
+      }
+    ],
+    dining: {
+      title: "Lemongrass Restaurant & Indochine Private Dining",
+      description: "Dine on Mekong river delicacies crafted from fresh market produce in Lemongrass Restaurant, savor intimate tasting menus at Indochine, or grill poolside at Horizon Pool Bar.",
+      image: "/images/apt_mekong_serenity_dining.jpg",
+    },
+    gallery: [
+      "/images/apt_mekong_serenity_exterior.jpg",
+      "/images/apt_mekong_serenity_foyer_elevator.jpg",
+      "/images/apt_mekong_serenity_dining.jpg",
+      "/images/apt_mekong_serenity_sundeck.jpg",
+      "/images/apt_mekong_serenity_lounge.jpg",
+      "/images/apt_mekong_serenity_angkor_suite.jpg",
+      "/images/apt_mekong_serenity_deluxe_king.jpg",
+      "/images/apt_mekong_serenity_deluxe_twin.jpg",
+      "/images/apt_mekong_serenity_culture.jpg",
+      "/images/apt_mekong_serenity_breakfast.jpg"
+    ],
+  },
+
+  "viking-tonle": {
+    slug: "viking-tonle",
+    name: "Viking Tonle",
+    operator: "Viking River Cruises",
+    operatorNote: "Sister ship to Viking Saigon (launched 2025/2026) — adults-only (18+) purpose-built Mekong vessel with midship elevator and infinity pool.",
+    tagline: "Scandinavian serenity sails deeper into the heart of Vietnam and Cambodia.",
+    heroImage: "/images/viking_tonle_exterior.jpg",
+    corridor: "lower-mekong",
+    pricing: {
+      threeNight: { from: 1899, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 2499, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 4299, route: "Ho Chi Minh City ↔ Siem Reap (15D Magnificent Mekong Pkg from $6,999)" },
+      basis: "Per person, twin-share (cruise segment equivalent; Viking markets 15-day Hanoi–Saigon 'Magnificent Mekong' land-and-cruise packages from US$6,999 pp)",
+      inclusions: "Outside staterooms with veranda or French balcony, all meals, beer & wine at lunch/dinner, daily shore excursions, Wi-Fi, port taxes.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "79m",
+      cabins: "40",
+      guests: "80",
+      crew: "58",
+    },
+    overview: {
+      title: "Purpose-Built Sister to Viking Saigon",
+      description: "Inaugurated in 2025 as an identical sister ship to Viking Saigon, Viking Tonle doubles Viking's intimate 80-guest capacity along the Lower Mekong. Designed with clean Nordic blond-wood geometry, a midship passenger elevator connecting all three guest decks, and heated bathroom floors.",
+    },
+    design: {
+      title: "Midship Elevator & Three-Deck Atrium",
+      description: "Across Main, Middle, and Upper decks, guests enjoy panoramic floor-to-ceiling glass in The Restaurant, a shaded Infinity Pool beside the Sky Bar, quiet library lounges, and a dedicated Nordic Spa.",
+      image: "/images/viking_tonle_skybar.jpg",
+    },
+    suites: {
+      title: "40 Outside Staterooms — Explorer Suites to French Balconies",
+      description: "Every room offers river views, Viking Explorer Beds with luxury linens, 24-hour room service, heated bathroom floors, and tranquil understated Scandinavian styling.",
+      image: "/images/viking_tonle_explorer_suite.jpg",
+      amenities: ["Midship elevator linking all 3 passenger decks", "Heated bathroom floors & anti-fog mirrors", "Infinity Pool & open-air Sky Bar", "Adults-only 18+ serene environment"],
+    },
+    cabins: [
+      {
+        id: "explorer-suite",
+        name: "Explorer Suite (Upper Deck)",
+        deck: "Upper Deck",
+        size: "68 m² (732 sq ft)",
+        balconyType: "Private wraparound veranda balcony + separate living area",
+        bedOrientation: "King bed facing sweeping panoramic glass sliders",
+        bathroom: "Spa-grade marble bath with heated floor & complimentary laundry",
+        image: "/images/viking_tonle_explorer_suite.jpg",
+        imageAlt: "Viking Tonle Explorer Suite with king bed and wraparound glass balcony",
+        description: "Flagship Upper Deck two-room suite with complimentary laundry, priority shore excursion embarkation, and wide private veranda.",
+        features: ["Two-room suite layout", "Wraparound veranda", "Heated bathroom floor", "Priority onboarding"]
+      },
+      {
+        id: "veranda-stateroom",
+        name: "Veranda Stateroom (Category A)",
+        deck: "Upper & Middle Decks",
+        size: "24–27 m² (260–290 sq ft)",
+        balconyType: "Private step-out veranda balcony",
+        bedOrientation: "Hotel-style queen bed or twins facing river glass",
+        bathroom: "Walk-in shower, Freyja toiletries & heated tile floor",
+        image: "/images/viking_tonle_veranda_stateroom.jpg",
+        imageAlt: "Viking Tonle Veranda Stateroom overlooking Mekong riverbanks",
+        description: "Floor-to-ceiling sliding glass opens directly onto a furnished private veranda for effortless dawn coffee overlooking Cambodia.",
+        features: ["Step-out veranda", "Elevator access nearby", "Heated bathroom floor", "Mini-bar & 42-inch TV"]
+      },
+      {
+        id: "french-balcony",
+        name: "French Balcony Stateroom (Cat B/C)",
+        deck: "Main & Middle Decks",
+        size: "24 m² (258 sq ft)",
+        balconyType: "Floor-to-ceiling French balcony sliding door",
+        bedOrientation: "Queen/twin bed adjacent to sliding panoramic window",
+        bathroom: "Glass walk-in shower with heated floor",
+        image: "/images/viking_tonle_french_balcony.jpg",
+        imageAlt: "Viking Tonle French Balcony Stateroom with wooden desk and river window",
+        description: "Bright Nordic sanctuary featuring an opening French balcony, desk console, generous closet storage, and silent climate control.",
+        features: ["Floor-to-ceiling sliding glass", "220V universal sockets", "Daily housekeeping", "No inside cabins"]
+      }
+    ],
+    decks: [
+      {
+        name: "Pool & Sky Bar Deck",
+        description: "Shaded Infinity Pool overlooking the stern wake, Sky Bar sofas, and breezy al-fresco relaxation.",
+        features: ["Infinity Plunge Pool", "Sky Bar & Covered Lounge", "Sun Deck Seating"]
+      },
+      {
+        name: "Upper & Middle Decks",
+        description: "Explorer Suites, Veranda and French Balcony cabins, panoramic Lounge, and Nordic Spa & Fitness Center connected by elevator.",
+        features: ["Explorer Suites & Verandas", "Midship Passenger Elevator", "Viking Lounge & Library"]
+      },
+      {
+        name: "Main Deck",
+        description: "French Balcony staterooms alongside The Restaurant and main Guest Services Atrium.",
+        features: ["The Restaurant", "Main Deck French Balconies", "Guest Services"]
+      }
+    ],
+    dining: {
+      title: "The Restaurant & Open-Air Sky Bar",
+      description: "Savor regionally sourced Vietnamese noodles, Khmer amok curries, and timeless European classics inside The Restaurant, accompanied by house wines, beers, and soft drinks at every meal.",
+      image: "/images/viking_tonle_restaurant.jpg",
+    },
+    gallery: [
+      "/images/viking_tonle_exterior.jpg",
+      "/images/viking_tonle_explorer_suite.jpg",
+      "/images/viking_tonle_veranda_stateroom.jpg",
+      "/images/viking_tonle_french_balcony.jpg",
+      "/images/viking_tonle_restaurant.jpg",
+      "/images/viking_tonle_lounge.jpg",
+      "/images/viking_tonle_skybar.jpg",
+      "/images/viking_tonle_pool.jpg",
+      "/images/viking_tonle_spa.jpg",
+      "/images/viking_tonle_library.jpg"
+    ],
+  },
+
+  "ama-maya": {
+    slug: "ama-maya",
+    name: "AmaMaya",
+    operator: "AmaWaterways",
+    operatorNote: "AmaWaterways' newest Mekong vessel debuting January 2027 (twin sister capacity to AmaDara) — 60 twin-balcony suites across Indochine decks.",
+    tagline: "Inspired by Southeast Asian artistry — twin balconies in every stateroom from January 2027.",
+    heroImage: "/images/ama_maya_exterior.jpg",
+    corridor: "lower-mekong",
+    pricing: {
+      threeNight: { from: 1490, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 1790, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 2029, route: "Ho Chi Minh City (My Tho) ↔ Kampong Cham (Charms & Riches of the Mekong)" },
+      basis: "Per person, twin-share (verified partner promotion from $2,029; official 2027 rack fare from $3,400 pp; port charges ~$280 pp extra)",
+      inclusions: "All meals in Main Restaurant & The Chef's Table, unlimited house wine/beer/local spirits, daily shore excursions, Wellness Host classes & Wi-Fi.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "135m",
+      cabins: "60",
+      guests: "120",
+      crew: "54",
+    },
+    overview: {
+      title: "Brand-New 2027 Indochine Sanctuary",
+      description: "Debuting January 2027 alongside sister ship AmaDara on AmaWaterways' Charms and Riches of the Mekong routes, AmaMaya welcomes 120 guests across 60 generously proportioned twin-balcony staterooms and suites crafted with regional hardwoods and contemporary Indochine motifs.",
+    },
+    design: {
+      title: "Three Decks & Two Gourmet Dining Venues",
+      description: "Spanning Tonle Main Deck, Saigon Upper Deck, and Sadec Sun Deck (stair access only), AmaMaya adds a refreshed Saigon Lounge, sun-deck swimming pool, Sadec Spa with three massage suites, fitness studio, and dedicated Chef's Table tasting venue.",
+      image: "/images/ama_maya_lounge.jpg",
+    },
+    suites: {
+      title: "60 Twin-Balcony Staterooms & Suites (Up to 502 sq ft)",
+      description: "Every accommodation features both an indoor French balcony and private outside step-out veranda, rich wooden furnishings, and marble-trimmed baths.",
+      image: "/images/ama_maya_luxury_suite.jpg",
+      amenities: ["Signature French & step-out Twin Balconies", "Specialty The Chef's Table included", "Sadec Sun Deck pool & Wellness Host", "3 Sadec Spa treatment rooms"],
+    },
+    cabins: [
+      {
+        id: "luxury-suite",
+        name: "Luxury Suite (Cat LS — Sadec Deck)",
+        deck: "Sadec Sun Deck",
+        size: "46.6 m² (502 sq ft)",
+        balconyType: "Twin Balcony (French balcony + private step-out veranda)",
+        bedOrientation: "King bed with expansive lounge parlor overlooking river",
+        bathroom: "Marble-trimmed master bath with soaking tub & walk-in shower",
+        image: "/images/ama_maya_luxury_suite.jpg",
+        imageAlt: "AmaMaya Luxury Suite (502 sq ft) with twin balconies",
+        description: "Corner owner-grade sanctuary on the Sadec Sun Deck with separate lounge seating, oversized balconies, and marble soaking tub.",
+        features: ["Largest suites on board", "Soaking bathtub & shower", "Unlimited local spirits & wine", "Twin balconies"]
+      },
+      {
+        id: "suite-cat-s",
+        name: "Suite (Category S — Sadec Deck)",
+        deck: "Sadec Sun Deck",
+        size: "34 m² (366 sq ft)",
+        balconyType: "Private Twin Balconies",
+        bedOrientation: "Queen/king bed facing river glass",
+        bathroom: "Spacious glass-enclosed rain shower & twin vanity",
+        image: "/images/ama_maya_suite.jpg",
+        imageAlt: "AmaMaya Category S Suite (366 sq ft)",
+        description: "Top-deck suite combining a roomy indoor sitting corner with dual French and step-out balcony doors.",
+        features: ["366 sq ft footprint", "Dedicated seating salon", "Individual air conditioning", "Mini-fridge & safe"]
+      },
+      {
+        id: "veranda-stateroom",
+        name: "Veranda Stateroom (Categories A, B & C)",
+        deck: "Tonle, Saigon & Sadec Decks",
+        size: "23.3 m² (251 sq ft)",
+        balconyType: "French balcony + step-out outside balcony",
+        bedOrientation: "Convertible queen or twin bedding overlooking water",
+        bathroom: "En-suite walk-in shower with botanical toiletries",
+        image: "/images/ama_maya_veranda_stateroom.jpg",
+        imageAlt: "AmaMaya 251 sq ft Twin-Balcony Veranda Stateroom",
+        description: "Standard riverview staterooms across all three decks boasting genuine step-out balconies plus French doors at an industry-leading 251 sq ft.",
+        features: ["251 sq ft even in entry category", "Twin balconies in all rooms", "Marble-trimmed bathroom", "Sip & Sail daily cocktails"]
+      }
+    ],
+    decks: [
+      {
+        name: "Sadec Sun Deck",
+        description: "Top deck with Luxury & Category S Suites, Sun Deck Pool, Fitness Room, and Sadec Spa.",
+        features: ["Swimming Pool & Loungers", "Sadec Spa (3 Rooms)", "Luxury Suites"]
+      },
+      {
+        name: "Saigon Upper Deck",
+        description: "Features Category A & B Veranda Staterooms plus the panoramic Saigon Lounge & The Chef's Table.",
+        features: ["Saigon Lounge & Bar", "The Chef's Table", "Category A & B Staterooms"]
+      },
+      {
+        name: "Tonle Main Deck",
+        description: "Houses the Main Restaurant alongside Category C Veranda Staterooms.",
+        features: ["The Mekong Main Restaurant", "Category C Twin-Balcony Rooms"]
+      }
+    ],
+    dining: {
+      title: "Main Restaurant & The Chef's Table",
+      description: "AmaWaterways pairs Vietnamese pho, Cha Ca fish, and Khmer dishes alongside Western fine dining inside the Main Restaurant and an intimate complimentary multi-course tasting evening at The Chef's Table.",
+      image: "/images/ama_maya_restaurant.jpg",
+    },
+    gallery: [
+      "/images/ama_maya_exterior.jpg",
+      "/images/ama_maya_luxury_suite.jpg",
+      "/images/ama_maya_suite.jpg",
+      "/images/ama_maya_veranda_stateroom.jpg",
+      "/images/ama_maya_restaurant.jpg",
+      "/images/ama_maya_lounge.jpg"
+    ],
+  },
+
+  "avalon-siem-reap": {
+    slug: "avalon-siem-reap",
+    name: "Avalon Siem Reap",
+    operator: "Avalon Waterways",
+    operatorNote: "Twin sister ship to Avalon Saigon — 18 all-suite Open-Air Balcony vessel (36 guests max), Pandaw-built to sail end-to-end without motorcoach delays when water permits.",
+    tagline: "All-suite open-air riverbeds, built shallow to sail further toward Angkor.",
+    heroImage: "/images/avalon_siem_reap_exterior.jpg",
+    corridor: "lower-mekong",
+    pricing: {
+      threeNight: { from: 1750, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 2350, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 3889, route: "Ho Chi Minh City ↔ Siem Reap" },
+      basis: "Per person, twin-share Panorama Suite",
+      inclusions: "All meals onboard, complimentary regional beer, wine & spirits with meals, guided excursions, port charges & Wi-Fi.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "59.4m",
+      cabins: "18",
+      guests: "36",
+      crew: "24",
+    },
+    overview: {
+      title: "36-Guest Sister to Avalon Saigon",
+      description: "Custom-crafted to navigate shallow Mekong tributaries directly between Ho Chi Minh City and Cambodia, the 36-passenger Avalon Siem Reap shares identical boutique Open-Air Balcony suite engineering with Avalon Saigon across two intimate suite decks.",
+    },
+    design: {
+      title: "Wide-Angle Windows & Colonial Teak Craft",
+      description: "With 24 crew serving a maximum of 36 guests, public areas feel like a private club—combining an air-conditioned Panorama Lounge, breezy Observation Lounge with shaded daybeds, intimate dining salon, fitness room, and spa.",
+      image: "/images/avalon_siem_reap_sundeck.jpg",
+    },
+    suites: {
+      title: "18 Panorama Suites (245 sq ft Open-Air Balcony)",
+      description: "Every guest sleeps facing wide river scenery rather than an interior wall, thanks to signature 14-foot wall-to-wall windows that slide open 9 feet.",
+      image: "/images/avalon_siem_reap_panorama_suite.jpg",
+      amenities: ["River-facing Comfort Collection Beds", "9-foot retractable Open-Air Balcony", "Boutique 36-guest intimacy", "24/7 complimentary espresso & tea"],
+    },
+    cabins: [
+      {
+        id: "panorama-suite-upper",
+        name: "Upper Deck Panorama Suite (Tonle Deck)",
+        deck: "Tonle Upper Deck",
+        size: "22.8 m² (245 sq ft)",
+        balconyType: "Wall-to-wall retractable Open-Air Balcony",
+        bedOrientation: "Bed directly facing sliding panoramic glass",
+        bathroom: "Marble-countered shower bath with L'Occitane bath products",
+        image: "/images/avalon_siem_reap_panorama_suite.jpg",
+        imageAlt: "Avalon Siem Reap Upper Deck Panorama Suite with red love-seat & river windows",
+        description: "Elevated Tonle Deck suites featuring Avalon's open-air screen windows, seated window lounge, and signature memory-foam mattress toppers.",
+        features: ["245 sq ft open concept", "14ft panoramic slider", "Individual climate control", "Flat-screen TV"]
+      },
+      {
+        id: "panorama-suite-main",
+        name: "Main Deck Panorama Suite (Mekong Deck)",
+        deck: "Mekong Main Deck",
+        size: "22.8 m² (245 sq ft)",
+        balconyType: "Wall-to-wall Open-Air Balcony",
+        bedOrientation: "Bed directly facing sliding river glass",
+        bathroom: "Spacious shower bathroom with hairdryer & plush robes",
+        image: "/images/avalon_saigon_stateroom_bed.jpg",
+        imageAlt: "Avalon Siem Reap Main Deck Panorama Suite",
+        description: "Same 245 sq ft layout on the main Mekong Deck—steps from the Panorama Dining Room for effortless single-level dining.",
+        features: ["Identical 245 sq ft footprint", "Same-level restaurant access", "Ample wardrobe storage", "Free Wi-Fi"]
+      }
+    ],
+    decks: [
+      {
+        name: "Observation Deck",
+        description: "Open-air bow and stern lounge deck with cushioned wicker seating, shade umbrellas, and sunset skyline views.",
+        features: ["Open-Air Sky Lounge", "Shaded Bar Service", "360° River Views"]
+      },
+      {
+        name: "Tonle Upper Deck",
+        description: "Upper Panorama Suites, glass-lined Panorama Lounge & Bar, library corner, and onboard spa treatment suite.",
+        features: ["Panorama Lounge & Bar", "Upper Deck Suites", "Spa & Fitness Room"]
+      },
+      {
+        name: "Mekong Main Deck",
+        description: "Hosts the intimate Panorama Dining Room and Main Deck Panorama Suites without stair climbs to meals.",
+        features: ["Panorama Dining Room", "Main Deck Suites", "Reception Lobby"]
+      }
+    ],
+    dining: {
+      title: "Avalon Dining Room & Panorama Bar",
+      description: "Chef-prepared four-course à la carte dinners pair vibrant Vietnamese street-food flavors with Western staples in a single seating dining salon alongside local wines and beers.",
+      image: "/images/avalon_siem_reap_dining.jpg",
+    },
+    gallery: [
+      "/images/avalon_siem_reap_exterior.jpg",
+      "/images/avalon_siem_reap_panorama_suite.jpg",
+      "/images/avalon_siem_reap_dining.jpg",
+      "/images/avalon_siem_reap_lounge.jpg",
+      "/images/avalon_siem_reap_sundeck.jpg",
+      "/images/avalon_siem_reap_observation.jpg",
+      "/images/avalon_siem_reap_spa.jpg"
+    ],
+  },
+
+  "la-marguerite": {
+    slug: "la-marguerite",
+    name: "RV La Marguerite",
+    operator: "Mekong River Cruises / European Charter",
+    operatorNote: "Classic 46-cabin French-colonial vessel popular with European small-ship charters (Riviera/Plantours), featuring Sun Deck pool and 41 m² Terrace Suites.",
+    tagline: "Timeless French-colonial grace — teak galleries, sunlit pool, and 46 private havens.",
+    heroImage: "/images/la_marguerite_exterior.jpg",
+    corridor: "lower-mekong",
+    pricing: {
+      threeNight: { from: 1150, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 1420, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 1904, route: "Ho Chi Minh City ↔ Siem Reap" },
+      basis: "Per person, twin-share Main Deck Superior Cabin (early-bird seasonal promotions from $1,904; rack from $2,800 pp)",
+      inclusions: "Full board in Panoramic Restaurant, onboard guided excursions, entrance fees, morning tai chi & cultural performances.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "71m",
+      cabins: "46",
+      guests: "92",
+      crew: "38",
+    },
+    overview: {
+      title: "French-Colonial Steel-Hulled Pioneer",
+      description: "Named after French novelist Marguerite Duras, the 71-meter RV La Marguerite blends Indochinese dark-teak craftsmanship with international stability across four passenger decks. Hosting 92 guests in 46 outside cabins, she delivers exceptional value for 7-night Vietnam–Cambodia sailings.",
+    },
+    design: {
+      title: "Sun Deck Swimming Pool & Saigon Lounge",
+      description: "Warm herringbone hardwood walls, Art Deco brass sconces, a full-beam Panoramic Restaurant, breezy Saigon Lounge, tranquil spa suites, and an open-air swimming pool atop the Sun Deck.",
+      image: "/images/la_marguerite_pool.jpg",
+    },
+    suites: {
+      title: "46 Outside Cabins & 41 m² Sun Deck Terrace Suites",
+      description: "Accommodations scale from cozy 20 m² picture-window cabins on the Main Deck to private French balconies on Upper/Panorama decks and spa-tub Terrace Suites atop the vessel.",
+      image: "/images/la_marguerite_suite.jpg",
+      amenities: ["Outdoor swimming pool on Sun Deck", "Full spa, massage & gym facilities", "Saigon Lounge library & cultural shows", "En-suite showers & whirlpool tubs in Terrace Suites"],
+    },
+    cabins: [
+      {
+        id: "terrace-suite",
+        name: "Terrace / Indochina Suite (Sun Deck)",
+        deck: "Sun Deck",
+        size: "41 m² (441 sq ft)",
+        balconyType: "Expansive private open-air balcony terrace",
+        bedOrientation: "King bed overlooking private veranda terrace",
+        bathroom: "Large marble bath with whirlpool jacuzzi & separate shower",
+        image: "/images/la_marguerite_suite.jpg",
+        imageAlt: "RV La Marguerite teak Terrace Suite with king bed",
+        description: "Top-deck corner residences with private terrace loungers, generous sofa salon, and whirlpool bathtub.",
+        features: ["Whirlpool tub & shower", "Private outdoor terrace", "King bed & lounge", "Mini-bar & bathrobes"]
+      },
+      {
+        id: "deluxe-balcony",
+        name: "Deluxe French Balcony Cabin (Upper & Panorama)",
+        deck: "Upper & Panorama Decks",
+        size: "21 m² (226 sq ft)",
+        balconyType: "Sliding French balcony glass door",
+        bedOrientation: "Twin or queen bed facing private French balcony",
+        bathroom: "Tiled en-suite bathroom with glass shower & hairdryer",
+        image: "/images/la_marguerite_deluxe_cabin.jpg",
+        imageAlt: "RV La Marguerite Deluxe herringbone teak cabin",
+        description: "Traditional dark herringbone teak interiors with tall French doors opening onto river breezes.",
+        features: ["French balcony doors", "Individual AC & TV", "Writing vanity & safe", "Tea/coffee station"]
+      }
+    ],
+    decks: [
+      {
+        name: "Sun Deck",
+        description: "Houses two Terrace Suites alongside the outdoor swimming pool, shaded pool bar, gym, and spa massage rooms.",
+        features: ["Swimming Pool & Loungers", "Sun Deck Bar", "Spa & Fitness Room"]
+      },
+      {
+        name: "Panorama Deck",
+        description: "Home to the Saigon Lounge & Bar, library, boutique shop, Junior Suites, and Deluxe balcony staterooms.",
+        features: ["Saigon Lounge & Bar", "Library & Boutique", "Deluxe Balcony Cabins"]
+      },
+      {
+        name: "Upper Deck",
+        description: "Features Deluxe French Balcony staterooms with quiet midship corridors.",
+        features: ["Deluxe Balcony Staterooms", "Promenade Walkway"]
+      },
+      {
+        name: "Main Deck",
+        description: "Main Reception Lobby, Panoramic Dining Restaurant, and Superior river-window staterooms.",
+        features: ["Panoramic Dining Restaurant", "Main Deck Picture-Window Cabins"]
+      }
+    ],
+    dining: {
+      title: "Panoramic Restaurant & Saigon Lounge",
+      description: "Open-seating dining room accommodating all guests together for themed Asian buffets, regional Khmer specialities, and classic continental dinners.",
+      image: "/images/la_marguerite_dining.jpg",
+    },
+    gallery: [
+      "/images/la_marguerite_exterior.jpg",
+      "/images/la_marguerite_pool.jpg",
+      "/images/la_marguerite_sundeck.jpg",
+      "/images/la_marguerite_dining.jpg",
+      "/images/la_marguerite_spa.jpg",
+      "/images/la_marguerite_deluxe_cabin.jpg",
+      "/images/la_marguerite_suite.jpg"
+    ],
+  },
+
+  "mekong-prestige": {
+    slug: "mekong-prestige",
+    name: "RV Mekong Prestige II",
+    operator: "Mekong River Cruises / Riviera Travel Charter",
+    operatorNote: "Refined 32-cabin French-balcony sister cruiser operating classic 7-night Vietnam–Cambodia routes (frequently chartered by Riviera Travel & European operators).",
+    tagline: "Sixty-four guests max, French balconies in every room, and panoramic sun-deck calm.",
+    heroImage: "/images/mekong_prestige_exterior.jpg",
+    corridor: "lower-mekong",
+    pricing: {
+      threeNight: { from: 2085, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 2309, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 4182, route: "Ho Chi Minh City ↔ Siem Reap" },
+      basis: "Per person, twin-share Main Deck Stateroom",
+      inclusions: "Full board in Upper Deck restaurant, guided excursions & entrance fees, coffee/tea, onboard cultural briefings.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "68m",
+      cabins: "32",
+      guests: "64",
+      crew: "30",
+    },
+    overview: {
+      title: "French-Balcony Boutique Comfort",
+      description: "Launched in late 2013 with 32 spacious outside suites for just 64 passengers, RV Mekong Prestige II balances refined Indochinese dark-teak charm with bright sunlit living areas, a tranquil top-deck whirlpool/plunge pool, and dedicated wellness facilities.",
+    },
+    design: {
+      title: "Spacious Lounges & Sun Deck Plunge Pool",
+      description: "All three decks emphasize uncrowded public space—featuring a single-seating panoramic Upper Deck restaurant, wraparound teak Salon Lounge, gym, spa massage suites, and an open shaded terrace bar.",
+      image: "/images/mekong_prestige_sundeck_pool.jpg",
+    },
+    suites: {
+      title: "Terrace Suites, Junior Suites & French-Balcony Staterooms",
+      description: "All 32 staterooms measure 20 to 28 m² and feature opening French balconies or private terraces, twin or double bedding, sitting corners, and tiled en-suite showers.",
+      image: "/images/mekong_prestige_terrace_suite.jpg",
+      amenities: ["French balconies in all 32 cabins", "Whirlpool plunge pool & sun terrace", "30 crew serving max 64 guests", "Single-seating Upper Deck restaurant"],
+    },
+    cabins: [
+      {
+        id: "terrace-suite",
+        name: "Terrace Suite (Upper Deck)",
+        deck: "Upper Deck",
+        size: "28 m² (301 sq ft)",
+        balconyType: "Private furnished outside terrace + French balcony",
+        bedOrientation: "Queen/king bed facing private sun terrace",
+        bathroom: "En-suite bathroom with whirlpool bath & walk-in shower",
+        image: "/images/mekong_prestige_terrace_suite.jpg",
+        imageAlt: "RV Mekong Prestige II Terrace Suite with panoramic terrace doors",
+        description: "Two forward-facing Upper Deck flagship suites enjoying generous private outdoor balconies and upgraded marble bathrooms.",
+        features: ["28 m² floor plan", "Private outdoor terrace", "Sofa seating & writing desk", "Satellite TV & mini-bar"]
+      },
+      {
+        id: "junior-suite",
+        name: "Junior Suite (Main Deck)",
+        deck: "Main Deck",
+        size: "24–25 m² (260 sq ft)",
+        balconyType: "Private French balcony slider",
+        bedOrientation: "King bed facing river panorama",
+        bathroom: "Private bath with upgraded shower/tub amenities",
+        image: "/images/mekong_prestige_junior_suite.jpg",
+        imageAlt: "RV Mekong Prestige II Junior Suite",
+        description: "Two oversized suites on Main Deck offering extra sitting space and wide river views right at waterline.",
+        features: ["25 m² generous space", "French balcony", "Individual air-conditioning", "Daily turndown"]
+      },
+      {
+        id: "stateroom-cabin",
+        name: "Stateroom Cabin (Main & Upper Deck)",
+        deck: "Main & Upper Decks",
+        size: "20–22 m² (215–237 sq ft)",
+        balconyType: "Floor-to-ceiling sliding French balcony",
+        bedOrientation: "Twin or queen beds overlooking river",
+        bathroom: "En-suite walk-in shower & hairdryer",
+        image: "/images/mekong_prestige_main_twin.jpg",
+        imageAlt: "RV Mekong Prestige II Twin Stateroom with French balcony",
+        description: "Clean, sunlit outside staterooms with twin/queen configuration, armchair seating, and writing console.",
+        features: ["French balcony in every room", "Writing desk & wardrobe", "Safety box & hairdryer", "Low density 64-guest ship"]
+      }
+    ],
+    decks: [
+      {
+        name: "Sun Deck",
+        description: "Shaded loungers, open-air whirlpool plunge pool, and al-fresco terrace bar plus compact fitness studio and spa.",
+        features: ["Whirlpool Plunge Pool", "Open Terrace Bar", "Fitness Room & Spa"]
+      },
+      {
+        name: "Upper Deck",
+        description: "Home to the two Terrace Suites, Upper Staterooms, Panoramic Lounge, and main single-seating dining restaurant.",
+        features: ["Panoramic Salon & Lounge", "Upper Deck Restaurant", "Terrace Suites & Cabins"]
+      },
+      {
+        name: "Main Deck",
+        description: "Features Reception Desk, Junior Suites, and 14 Main Deck Staterooms.",
+        features: ["Reception Lobby", "Junior Suites", "Main Deck Cabins"]
+      }
+    ],
+    dining: {
+      title: "Panoramic Restaurant & Terrace Bar",
+      description: "Elevated on the Upper Deck with panoramic windows on both sides, serving freshly prepared Asian fusion dinners alongside European breakfast and lunch menus.",
+      image: "/images/mekong_prestige_salon.jpg",
+    },
+    gallery: [
+      "/images/mekong_prestige_exterior.jpg",
+      "/images/mekong_prestige_sundeck_pool.jpg",
+      "/images/mekong_prestige_salon.jpg",
+      "/images/mekong_prestige_terrace_bar.jpg",
+      "/images/mekong_prestige_terrace_suite.jpg",
+      "/images/mekong_prestige_junior_suite.jpg",
+      "/images/mekong_prestige_upper_double.jpg",
+      "/images/mekong_prestige_main_twin.jpg",
+      "/images/mekong_prestige_upper_suite.jpg"
+    ],
+  },
+
+  "toum-tiou-i": {
+    slug: "toum-tiou-i",
+    name: "RV Toum Tiou I",
+    operator: "CF Mekong / CroisiEurope",
+    operatorNote: "Sibling to RV Toum Tiou II — ultra-intimate 10-cabin pioneer built with a 1.7m shallow draft to sail all the way to Siem Reap port.",
+    tagline: "Ten cabins, shallow draft, and uninterrupted navigation across Lake Tonle Sap.",
+    heroImage: "/images/toum_tiou_i_exterior.jpg",
+    corridor: "lower-mekong",
+    pricing: {
+      threeNight: { from: 1250, route: "Phnom Penh ↔ Koh Kong / Delta" },
+      fourNight: { from: 1590, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 2299, route: "Ho Chi Minh City ↔ Siem Reap" },
+      basis: "Per person, twin-share (Promotional rates from $2,299; standard 7N rack $3,065 pp)",
+      inclusions: "Full-board Asian & French-inspired dining, guided village excursions, entrance fees & onboard cultural briefings.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "38m",
+      cabins: "10",
+      guests: "20",
+      crew: "14",
+    },
+    overview: {
+      title: "Pioneer Expedition for 20 Guests",
+      description: "Launched in 2002 as Cambodia's first international-standard overnight river ship, RV Toum Tiou I carries just 20 travelers across 10 outside cabins. Its shallow 1.7m draft navigates narrow canals and crosses Tonle Sap lake during high/shoulder months where large 90-passenger vessels cannot.",
+    },
+    design: {
+      title: "No Crowds, Direct Dockings & Teak Patios",
+      description: "Intimate proportions eliminate elevators, spas, and big-ship formality in favor of an open shaded sun deck, panoramic bar lounge, and warm river-level hospitality from 14 devoted crew.",
+      image: "/images/toum_tiou_i_sundeck.jpg",
+    },
+    suites: {
+      title: "10 Outside Staterooms Opening to River Air",
+      description: "All 10 cabins sit on Main and Upper decks with big sliding windows, teak trim, individual climate control, and private showers.",
+      image: "/images/toum_tiou_i_upper_cabin.jpg",
+      amenities: ["Max 20 guests (10 cabins total)", "Shallow 1.7m draft crosses Tonle Sap", "Open-air Roof Patio & Bar", "No elevators (two compact decks)"],
+    },
+    cabins: [
+      {
+        id: "upper-deck-cabin",
+        name: "Upper Deck Outside Cabin",
+        deck: "Upper Deck",
+        size: "11 m² (118 sq ft)",
+        balconyType: "Large panoramic picture window",
+        bedOrientation: "Double or twin bedding with wood paneling",
+        bathroom: "En-suite shower & toilet",
+        image: "/images/toum_tiou_i_upper_cabin.jpg",
+        imageAlt: "RV Toum Tiou I Upper Deck Cabin",
+        description: "Elevated staterooms with sweeping daylight views and quiet access directly out toward the bar lounge.",
+        features: ["Panoramic opening window", "Air-conditioning", "Teak cabinetry", "Daily housekeeping"]
+      },
+      {
+        id: "main-deck-cabin",
+        name: "Main Deck Outside Cabin",
+        deck: "Main Deck",
+        size: "10 m² (108 sq ft)",
+        balconyType: "River-view window opening to side promenade",
+        bedOrientation: "Double bed or twin bunks",
+        bathroom: "Private hot shower bathroom",
+        image: "/images/toum_tiou_i_main_cabin.jpg",
+        imageAlt: "RV Toum Tiou I Main Deck Cabin",
+        description: "Traditional colonial wood cabin sitting just above waterline steps from the main dining salon.",
+        features: ["Close to dining room", "Private en-suite bath", "Safety deposit box", "Shore-access level"]
+      }
+    ],
+    decks: [
+      {
+        name: "Roof Sun Deck",
+        description: "Canopy-shaded teak observation deck with cushioned loungers and cocktail tables.",
+        features: ["Shaded Observation Patio", "Sun Loungers", "360° Horizon Views"]
+      },
+      {
+        name: "Upper Deck",
+        description: "Houses the Bar Lounge and Upper Deck Outside Cabins.",
+        features: ["Panorama Bar Lounge", "Upper Deck Cabins"]
+      },
+      {
+        name: "Main Deck",
+        description: "Indoor air-conditioned Restaurant Salon and Main Deck cabins.",
+        features: ["Dining Salon", "Main Deck Cabins", "Gangway Access"]
+      }
+    ],
+    dining: {
+      title: "Intimate Dining Salon & Bar",
+      description: "Family-style Cambodian and Vietnamese menus cooked fresh from local morning markets alongside French café breakfasts.",
+      image: "/images/toum_tiou_i_dining.jpg",
+    },
+    gallery: [
+      "/images/toum_tiou_i_exterior.jpg",
+      "/images/toum_tiou_i_sundeck.jpg",
+      "/images/toum_tiou_i_dining.jpg",
+      "/images/toum_tiou_i_lounge.jpg",
+      "/images/toum_tiou_i_upper_cabin.jpg",
+      "/images/toum_tiou_i_main_cabin.jpg"
+    ],
+  },
+
+  "mekong-eyes-explorer": {
+    slug: "mekong-eyes-explorer",
+    name: "Mekong Eyes Explorer",
+    operator: "Mekong Eyes",
+    operatorNote: "Newest Indochine wood cruiser from Mekong Eyes — bridging short 2–3D Mekong Delta cruises and cross-border Vietnam–Cambodia routes (16 cabins).",
+    tagline: "Hardwood Indochine craftsmanship scaled for hidden Mekong Delta arteries.",
+    heroImage: "/images/mekong_eyes_explorer_exterior.jpg",
+    corridor: "lower-mekong",
+    pricing: {
+      threeNight: { from: 950, route: "Saigon ↔ Can Tho / Chau Doc (3N Delta & Border)" },
+      fourNight: { from: 1380, route: "Can Tho ↔ Phnom Penh" },
+      sevenNight: { from: 2290, route: "Ho Chi Minh City ↔ Phnom Penh / Siem Reap" },
+      basis: "Per person, twin-share (2D/1N Mekong Delta voyages also operate from US$485 pp)",
+      inclusions: "All meals onboard, bilingual local guide, sampan & cycling excursions, floating market boat trip, mineral water.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "55m",
+      cabins: "16",
+      guests: "32",
+      crew: "16",
+    },
+    overview: {
+      title: "Flexible Delta & Cross-Border Wooden Ship",
+      description: "Launched in 2016/2017 by Mekong Eyes, the 55-meter Mekong Eyes Explorer blends polished tropical hardwood, wide teak sundecks, and shallow-water flexibility across 16 staterooms—sailing both vibrant Mekong Delta 2–3 day circuits and longer border voyages.",
+    },
+    design: {
+      title: "Sail-Canopy Dining & Upper Veranda Lounges",
+      description: "Designed for breezy open-air living: an upper sail-shaded observation bar, panoramic indoor dining room, wooden lounge salon, and four upper-deck suites featuring private balconies.",
+      image: "/images/mekong_eyes_explorer_sundeck.jpg",
+    },
+    suites: {
+      title: "12 Superior Picture-Window Cabins & 4 Balcony Suites",
+      description: "Clean wooden cabins dressed in crisp white cotton and brass lamps, pairing cool AC comfort with sliding windows or upper balcony views.",
+      image: "/images/mekong_eyes_explorer_balcony.jpg",
+      amenities: ["4 Upper Deck Balcony Suites with daybeds", "12 Superior river-window cabins", "Twin open-air canopy decks", "16 crew serving max 32 guests"],
+    },
+    cabins: [
+      {
+        id: "upper-balcony-suite",
+        name: "Upper Deck Private Balcony Suite",
+        deck: "Upper Deck",
+        size: "22 m² (237 sq ft)",
+        balconyType: "Private furnished balcony with daybed",
+        bedOrientation: "Double bed facing floor-to-ceiling balcony doors",
+        bathroom: "En-suite walk-in shower & toiletries",
+        image: "/images/mekong_eyes_explorer_balcony.jpg",
+        imageAlt: "Mekong Eyes Explorer Upper Deck private balcony overlooking sunset river",
+        description: "Four sought-after Upper Deck suites offering private outside café seating and uninterrupted sunset vistas.",
+        features: ["Private step-out balcony", "Panoramic daybed", "Individual AC", "En-suite hot shower"]
+      },
+      {
+        id: "superior-cabin",
+        name: "Superior Riverview Cabin",
+        deck: "Main Deck",
+        size: "17 m² (183 sq ft)",
+        balconyType: "Large panoramic picture windows",
+        bedOrientation: "Double or twin bedding facing river windows",
+        bathroom: "Private en-suite shower room",
+        image: "/images/mekong_eyes_explorer_cabin.jpg",
+        imageAlt: "Mekong Eyes Explorer Superior Double Cabin",
+        description: "Twelve Main Deck hardwood cabins featuring crisp linen, brass bedside sconces, and big picture windows.",
+        features: ["Large panoramic window", "Timber paneling", "Climate control", "Daily housekeeping"]
+      }
+    ],
+    decks: [
+      {
+        name: "Top Sun & Canopy Deck",
+        description: "White sail-canopy shade over teak bar stools, loungers, and open-air twilight cocktails.",
+        features: ["Canopy Sun Deck", "Open-Air Bar", "Sunset Daybeds"]
+      },
+      {
+        name: "Upper Deck",
+        description: "Four Private Balcony Suites, breezy indoor Salon Lounge, and Upper Dining Terrace.",
+        features: ["Private Balcony Suites", "Hardwood Lounge Salon", "Al-Fresco Terrace"]
+      },
+      {
+        name: "Main Deck",
+        description: "Main Restaurant Hall and 12 Superior Picture-Window Cabins.",
+        features: ["Panoramic Restaurant", "Superior Cabins"]
+      }
+    ],
+    dining: {
+      title: "Panoramic Hardwood Dining Hall",
+      description: "Southern Vietnamese clay-pot delicacies, crispy Elephant Ear fish, fresh Delta tropical fruits, and Western breakfast favorites served with wide window views.",
+      image: "/images/mekong_eyes_explorer_dining.jpg",
+    },
+    gallery: [
+      "/images/mekong_eyes_explorer_exterior.jpg",
+      "/images/mekong_eyes_explorer_sunrise.jpg",
+      "/images/mekong_eyes_explorer_sundeck.jpg",
+      "/images/mekong_eyes_explorer_dining.jpg",
+      "/images/mekong_eyes_explorer_lounge.jpg",
+      "/images/mekong_eyes_explorer_balcony.jpg",
+      "/images/mekong_eyes_explorer_cabin.jpg"
+    ],
+  },
+
+  "mekong-dawn": {
+    slug: "mekong-dawn",
+    name: "Mekong Dawn",
+    operator: "Mekong Dawn / Neang Neakii Cruises",
+    operatorNote: "Intimate 8-cabin traditional Cambodian hardwood cruiser operating off-the-beaten-path Tonle Sap & Phnom Penh–Siem Reap overnight voyages.",
+    tagline: "Eight Khmer hardwood cabins drifting quietly between Phnom Penh and Angkor.",
+    heroImage: "/images/mekong_dawn_exterior.jpg",
+    corridor: "lower-mekong",
+    pricingLabels: ["1 Night (2D/1N)", "2 Nights (3D/2N)", "3 Nights (4D/3N)"],
+    pricing: {
+      threeNight: { from: 450, route: "Phnom Penh Local Loop / Oudong (2D/1N)" },
+      fourNight: { from: 694, route: "Phnom Penh ↔ Kampong Chhnang / Siem Reap (3D/2N)" },
+      sevenNight: { from: 842, route: "Phnom Penh ↔ Siem Reap (4D/3N Classic Cambodia)" },
+      basis: "Per person, twin-share Main Deck Superior Cabin",
+      inclusions: "Full board Cambodian gastronomy, private boat excursions to silver & pottery villages, cycling, local guides & national park entry.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "36m",
+      cabins: "8",
+      guests: "16",
+      crew: "10",
+    },
+    overview: {
+      title: "Boutique Cambodian Timber Riverboat",
+      description: "Hand-built in Cambodia in 2014 from local hardwoods (also chartered regionally as Neang Neakii), Mekong Dawn hosts no more than 16 guests across 8 cabins—offering serene 2- to 4-day Cambodian cultural immersion along the Tonle Sap and Upper Cambodian Mekong.",
+    },
+    design: {
+      title: "Shaded Teak Lounge & Open Upper Terrace",
+      description: "Warm timber decking, daybeds overlooking floating hamlets, an intimate air-conditioned restaurant salon, and direct boat-level boarding into Cambodian rural islands.",
+      image: "/images/mekong_dawn_sundeck.jpg",
+    },
+    suites: {
+      title: "8 Handcrafted Hardwood Staterooms",
+      description: "Six 13.5 m² Main Deck Superior cabins plus two Upper Deck Deluxe cabins opening onto elevated viewing decks.",
+      image: "/images/mekong_dawn_upper_cabin.jpg",
+      amenities: ["Strict 16-guest max capacity", "Cambodian-built local timber hull", "All outside openable windows", "Silent night moorings away from city noise"],
+    },
+    cabins: [
+      {
+        id: "upper-deluxe",
+        name: "Upper Deck Deluxe Cabin",
+        deck: "Upper Deck",
+        size: "14.5 m² (156 sq ft)",
+        balconyType: "Openable panoramic windows & shared upper teak promenade",
+        bedOrientation: "Double bed looking onto open teak deck",
+        bathroom: "En-suite walk-in hot shower & basin",
+        image: "/images/mekong_dawn_upper_cabin.jpg",
+        imageAlt: "Mekong Dawn Upper Deck Double Cabin",
+        description: "Two quiet Upper Deck cabins steps from sun loungers and outdoor cocktail seating.",
+        features: ["Upper Deck vantage", "Double bed layout", "Air-conditioning", "Openable river windows"]
+      },
+      {
+        id: "main-superior",
+        name: "Main Deck Superior Cabin",
+        deck: "Main Deck",
+        size: "13.5 m² (145 sq ft)",
+        balconyType: "Twin openable wood-shuttered windows",
+        bedOrientation: "Twin single beds or double setup",
+        bathroom: "En-suite modern hot shower bathroom",
+        image: "/images/mekong_dawn_main_cabin.jpg",
+        imageAlt: "Mekong Dawn Main Deck Twin Cabin",
+        description: "Six cozy timber cabins along the Main Deck with natural river ventilation, AC, and direct access to dining.",
+        features: ["Twin or double bedding", "Natural wood interior", "Above-waterline cabins", "Direct salon access"]
+      }
+    ],
+    decks: [
+      {
+        name: "Upper Deck",
+        description: "Open-air bow and stern sun loungers, two Deluxe Cabins, and sheltered bar lounge.",
+        features: ["Sun Loungers", "Bar Lounge", "2 Upper Cabins"]
+      },
+      {
+        name: "Main Deck",
+        description: "Indoor Khmer dining room alongside six Main Deck Superior Cabins and embarkation deck.",
+        features: ["Cambodian Dining Hall", "6 Main Cabins", "Quiet Night Mooring"]
+      }
+    ],
+    dining: {
+      title: "Khmer River Kitchen",
+      description: "Traditional Khmer family feasts featuring fresh Mekong river fish, green mango salads, lemongrass platters, and rice paper spring rolls.",
+      image: "/images/mekong_dawn_dining.jpg",
+    },
+    gallery: [
+      "/images/mekong_dawn_exterior.jpg",
+      "/images/mekong_dawn_sundeck.jpg",
+      "/images/mekong_dawn_lounge.jpg",
+      "/images/mekong_dawn_dining.jpg",
+      "/images/mekong_dawn_upper_cabin.jpg",
+      "/images/mekong_dawn_main_cabin.jpg"
+    ],
+  },
+
+  "mekong-saga": {
+    slug: "mekong-saga",
+    name: "Mekong Saga",
+    operator: "Indochina Sails",
+    operatorNote: "New 24-suite Indochine boutique river resort vessel from Indochina Sails sailing Vietnam's Mekong Delta (Cai Be ↔ Can Tho) with rooftop infinity pool.",
+    tagline: "Viet-Champa heritage artistry with an onboard infinity pool and mini-golf in the Delta.",
+    heroImage: "/images/mekong_saga_exterior.jpg",
+    corridor: "mekong-delta",
+    pricingLabels: ["1 Night (2D/1N)", "2 Nights (3D/2N)", "Private Charter"],
+    pricing: {
+      threeNight: { from: 239, route: "Cai Be ↔ Can Tho (2 Days / 1 Night)" },
+      fourNight: { from: 540, route: "Saigon – Cai Be – Can Tho – Vinh Long (3 Days / 2 Nights)" },
+      sevenNight: { from: 0, route: "Full-Vessel Private Delta Charter" },
+      basis: "Per person, twin-share Mekong Suite (introductory seasonal packages from $239–$301 pp)",
+      inclusions: "Gourmet Mekong Delta & international meals, infinity pool, rooftop mini-golf, floating market excursions & shuttle transfers optional.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "60m",
+      cabins: "24",
+      guests: "48",
+      crew: "24",
+    },
+    overview: {
+      title: "Resort-Style Boutique Luxury in the Delta",
+      description: "Bringing three decades of Indochina Sails maritime craft to Southern Vietnam, the 60-meter Mekong Saga introduces rare resort-grade indulgence to 1- and 2-night Delta voyages: an elevated infinity swimming pool, rooftop putting green, Horizon Bar, and 24 Indochine-painted suites.",
+    },
+    design: {
+      title: "Viet-Champa Motifs & Horizon Bar",
+      description: "Bold emerald-lacquer wainscoting, warm brass wall lanterns, lotus artwork inside Horizon Bar & Lounge, and an open 360-degree top leisure deck designed specifically for Mekong Delta sunrises.",
+      image: "/images/mekong_saga_horizon_bar.jpg",
+    },
+    suites: {
+      title: "24 Suites: Mekong, Indochine Grand & 40 m² Royal Suites",
+      description: "Expansive suites ranging from 24 m² picture-window rooms to 28 m² balcony Grand Suites and 40 m² Saga Royal Suites crowned with standalone soaking tubs facing the river.",
+      image: "/images/mekong_saga_royal_suite.jpg",
+      amenities: ["Onboard infinity swimming pool", "Rooftop mini-golf & sundeck lounge", "Standalone brass bathtub in Royal Suites", "Private balconies on Grand & Royal Suites"],
+    },
+    cabins: [
+      {
+        id: "saga-royal-suite",
+        name: "Saga Royal Suite (Top Accommodation)",
+        deck: "Upper Deck",
+        size: "40 m² (430 sq ft)",
+        balconyType: "Private furnished balcony terrace",
+        bedOrientation: "Hand-painted mural headboard & king bed facing river",
+        bathroom: "Emerald mosaic vanity & standalone brass clawfoot tub overlooking river",
+        image: "/images/mekong_saga_royal_suite.jpg",
+        imageAlt: "Mekong Saga Royal Suite with king bed and river view",
+        description: "Two lavish flagship residences offering private living lounges, custom Viet-Champa murals, and freestanding river-view bathtubs.",
+        features: ["Standalone river-view bathtub", "Private terrace balcony", "Butler welcome & amenities", "40 m² floor plan"]
+      },
+      {
+        id: "indochine-grand-suite",
+        name: "Indochine Grand Suite",
+        deck: "Upper Deck",
+        size: "28 m² (301 sq ft)",
+        balconyType: "Private step-out balcony",
+        bedOrientation: "Double or twin configuration overlooking veranda",
+        bathroom: "Mosaic-tiled shower bathroom with brass fittings",
+        image: "/images/mekong_saga_grand_suite.jpg",
+        imageAlt: "Mekong Saga Indochine Grand Suite with balcony",
+        description: "Eight Upper Deck suites pairing rich dark hardwood parquetry with private outdoor seating.",
+        features: ["Private step-out balcony", "Custom lacquer furnishings", "Air conditioning", "Writing vanity"]
+      },
+      {
+        id: "mekong-suite",
+        name: "Mekong Suite (Main Deck)",
+        deck: "Main Deck",
+        size: "24 m² (258 sq ft)",
+        balconyType: "Large panoramic picture-view window",
+        bedOrientation: "Twin or king bed overlooking passing delta palms",
+        bathroom: "Emerald-tiled walk-in shower suite",
+        image: "/images/mekong_saga_mekong_suite_twin.jpg",
+        imageAlt: "Mekong Saga Twin Suite with panoramic windows",
+        description: "Fourteen Main Deck suites offering unusually large 24 m² footprints for an overnight Delta vessel.",
+        features: ["Generous 24 m² size", "Large river picture window", "Double or twin bed setup", "In-room safe & minibar"]
+      }
+    ],
+    decks: [
+      {
+        name: "Sun & Infinity Pool Deck",
+        description: "Elevated plunge/infinity pool, putting green mini-golf, shaded loungers, and open Horizon viewing.",
+        features: ["Infinity Pool", "Mini-Golf Green", "Sunrise Sundeck"]
+      },
+      {
+        name: "Upper Deck",
+        description: "Houses Horizon Bar & Lounge, Saga Royal Suites, and Indochine Grand Balcony Suites.",
+        features: ["Horizon Bar & Lounge", "Royal & Grand Suites"]
+      },
+      {
+        name: "Main Deck",
+        description: "Main Restaurant, Grand Foyer atrium, and fourteen 24 m² Mekong Suites.",
+        features: ["Indochine Dining Hall", "Reception Foyer", "14 Mekong Suites"]
+      }
+    ],
+    dining: {
+      title: "Mekong Saga Restaurant & Horizon Bar",
+      description: "Dine beneath warm red lacquer arches and glowing lanterns on refined Mekong Delta delicacies paired with cocktails from the Horizon Bar.",
+      image: "/images/mekong_saga_dining.jpg",
+    },
+    gallery: [
+      "/images/mekong_saga_exterior.jpg",
+      "/images/mekong_saga_sunset.jpg",
+      "/images/mekong_saga_horizon_bar.jpg",
+      "/images/mekong_saga_dining.jpg",
+      "/images/mekong_saga_foyer.jpg",
+      "/images/mekong_saga_royal_suite.jpg",
+      "/images/mekong_saga_grand_suite.jpg",
+      "/images/mekong_saga_mekong_suite_twin.jpg",
+      "/images/mekong_saga_bath_tub.jpg"
+    ],
+  },
+
+  "mekong-eyes-classic": {
+    slug: "mekong-eyes-classic",
+    name: "Mekong Eyes Classic",
+    operator: "Mekong Eyes",
+    operatorNote: "Iconic 14-cabin converted Mekong rice barge offering the river's most accessible overnight Cai Be – Can Tho floating market journeys.",
+    tagline: "Traditional converted rice barge, wide upper timber deck, and dawn delta stillness.",
+    heroImage: "/images/mekong_eyes_classic_exterior.jpg",
+    corridor: "mekong-delta",
+    pricingLabels: ["1 Night (2D/1N)", "2 Nights (3D/2N)", "Delta Charter"],
+    pricing: {
+      threeNight: { from: 244, route: "Cai Be ↔ Can Tho (2 Days / 1 Night)" },
+      fourNight: { from: 450, route: "Saigon – Cai Be – Can Tho – Ben Tre (3 Days / 2 Nights)" },
+      sevenNight: { from: 0, route: "14-Cabin Private Delta Charter" },
+      basis: "Per person, twin-share (2D/1N cruise program; rack from $344)",
+      inclusions: "Full board meals aboard, guided cycling & orchard walks, morning Cai Rang floating market sampan trip.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "39m",
+      cabins: "14",
+      guests: "28",
+      crew: "14",
+    },
+    overview: {
+      title: "Authentic Rice Barge Architecture",
+      description: "Measuring 39 meters with an 8.5-meter beam, Mekong Eyes Classic transforms a historic Southern Vietnamese wooden rice barge into a comfortable 14-cabin floating inn sailing quiet tributaries between Cai Be, Mang Thit brick kilns, and Can Tho's Cai Rang floating market.",
+    },
+    design: {
+      title: "Dual Open Lounge & Starlit Sundeck",
+      description: "Wide polished wood galleries host shaded open-air cocktail loungers at dusk, an open-sided bar lounge, and a warm wooden restaurant overlooking passing sampans.",
+      image: "/images/mekong_eyes_classic_sundeck.jpg",
+    },
+    suites: {
+      title: "14 Double & Twin Deluxe Hardwood Cabins",
+      description: "Warm varnished timber cabins on Main and Upper decks with big windows, cool air-conditioning, and private showers.",
+      image: "/images/mekong_eyes_classic_double_cabin.jpg",
+      amenities: ["Converted classic rice barge", "Large open-air sundeck with loungers", "Cai Rang market sampan excursion included", "Air-conditioned cabins with private bath"],
+    },
+    cabins: [
+      {
+        id: "deluxe-double",
+        name: "Deluxe Double Cabin",
+        deck: "Main & Upper Deck",
+        size: "16 m² (172 sq ft)",
+        balconyType: "Large wood-trimmed river windows",
+        bedOrientation: "Queen bed facing delta panorama",
+        bathroom: "En-suite walk-in hot shower",
+        image: "/images/mekong_eyes_classic_double_cabin.jpg",
+        imageAlt: "Mekong Eyes Classic Deluxe Double Cabin",
+        description: "Cozy tropical hardwood cabin dressed in white linen with natural breeze windows and silent overnight anchoring.",
+        features: ["Queen bed", "Air-conditioning", "Large river window", "Private bathroom"]
+      },
+      {
+        id: "deluxe-twin",
+        name: "Deluxe Twin Cabin",
+        deck: "Main & Upper Deck",
+        size: "16 m² (172 sq ft)",
+        balconyType: "Twin wide wood windows",
+        bedOrientation: "Two single beds overlooking shoreline",
+        bathroom: "En-suite hot shower & basin",
+        image: "/images/mekong_eyes_classic_twin_cabin.jpg",
+        imageAlt: "Mekong Eyes Classic Deluxe Twin Cabin",
+        description: "Identical comfortable 16 m² cabin configured with twin single beds ideal for friends or family companions.",
+        features: ["Twin single beds", "Wood cabinetry", "Climate control", "Daily housekeeping"]
+      }
+    ],
+    decks: [
+      {
+        name: "Top Sundeck",
+        description: "Expansive top sun terrace with reclining loungers and canopy shade.",
+        features: ["Reclining Sun Loungers", "Sunset View Terrace", "Morning Breezes"]
+      },
+      {
+        name: "Upper & Main Decks",
+        description: "Sheltered hardwood Lounge Bar, open-sided Restaurant, and 14 air-conditioned outside cabins.",
+        features: ["Open Restaurant", "Lounge Bar", "14 Rice-Barge Cabins"]
+      }
+    ],
+    dining: {
+      title: "Mekong River Kitchen & Candlelit Deck",
+      description: "Traditional Vietnamese family dishes cooked fresh aboard from orchard and floating-market produce.",
+      image: "/images/mekong_eyes_classic_dining.jpg",
+    },
+    gallery: [
+      "/images/mekong_eyes_classic_exterior.jpg",
+      "/images/mekong_eyes_classic_sundeck.jpg",
+      "/images/mekong_eyes_classic_lounge.jpg",
+      "/images/mekong_eyes_classic_dining.jpg",
+      "/images/mekong_eyes_classic_double_cabin.jpg",
+      "/images/mekong_eyes_classic_twin_cabin.jpg"
+    ],
+  },
+
+  "bassac": {
+    slug: "bassac",
+    name: "Bassac Fleet (Bassac I, II & III)",
+    operator: "TransMékong",
+    operatorNote: "Venerable Mekong Delta timber cruise pioneers since 2005 — operating converted Phung Hiep rice barges (6 to 12 cabins) along Mang Thit and Cai Be.",
+    tagline: "Traditional Phung Hiep rice barges crafted from Sao hardwood for unhurried Delta discovery.",
+    heroImage: "/images/bassac_exterior.jpg",
+    corridor: "mekong-delta",
+    pricingLabels: ["1 Night (2D/1N)", "2 Nights (3D/2N)", "Private Charter"],
+    pricing: {
+      threeNight: { from: 283, route: "Cai Be ↔ Can Tho (2 Days / 1 Night)" },
+      fourNight: { from: 520, route: "Vinh Long – Cai Be – Can Tho (3 Days / 2 Nights)" },
+      sevenNight: { from: 0, route: "Exclusive Whole-Barge Charter (6 or 12 Cabins)" },
+      basis: "Per person, twin-share (2D/1N Bassac cruise; rack from $373)",
+      inclusions: "All meals onboard, guided island bicycle or walking tours, morning Cai Rang floating market sampan excursion & tea/coffee.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "32m",
+      cabins: "12",
+      guests: "24",
+      crew: "14",
+    },
+    overview: {
+      title: "Pioneer TransMékong Hardwood Barges",
+      description: "Constructed in local Mekong shipyards following Phung Hiep rice barge blueprints, the TransMékong Bassac fleet (6-cabin Bassac I plus 12-cabin Bassac II & III) specializes in immersive 1- and 2-night overnight circuits through coconut waterways, brick kilns, and rural islands.",
+    },
+    design: {
+      title: "Arched Timber Canopy & Sunset Sunbed Deck",
+      description: "Distinguished by deep cobalt cushions across a curved open-air stern upper deck, warm timber hallways, and an open bar lounge.",
+      image: "/images/bassac_sundeck.jpg",
+    },
+    suites: {
+      title: "12 Air-Conditioned Wood Cabins (Main & Upper Deck)",
+      description: "Honest, cozy ~14–15 m² Sao-wood rooms with shuttered windows, en-suite showers, and silent river anchoring away from town traffic.",
+      image: "/images/bassac_double_cabin.jpg",
+      amenities: ["Constructed from local Sao tropical timber", "Open-air bow & upper lounge decks", "Private cycling & local rowboat excursions", "Choice of 6-cabin or 12-cabin vessels"],
+    },
+    cabins: [
+      {
+        id: "bassac-double",
+        name: "Double Riverview Cabin",
+        deck: "Main & Upper Deck",
+        size: "15 m² (161 sq ft)",
+        balconyType: "Louvered tropical timber windows",
+        bedOrientation: "Double bed tucked beside wood-framed windows",
+        bathroom: "En-suite shower & modern basin",
+        image: "/images/bassac_double_cabin.jpg",
+        imageAlt: "Bassac Double Timber Cabin with soft lighting",
+        description: "Intimate wood-paneled stateroom combining minimalist colonial warmth with quiet air-conditioning.",
+        features: ["Sao hardwood construction", "Openable wooden shutters", "Air conditioning", "En-suite bathroom"]
+      },
+      {
+        id: "bassac-twin",
+        name: "Twin Riverview Cabin",
+        deck: "Main & Upper Deck",
+        size: "15 m² (161 sq ft)",
+        balconyType: "Openable side promenade window",
+        bedOrientation: "Twin single beds with center nightstand",
+        bathroom: "En-suite hot shower room",
+        image: "/images/bassac_twin_cabin.jpg",
+        imageAlt: "Bassac Twin Cabin inside wooden hull",
+        description: "Cozy twin-bedded stateroom favored by friends and family groups exploring Cai Be and Can Tho.",
+        features: ["Two single beds", "Warm brass sconces", "Under-bed luggage storage", "Climate control"]
+      }
+    ],
+    decks: [
+      {
+        name: "Upper Sun & Lounge Deck",
+        description: "Canopy-shaded cobalt sunbeds facing the sunset plus Bar Lounge and Main Salon.",
+        features: ["Cobalt Sun Loungers", "Bar Lounge", "Dining Terrace"]
+      },
+      {
+        name: "Main Deck",
+        description: "Stateroom corridors leading cleanly forward to excursion embarkation decks.",
+        features: ["Main Deck Cabins", "Hardwood Promenades", "Gangway"]
+      }
+    ],
+    dining: {
+      title: "Mekong Dining Salon",
+      description: "Three-course Delta menus starring caramel clay-pot pork, elephant-ear fish, and crisp morning market fruit.",
+      image: "/images/bassac_lounge.jpg",
+    },
+    gallery: [
+      "/images/bassac_exterior.jpg",
+      "/images/bassac_sundeck.jpg",
+      "/images/bassac_observation.jpg",
+      "/images/bassac_lounge.jpg",
+      "/images/bassac_double_cabin.jpg",
+      "/images/bassac_twin_cabin.jpg"
+    ],
+  },
+
+  "le-cochinchine": {
+    slug: "le-cochinchine",
+    name: "Le Cochinchine",
+    operator: "Le Cochinchine Cruises",
+    operatorNote: "Heritage French-Indochinese wooden riverboat hosting classic 2- and 3-day Mekong Delta itineraries across Cai Be, Sa Dec, and Can Tho.",
+    tagline: "Old-world Indochine teak floating hotel exploring the side-streams of Cochinchina.",
+    heroImage: "/images/le_cochinchine_exterior.jpg",
+    corridor: "mekong-delta",
+    pricingLabels: ["1 Night (2D/1N)", "2 Nights (3D/2N)", "Private Charter"],
+    pricing: {
+      threeNight: { from: 412, route: "Cai Be ↔ Can Tho (2 Days / 1 Night)" },
+      fourNight: { from: 892, route: "My Tho – Cai Be – Sa Dec – Can Tho (3 Days / 2 Nights)" },
+      sevenNight: { from: 0, route: "12-Cabin Private Barge Charter" },
+      basis: "Per person, twin-share (2D/1N $412–$479 pp; 3D/2N $892 pp)",
+      inclusions: "All meals aboard, Cai Rang floating market sampan ride, village cycling, foot massage & English/French speaking guides.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "33m",
+      cabins: "12",
+      guests: "24",
+      crew: "12",
+    },
+    overview: {
+      title: "Charming French-Colonial Wooden Riverboat",
+      description: "Crafted in oak and traditional Vietnamese hardwoods at 33 meters overall, Le Cochinchine carries 24 passengers across 8 to 12 cozy cabins. Renowned among French and European travelers for slow canal navigation, open-air dining decks, and authentic orchard excursions.",
+    },
+    design: {
+      title: "Twin Hardwood Decks & Panoramic Lounge",
+      description: "Dark lacquered balustrades surround a sheltered open-air upper dining deck and cushioned sun terrace overlooking river ferries and coconut palms.",
+      image: "/images/le_cochinchine_sundeck.jpg",
+    },
+    suites: {
+      title: "12 Hardwood Cabins & Interconnecting Family Units",
+      description: "Cozy ~12 m² air-conditioned staterooms with double/twin setups, shuttered wood windows, fans, and private en-suite bathrooms.",
+      image: "/images/le_cochinchine_double_cabin.jpg",
+      amenities: ["8 to 12 cozy oak/hardwood cabins", "Open-air panoramic dining salon", "Family interconnecting cabin options", "French & English guided itineraries"],
+    },
+    cabins: [
+      {
+        id: "deluxe-double-family",
+        name: "Deluxe Double Cabin",
+        deck: "Main & Upper Deck",
+        size: "12 m² (129 sq ft)",
+        balconyType: "Louvered wooden windows opening to river air",
+        bedOrientation: "Double bed facing wood-trimmed windows",
+        bathroom: "En-suite hot shower & organic toiletries",
+        image: "/images/le_cochinchine_double_cabin.jpg",
+        imageAlt: "Le Cochinchine Deluxe Double Hardwood Cabin",
+        description: "Intimate timber cabin with ceiling fan, quiet AC, bathrobes, and classic Vietnamese silk runners.",
+        features: ["King/double bedding", "Air conditioning & fan", "Bathrobes & slippers", "In-room safety box"]
+      },
+      {
+        id: "deluxe-twin",
+        name: "Deluxe Twin Cabin",
+        deck: "Main Deck",
+        size: "12 m² (129 sq ft)",
+        balconyType: "Wood shuttered river windows",
+        bedOrientation: "Two single beds beneath reading lamps",
+        bathroom: "Private hot shower room",
+        image: "/images/le_cochinchine_twin_cabin.jpg",
+        imageAlt: "Le Cochinchine Deluxe Twin Cabin",
+        description: "Practical twin layout with overhead AC, louvered shutters, and easy access to excursion sampans.",
+        features: ["Two twin beds", "Shuttered ventilation", "En-suite bathroom", "Botanical amenities"]
+      }
+    ],
+    decks: [
+      {
+        name: "Upper Sun & Lounge Deck",
+        description: "Open-air timber railing terrace with lounge armchairs, cocktail bar service, and twilight river breeze.",
+        features: ["Open-Air Sundeck", "Armchair Veranda", "Sunset Cocktails"]
+      },
+      {
+        name: "Main Deck",
+        description: "Covered teak restaurant hall alongside Main Deck cabins and small boat embarkation platform.",
+        features: ["Covered Restaurant", "12 Hardwood Cabins", "Sampan Embarkation"]
+      }
+    ],
+    dining: {
+      title: "Open-Air Teak Restaurant",
+      description: "Five-course Vietnamese Delta meals and cooking demonstrations served outdoors under open wooden eaves.",
+      image: "/images/le_cochinchine_dining.jpg",
+    },
+    gallery: [
+      "/images/le_cochinchine_exterior.jpg",
+      "/images/le_cochinchine_sundeck.jpg",
+      "/images/le_cochinchine_dining.jpg",
+      "/images/le_cochinchine_boarding.jpg",
+      "/images/le_cochinchine_double_cabin.jpg",
+      "/images/le_cochinchine_twin_cabin.jpg"
+    ],
+  },
+
+  "song-xanh-sampan": {
+    slug: "song-xanh-sampan",
+    name: "Song Xanh Sampans",
+    operator: "Victoria Hotels & Resorts (TMG)",
+    operatorNote: "Flagship private charter fleet of 1-, 2-, and 3-cabin luxury bamboo & teak sampans operated by Victoria Can Tho Resort.",
+    tagline: "Your own handcrafted bamboo and teak sampan slipping into arroyos no ship can enter.",
+    heroImage: "/images/song_xanh_exterior.jpg",
+    corridor: "mekong-delta",
+    pricingLabels: ["1 Night Charter (2D/1N)", "2 Nights Charter (3D/2N)", "3+ Night Extended Delta"],
+    pricing: {
+      threeNight: { from: 493, route: "Cai Be – Sa Dec – Can Tho (2 Days / 1 Night)" },
+      fourNight: { from: 850, route: "Cai Be – Sa Dec – Long Xuyen – Can Tho (3 Days / 2 Nights)" },
+      sevenNight: { from: 0, route: "Custom 4–5 Day Rach Gia / Phu Quoc Connection" },
+      basis: "Per person based on private charter twin-share (1–3 bedroom sampans available)",
+      inclusions: "Exclusive private sampan, captain, chef & guide crew, gourmet meals aboard (incl. candlelight villa dinner at Le Longanier), cycling & rowboat fees.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "18m",
+      cabins: "1–3",
+      guests: "2–6",
+      crew: "4",
+    },
+    overview: {
+      title: "Bespoke Private Charter Heritage Sampans",
+      description: "Operated by Victoria Hotels (TMG) and styled after historic Mekong mandarin trading sampans, the Song Xanh fleet spans one-, two-, and three-cabin private boats tailored strictly for one couple, family, or friend group at a time—including candlelit private mansion dinners at Le Longanier.",
+    },
+    design: {
+      title: "Hand-Woven Bamboo Canopy & Breezy Stern Deck",
+      description: "Arched natural bamboo roofing frames open rattan living rooms right at water level, opening aft onto sunlit teak loungers and open dining views.",
+      image: "/images/song_xanh_lounge.jpg",
+    },
+    suites: {
+      title: "Private Bamboo Bedrooms & Convertible River Salons",
+      description: "Quiet air-conditioned bamboo sleeping chambers with king or twin beds, mosquito gauze nets, crisp linens, and warm slate-and-teak private showers.",
+      image: "/images/song_xanh_master_bedroom.jpg",
+      amenities: ["100% private charter (never shared with strangers)", "Dedicated 4-person onboard crew + guide", "Passes under low rural delta bridges", "Candlelit dinner at colonial Le Longanier villa"],
+    },
+    cabins: [
+      {
+        id: "master-sampan-suite",
+        name: "Private Master Bedroom Suite",
+        deck: "Main Level",
+        size: "15 m² (161 sq ft)",
+        balconyType: "Open-air bow/stern lounge terrace",
+        bedOrientation: "Double king bed draped beneath arched bamboo ceiling",
+        bathroom: "Modern slate & bamboo walk-in rain shower",
+        image: "/images/song_xanh_master_bedroom.jpg",
+        imageAlt: "Song Xanh Sampan private arched bamboo master bedroom",
+        description: "Signature romantic chamber wrapped in woven bamboo, air conditioning, cotton drapery, and private shower bath.",
+        features: ["Woven bamboo architecture", "King bed & mosquito net", "Private en-suite bath", "Direct bow lounge access"]
+      },
+      {
+        id: "convertible-twin-salon",
+        name: "Twin Guest Cabin / Convertible Lounge",
+        deck: "Main Level",
+        size: "15 m² (161 sq ft)",
+        balconyType: "Panoramic open sides onto rear teak sundeck",
+        bedOrientation: "Twin single beds or daytime rattan salon",
+        bathroom: "Shared or secondary private shower",
+        image: "/images/song_xanh_twin_bedroom.jpg",
+        imageAlt: "Song Xanh Sampan Bamboo Twin Room",
+        description: "Versatile second sleeping space aboard 2- and 3-cabin sampans—perfect for families traveling with children.",
+        features: ["Twin or lounge conversion", "Full breeze ventilation + AC", "Handcrafted rattan seats", "Tailored meal times"]
+      }
+    ],
+    decks: [
+      {
+        name: "Main Sampan Deck & Bow Lounge",
+        description: "Single-level seamless living linking the shaded open-air Rattan Living Room, bedroom cabins, kitchen, and rear sundeck.",
+        features: ["Open-Side Living Salon", "Aft Sunbed Deck", "Galley Kitchen"]
+      }
+    ],
+    dining: {
+      title: "Onboard Private Chef & Le Longanier Villa Dinner",
+      description: "Meals are cooked privately to your timing, complemented by a signature candlelit feast inside Victoria's 1930s colonial Le Longanier orchard mansion.",
+      image: "/images/song_xanh_dining.jpg",
+    },
+    gallery: [
+      "/images/song_xanh_exterior.jpg",
+      "/images/song_xanh_lounge.jpg",
+      "/images/song_xanh_dining.jpg",
+      "/images/song_xanh_master_bedroom.jpg",
+      "/images/song_xanh_twin_bedroom.jpg",
+      "/images/song_xanh_bathroom.jpg"
+    ],
+  },
+
+  "dragon-eyes": {
+    slug: "dragon-eyes",
+    name: "Dragon Eyes (I & II)",
+    operator: "Mekong Eyes",
+    operatorNote: "Matched pair of 2-cabin shallow-hull luxury canal boats ideal for families or couples wanting boutique Mekong Delta privacy.",
+    tagline: "Two cabins, shallow draft, and private canal passages to Cai Rang at first light.",
+    heroImage: "/images/dragon_eyes_exterior.jpg",
+    corridor: "mekong-delta",
+    pricingLabels: ["1 Night (2D/1N)", "2 Nights (3D/2N)", "Private Barge Buyout"],
+    pricing: {
+      threeNight: { from: 373, route: "Cai Be ↔ Can Tho (2 Days / 1 Night)" },
+      fourNight: { from: 690, route: "Saigon – Cai Be – Mang Thit – Can Tho (3 Days / 2 Nights)" },
+      sevenNight: { from: 0, route: "Full Boat Exclusive Buyout (Max 4–6 Guests)" },
+      basis: "Per person, twin-share (2D/1N seasonal rate from $373; rack $525 pp)",
+      inclusions: "All meals onboard, dedicated local guide, morning Cai Rang floating market sampan trip & village visits.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "25m",
+      cabins: "2",
+      guests: "4",
+      crew: "4",
+    },
+    overview: {
+      title: "Shallow-Draft Two-Cabin Delta Sister Vessels",
+      description: "Slimmer and more nimble than 14-cabin barges, Dragon Eyes I & II measure 25m by 4.5m to glide quietly down narrow canals around Ben Tre and Mang Thit—housing two bright French-balcony cabins (up to 4–6 guests) with open-air canopy dining.",
+    },
+    design: {
+      title: "100 m² Open Living & Sun Deck",
+      description: "Generous outdoor teak decks link an open bar lounge, starlit upper sundeck with turquoise sun loungers, and scenic riverfront breakfast table.",
+      image: "/images/dragon_eyes_sundeck.jpg",
+    },
+    suites: {
+      title: "Two Bright 14–16 m² Cabins with French Windows",
+      description: "Configured as one Queen room and one Twin room overlooking the water—easily booked per cabin or together as a seamless 2-cabin family charter.",
+      image: "/images/dragon_eyes_double_cabin.jpg",
+      amenities: ["Max 2 cabins (4–6 guests) per vessel", "Bookable privately or per cabin", "Open-air cocktail deck & dining salon", "En-suite showers & air-conditioning"],
+    },
+    cabins: [
+      {
+        id: "double-cabin",
+        name: "Dragon Double Cabin",
+        deck: "Main Deck",
+        size: "16 m² (172 sq ft)",
+        balconyType: "Opening French window overlooking water",
+        bedOrientation: "Queen bed facing panoramic window",
+        bathroom: "Private hot shower bathroom",
+        image: "/images/dragon_eyes_double_cabin.jpg",
+        imageAlt: "Dragon Eyes Double Riverview Cabin",
+        description: "Air-conditioned queen suite accented in turquoise river tones with wide openable side windows.",
+        features: ["Queen bed", "Air-conditioning", "Wide window view", "Private shower bath"]
+      },
+      {
+        id: "twin-cabin",
+        name: "Dragon Twin Cabin",
+        deck: "Main Deck",
+        size: "14 m² (151 sq ft)",
+        balconyType: "Riverfront sliding window",
+        bedOrientation: "Two single beds overlooking delta trees",
+        bathroom: "Private hot shower & basin",
+        image: "/images/dragon_eyes_twin_cabin.jpg",
+        imageAlt: "Dragon Eyes Twin Cabin",
+        description: "Cozy twin cabin sharing equal river views and instant access onto the sheltered lounge deck.",
+        features: ["Two twin beds", "Turquoise linen accents", "Silent AC", "En-suite bathroom"]
+      }
+    ],
+    decks: [
+      {
+        name: "Top Sundeck & Bar Lounge",
+        description: "Canopy-shaded upper relaxation zone above the wooden restaurant & bar area.",
+        features: ["Shaded Canopy Sundeck", "Bar Lounge", "Sunrise Coffee Terrace"]
+      },
+      {
+        name: "Main Deck",
+        description: "Houses both cabins alongside open-sided dining overlooking the river current.",
+        features: ["2 Staterooms", "Open Dining Room", "Sampan Boarding Deck"]
+      }
+    ],
+    dining: {
+      title: "Open-Air Canal Dining",
+      description: "Freshly wok-seared river prawns, sour Mekong tamarind soup, and vibrant local tropical fruits served al-fresco on the water.",
+      image: "/images/dragon_eyes_dining.jpg",
+    },
+    gallery: [
+      "/images/dragon_eyes_exterior.jpg",
+      "/images/dragon_eyes_sundeck.jpg",
+      "/images/dragon_eyes_bar_lounge.jpg",
+      "/images/dragon_eyes_dining.jpg",
+      "/images/dragon_eyes_double_cabin.jpg",
+      "/images/dragon_eyes_twin_cabin.jpg"
+    ],
+  },
+
+  "gecko-eyes": {
+    slug: "gecko-eyes",
+    name: "Gecko Eyes",
+    operator: "Mekong Eyes",
+    operatorNote: "Exclusive 1-cabin private houseboat fashioned after An Giang wooden fishing boats — chartered solely for one couple or intimate family.",
+    tagline: "A single 40 m² river villa crafted from an An Giang houseboat — wholly yours.",
+    heroImage: "/images/gecko_eyes_exterior.jpg",
+    corridor: "mekong-delta",
+    pricingLabels: ["1 Night Private Charter", "2 Nights Private Charter", "Extended Delta Stay"],
+    pricing: {
+      threeNight: { from: 675, route: "Cai Be ↔ Can Tho Private Houseboat (2D/1N)" },
+      fourNight: { from: 1250, route: "Ben Tre – Cai Be – Can Tho Private Charter (3D/2N)" },
+      sevenNight: { from: 0, route: "Custom Honeymoon / Family Private Charter" },
+      basis: "Per person based on twin-share 100% exclusive charter (max 2–4 guests)",
+      inclusions: "Exclusive boat buyout, dedicated captain, chef & private English/French/German guide, all meals & sunrise Cai Rang boat trip.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "19.8m",
+      cabins: "1",
+      guests: "4",
+      crew: "3",
+    },
+    overview: {
+      title: "One Master Bedroom, Endless Private Horizon",
+      description: "Modeled after traditional An Giang wooden houseboats at 19.8 meters long, Gecko Eyes provides approximately 40 m² of private indoor/outdoor guest space dedicated strictly to two guests (or a family of four using the convertible daybeds) with private crew.",
+    },
+    design: {
+      title: "Convertible Honeymoon Veranda & Bow Sun Deck",
+      description: "Features an open bow relaxation platform, sheltered crimson-cushioned sofa lounge, private table for two overlooking the water, and warm wooden timber framing throughout.",
+      image: "/images/gecko_eyes_veranda.jpg",
+    },
+    suites: {
+      title: "Exclusive Master Hardwood Suite",
+      description: "Air-conditioned teak sleeping sanctuary opening onto your private riverside lounge and timber bathroom.",
+      image: "/images/gecko_eyes_master_cabin.jpg",
+      amenities: ["100% Private Boat Charter", "Dedicated private guide & chef", "Honeymoon floral turndown available", "Accesses narrow Delta canals"],
+    },
+    cabins: [
+      {
+        id: "master-suite",
+        name: "Exclusive Master Stateroom",
+        deck: "Main Deck",
+        size: "40 m² (430 sq ft guest area)",
+        balconyType: "Bow sundeck + convertible riverside panorama lounge",
+        bedOrientation: "Queen bed facing private shuttered river windows",
+        bathroom: "Full hardwood en-suite bathroom with hot shower",
+        image: "/images/gecko_eyes_master_cabin.jpg",
+        imageAlt: "Gecko Eyes exclusive wooden Master Suite",
+        description: "Romantic master stateroom anchored peacefully beside palm islands, backed by convertible panorama daybeds for optional children.",
+        features: ["100% exclusive charter", "King/queen bedroom", "Private sun veranda", "Custom honeymoon dining"]
+      }
+    ],
+    decks: [
+      {
+        name: "Bow Sundeck & Canopy",
+        description: "Two white reclining loungers sheltered under a detachable canvas canopy right on the prow.",
+        features: ["Private Bow Sun Deck", "Convertible Sun Loungers"]
+      },
+      {
+        name: "Main Houseboat Deck",
+        description: "Links the open dining deck, convertible panorama lounge, Master Stateroom, and teak bathroom.",
+        features: ["Master Suite", "Lounge Daybeds", "Private Dining Table"]
+      }
+    ],
+    dining: {
+      title: "Candlelit Table for Two",
+      description: "Your dedicated chef prepares private Vietnamese lunches and multi-course romantic dinners served just meters from the water.",
+      image: "/images/gecko_eyes_dining.jpg",
+    },
+    gallery: [
+      "/images/gecko_eyes_exterior.jpg",
+      "/images/gecko_eyes_sundeck.jpg",
+      "/images/gecko_eyes_veranda.jpg",
+      "/images/gecko_eyes_lounge.jpg",
+      "/images/gecko_eyes_dining.jpg",
+      "/images/gecko_eyes_master_cabin.jpg",
+      "/images/gecko_eyes_bathroom.jpg"
+    ],
+  },
+
+  "mango-mekong": {
+    slug: "mango-mekong",
+    name: "Mango Cruise",
+    operator: "Mango Cruises",
+    operatorNote: "Off-the-beaten-path Ben Tre heritage specialist operating boutique 2–4 cabin wooden rice barges away from Cai Be crowds.",
+    tagline: "Slip past the coconut groves of Ben Tre on an unhurried private boutique barge.",
+    heroImage: "/images/mango_cruise_exterior.jpg",
+    corridor: "mekong-delta",
+    pricingLabels: ["1 Night Charter (2D/1N)", "2 Nights Charter (3D/2N)", "Custom Delta Charter"],
+    pricing: {
+      threeNight: { from: 1621, route: "Ben Tre – Mo Cay – Can Tho (2 Days / 1 Night Private)" },
+      fourNight: { from: 2850, route: "Ben Tre – Tra Vinh – Can Tho (3 Days / 2 Nights Private)" },
+      sevenNight: { from: 0, route: "Private Group Expedition Charter" },
+      basis: "Verified package tariff (private charter / bespoke small-group pricing varies by guest count 2–8)",
+      inclusions: "Exclusive use of vessel & crew, bespoke Ben Tre coconut-factory & brickyard excursions, local sampans, bicycles & full-board gastronomy.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "22m",
+      cabins: "4",
+      guests: "8",
+      crew: "5",
+    },
+    overview: {
+      title: "Ben Tre Off-Radar Canal Specialist",
+      description: "Unlike tourist crowds near My Tho, Mango Cruises bases its traditional 22-meter flat-bottomed hardwood craft deep in Ben Tre province—weaving through sleepy Mo Cay coconut canals, artisan brick kilns, and quiet country markets with up to 4 cozy staterooms.",
+    },
+    design: {
+      title: "Shaded Bow Terrace & Lime-Green Sunbeds",
+      description: "Low-bridge clearance geometry opens up remote arroyos while an elevated forward terrace provides cushioned lounging under the Mekong sky.",
+      image: "/images/mango_cruise_sundeck.jpg",
+    },
+    suites: {
+      title: "Four Timber Cabins for Intimate Charters",
+      description: "Hand-finished timber guest chambers featuring air-conditioning, large picture windows overlooking green orchards, and en-suite hot showers.",
+      image: "/images/mango_cruise_master_cabin.jpg",
+      amenities: ["Operates deep in non-touristy Ben Tre", "2 to 4 air-conditioned cabins", "Freshly baked breakfast on deck", "Bespoke bicycle & tuk-tuk excursions"],
+    },
+    cabins: [
+      {
+        id: "master-cabin",
+        name: "Mango Master Timber Cabin",
+        deck: "Main Deck",
+        size: "14.5 m² (156 sq ft)",
+        balconyType: "Large orchard-view sliding windows",
+        bedOrientation: "Queen bed facing riverside trees",
+        bathroom: "Private hot shower & vanity",
+        image: "/images/mango_cruise_master_cabin.jpg",
+        imageAlt: "Mango Cruise Master Bedroom",
+        description: "Warm natural wood paneling and crisp linens tucked peacefully aft for restorative sleep.",
+        features: ["Queen bed", "Air-conditioning", "Wide opening windows", "En-suite bath"]
+      },
+      {
+        id: "guest-cabin",
+        name: "Mango Guest Twin / Double Cabin",
+        deck: "Main Deck",
+        size: "13 m² (140 sq ft)",
+        balconyType: "Openable canal window",
+        bedOrientation: "Queen or twin beds beside river windows",
+        bathroom: "Private en-suite shower",
+        image: "/images/mango_cruise_guest_cabin.jpg",
+        imageAlt: "Mango Cruise Guest Cabin",
+        description: "Clean wooden guest cabin ideal for children or travel companions on private multi-cabin journeys.",
+        features: ["Flexible bedding", "Air-conditioning", "Daily fresh flowers", "En-suite bathroom"]
+      }
+    ],
+    decks: [
+      {
+        name: "Forward Observation Terrace",
+        description: "Breezy open-air prow with bright yellow-cushioned sun loungers and shaded indoor salon behind.",
+        features: ["Bow Sun Loungers", "Panorama Lounge", "Ben Tre Waterway Access"]
+      },
+      {
+        name: "Main Cabin Deck",
+        description: "Open-air dining table for breakfast spreads followed by up to four comfortable timber staterooms.",
+        features: ["Al-Fresco Breakfast Table", "2–4 Staterooms", "Private Galley"]
+      }
+    ],
+    dining: {
+      title: "Homemade Delta Breakfast & Coconut Country Dining",
+      description: "Wake up to eggs, fresh dragon fruit, mango platters, and strong Vietnamese iced coffee served outside before hopping ashore to family farms.",
+      image: "/images/mango_cruise_dining.jpg",
+    },
+    gallery: [
+      "/images/mango_cruise_exterior.jpg",
+      "/images/mango_cruise_sundeck.jpg",
+      "/images/mango_cruise_lounge.jpg",
+      "/images/mango_cruise_dining.jpg",
+      "/images/mango_cruise_master_cabin.jpg",
+      "/images/mango_cruise_guest_cabin.jpg"
+    ],
+  },
+
+  "vat-phou": {
+    slug: "vat-phou",
+    name: "RV Vat Phou",
+    operator: "Asian Oasis",
+    operatorNote: "Only overnight heritage cruise ship operating Southern Laos (Pakse ↔ UNESCO Wat Phou Temple ↔ 4,000 Islands Si Phan Don).",
+    tagline: "Twelve teak cabins drifting past UNESCO Wat Phou ruins and Southern Laos's 4,000 Islands.",
+    heroImage: "/images/vat_phou_exterior.jpg",
+    corridor: "upper-mekong",
+    pricingLabels: ["2 Nights (3D/2N Circuit)", "3N Pakse + Falls Ext.", "Private Ship Charter"],
+    pricing: {
+      threeNight: { from: 590, route: "Pakse ↔ Wat Phou ↔ 4,000 Islands (3 Days / 2 Nights)" },
+      fourNight: { from: 950, route: "Pakse – Wat Phou – Khone Phapheng – Bolaven (4D/3N)" },
+      sevenNight: { from: 0, route: "Private Southern Laos Full-Ship Charter" },
+      basis: "Per person, twin-share (2-night / 3-day classic Pakse–4,000 Islands cruise from US$590–$700 pp seasonally; single supplement ~$200+)",
+      inclusions: "All meals onboard, multilingual local Laos guide, longtail boat & coach excursions, UNESCO Wat Phou & Khone Falls entry fees.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "34m",
+      cabins: "12",
+      guests: "24",
+      crew: "14",
+    },
+    overview: {
+      title: "The Pioneer of Southern Laos Cruising",
+      description: "Operating out of Pakse and Champasak—far south of Luang Prabang—the classic 34-meter teak cruiser RV Vat Phou offers Southeast Asia's signature 3-day/2-night voyage past the pre-Angkorian hilltop ruins of UNESCO Wat Phou, ancient Khmer Oum Muong forest temples, Don Daeng island, and the mighty cascades of Khone Phapheng in Si Phan Don (4,000 Islands).",
+    },
+    design: {
+      title: "Golden Teak Decks & Open-Air Starlight Bar",
+      description: "Rebuilt in warm Lao hardwood across two intimate levels (stair access only), featuring covered and sunny upper lounge decks stocked with cane armchairs and cold Beerlao.",
+      image: "/images/vat_phou_lounge_deck.jpg",
+    },
+    suites: {
+      title: "12 Renovated Teak Cabins Across Two Decks",
+      description: "Ten Lower Deck twin/double cabins plus two sought-after Upper Deck staterooms—each compact (~12 m²) yet charmingly fitted with silent AC, crisp white cotton, Lao silk runners, and private hot showers.",
+      image: "/images/vat_phou_upper_cabin.jpg",
+      amenities: ["Only overnight boat in 4,000 Islands Southern Laos", "Visits UNESCO Wat Phou & Khone Falls", "Open-air bow lounge deck & bar", "Stair access between 2 decks (no lift/pool)"],
+    },
+    cabins: [
+      {
+        id: "upper-deck-cabin",
+        name: "Upper Deck Teak Cabin (2 Units)",
+        deck: "Upper Deck",
+        size: "12 m² (129 sq ft)",
+        balconyType: "Openable shutter window beside Upper Lounge",
+        bedOrientation: "Double queen setup wrapped in Lao teak",
+        bathroom: "Renovated modern hot shower & Western WC",
+        image: "/images/vat_phou_upper_cabin.jpg",
+        imageAlt: "RV Vat Phou Upper Deck Double Teak Cabin",
+        description: "Two peaceful Upper Deck double cabins stepping straight out toward the open-air bar and sofa terraces.",
+        features: ["Prime Upper Deck position", "Individual air-conditioning", "Traditional Lao woven runner", "En-suite shower room"]
+      },
+      {
+        id: "lower-deck-cabin",
+        name: "Lower Deck Cabin (10 Units)",
+        deck: "Lower Deck",
+        size: "12 m² (129 sq ft)",
+        balconyType: "Twin wide river-level windows",
+        bedOrientation: "Twin single beds or double layout",
+        bathroom: "Renovated hot-water shower & basin",
+        image: "/images/vat_phou_lower_cabin.jpg",
+        imageAlt: "RV Vat Phou Lower Deck Twin Cabin",
+        description: "Ten well-proportioned teak cabins sitting on the same deck level as the air-conditioned Dining Salon.",
+        features: ["Twin or double bedding", "Same-level dining hall", "Climate control", "Reading lamps & wardrobe"]
+      }
+    ],
+    decks: [
+      {
+        name: "Upper Lounge & Bar Deck",
+        description: "Spacious shaded bar salon, sun loungers, fore & aft conversation sofas, and 2 Upper Deck Cabins.",
+        features: ["Open-Air Sundeck", "Full Service Bar", "2 Upper Deck Cabins"]
+      },
+      {
+        name: "Lower Deck",
+        description: "Ten passenger cabins alongside the air-conditioned Dining Room and onboard kitchen.",
+        features: ["Indoor Restaurant Salon", "10 Lower Deck Cabins", "Embarkation Gangway"]
+      }
+    ],
+    dining: {
+      title: "Lao Traditional Cuisine & Open-Air Bar",
+      description: "Sample crispy riverweed, fragrant Lao laap salads, sticky rice, and Mekong fish grilled fresh beside the historic ruins of Champasak.",
+      image: "/images/vat_phou_bar.jpg",
+    },
+    gallery: [
+      "/images/vat_phou_exterior.jpg",
+      "/images/vat_phou_river_view.jpg",
+      "/images/vat_phou_lounge_deck.jpg",
+      "/images/vat_phou_bar.jpg",
+      "/images/vat_phou_upper_cabin.jpg",
+      "/images/vat_phou_lower_cabin.jpg",
+      "/images/vat_phou_sunset.jpg"
+    ],
+  },
+
+  "gypsy": {
+    slug: "gypsy",
+    name: "Mekong Kingdoms Gypsy",
+    operator: "Mekong Kingdoms (Minor Hotels)",
+    operatorNote: "Ultra-exclusive 2-suite private floating villa operating bespoke Upper Mekong voyages between Golden Triangle (Chiang Khong) and Luang Prabang.",
+    tagline: "Just two suites on opposite ends of the vessel — the Upper Mekong's pinnacle private villa.",
+    heroImage: "/images/gypsy_exterior.jpg",
+    corridor: "upper-mekong",
+    pricingLabels: ["2 Nights Private (3D/2N)", "3 Nights Private (4D/3N)", "7-Night Grand Laos Charter"],
+    pricing: {
+      threeNight: { from: 5387, route: "Chiang Khong (Golden Triangle) ↔ Luang Prabang (2N / 3D)" },
+      fourNight: { from: 7482, route: "Huay Xai ↔ Pakbeng ↔ Luang Prabang (3N / 4D)" },
+      sevenNight: { from: 12900, route: "Extended Upper Mekong Private Villa Expedition" },
+      basis: "Per person based on full-vessel private charter (100% exclusive 4-guest yacht; daily charter rates start around $3,500+/night for whole boat)",
+      inclusions: "100% private yacht buyout, dedicated crew with private chef, sommelier wines, cocktails, Pak Ou caves & weaving village excursions.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "41m",
+      cabins: "2",
+      guests: "4",
+      crew: "6",
+    },
+    overview: {
+      title: "The Floating Villa of the Golden Triangle",
+      description: "Created by Minor Hotels' Mekong Kingdoms sister brand to Bohème, the 41-meter Gypsy reinvents the Upper Mekong expedition as a completely private floating sanctuary for up to four guests. Two expansive 30 m² suites stand at opposite ends of the hardwood barge for total serenity.",
+    },
+    design: {
+      title: "Private Prow Sundeck & Bespoke Bar Lounge",
+      description: "Local rosewood cabinetry, woven thatch roofing, a forward-facing open terrace sofa deck, custom cocktail bar, and museum-quality Laotian textiles curated without another stranger aboard.",
+      image: "/images/gypsy_sundeck.jpg",
+    },
+    suites: {
+      title: "Two Opposing 30 m² Hardwood Suites (King & Twin)",
+      description: "Each suite pairs king or twin bedding framed in golden teak planking with generous wardrobes, vanity tables, and sunlit marble bathrooms overlooking misty gorges.",
+      image: "/images/gypsy_king_suite.jpg",
+      amenities: ["100% exclusive private yacht charter (4 guests max)", "Two opposing 30 m² private suites", "Private Executive Chef & Bartender aboard", "Custom pace across Chiang Khong ↔ Luang Prabang"],
+    },
+    cabins: [
+      {
+        id: "deluxe-king-suite",
+        name: "Deluxe King Suite (Forward Bow)",
+        deck: "Main Living Level",
+        size: "30 m² (323 sq ft)",
+        balconyType: "Private forward veranda & panoramic hardwood windows",
+        bedOrientation: "King bed wrapped in golden Lao timber planking",
+        bathroom: "Full hardwood & porcelain double vanity bath with rain shower",
+        image: "/images/gypsy_king_suite.jpg",
+        imageAlt: "Mekong Kingdoms Gypsy Deluxe King Hardwood Suite",
+        description: "Positioned toward the serene prow for private morning views through towering Northern Laos limestone cliffs.",
+        features: ["30 m² private suite", "Bespoke teak joinery", "Double vanity bathroom", "Direct veranda access"]
+      },
+      {
+        id: "deluxe-twin-suite",
+        name: "Deluxe Twin Suite (Aft Stern)",
+        deck: "Main Living Level",
+        size: "30 m² (323 sq ft)",
+        balconyType: "Panoramic river-level windows & private seating nook",
+        bedOrientation: "Twin single beds at the tranquil stern end",
+        bathroom: "Full en-suite rain shower & artisanal Lao bath amenities",
+        image: "/images/gypsy_bathroom.jpg",
+        imageAlt: "Mekong Kingdoms Gypsy en-suite rosewood & stone bathroom",
+        description: "Set at the opposite end of Gypsy for total acoustic separation, comfortably welcoming two adults (and optional child).",
+        features: ["Opposite-end privacy", "Two twin beds", "AC & ceiling ventilation", "Bespoke chef service"]
+      }
+    ],
+    decks: [
+      {
+        name: "Main Villa Deck",
+        description: "Single-level seamless flow linking the open bow Sundeck Sofa, Bar Lounge, indoor dining table, and two opposing suites.",
+        features: ["Forward Panorama Sundeck", "Bar & Wine Lounge", "2 Private 30 m² Suites"]
+      }
+    ],
+    dining: {
+      title: "Private Chef & Sommelier Bar",
+      description: "Custom tasting menus tailored around local sticky rice dishes, grilled freshwater herbs, organic coffee, and chilled Champagne in the wild limestone gorges.",
+      image: "/images/gypsy_dining.jpg",
+    },
+    gallery: [
+      "/images/gypsy_exterior.jpg",
+      "/images/gypsy_sundeck.jpg",
+      "/images/gypsy_lounge.jpg",
+      "/images/gypsy_dining.jpg",
+      "/images/gypsy_king_suite.jpg",
+      "/images/gypsy_veranda.jpg",
+      "/images/gypsy_bathroom.jpg"
     ],
   },
 };

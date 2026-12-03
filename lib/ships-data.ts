@@ -309,6 +309,244 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     image: "/images/lan_diep_exterior.jpg",
     highlights: ["22 exotic-wood cabins", "Upper & Main Deck accommodations", "Panoramic dining hall", "Sundeck lounge bar"],
   },
+  {
+    id: "apt-mekong-serenity",
+    name: "APT Mekong Serenity",
+    type: "All-Suite Twin-Balcony Luxury",
+    style: "French-Indochine elegance with central lift",
+    guests: 88,
+    cabins: 44,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Every suite features an indoor panoramic balcony and private outside terrace.",
+    description:
+      "Built for APT Luxury Travel, this 92-meter ship blends 1:1 hospitality with dual-balcony suites, a grand spiral atrium elevator, Lemongrass dining, and a Lotus Deck pool.",
+    image: "/images/apt_mekong_serenity_exterior.jpg",
+    highlights: ["44 dual-balcony butler suites", "Central atrium passenger elevator", "Lotus Deck pool & Serenity Spa", "All-inclusive gourmet dining & drinks"],
+  },
+  {
+    id: "viking-tonle",
+    name: "Viking Tonle",
+    type: "Scandinavian Modern Luxury",
+    style: "Adults-only serenity with midship elevator",
+    guests: 80,
+    cabins: 40,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Scandinavian serenity sails deeper into the heart of Vietnam and Cambodia.",
+    description:
+      "Viking's newest 2025/2026 sister ship to Viking Saigon featuring 40 outside staterooms, heated bathroom floors, midship passenger elevator, Nordic Spa, and Infinity Pool.",
+    image: "/images/viking_tonle_exterior.jpg",
+    highlights: ["Identical sister to Viking Saigon", "Midship elevator linking 3 guest decks", "Infinity Pool & open-air Sky Bar", "Adults-only (18+) curated atmosphere"],
+  },
+  {
+    id: "ama-maya",
+    name: "AmaMaya",
+    type: "Twin-Balcony Luxury Vessel",
+    style: "Contemporary Indochine luxury (Jan 2027)",
+    guests: 120,
+    cabins: 60,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Inspired by Southeast Asian artistry — twin balconies in every stateroom from January 2027.",
+    description:
+      "AmaWaterways' newest Mekong flagship debuting January 2027 with 60 twin-balcony staterooms up to 502 sq ft, The Chef's Table tasting venue, sun-deck pool, and Sadec Spa.",
+    image: "/images/ama_maya_exterior.jpg",
+    highlights: ["60 Twin-Balcony staterooms & suites", "Main Restaurant & The Chef's Table", "Sun Deck Pool & Sadec Spa", "Dedicated onboard Wellness Host"],
+  },
+  {
+    id: "avalon-siem-reap",
+    name: "Avalon Siem Reap",
+    type: "All-Suite Boutique",
+    style: "36-guest river-facing Open-Air Balconies",
+    guests: 36,
+    cabins: 18,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "All-suite open-air riverbeds, built shallow to sail further toward Angkor.",
+    description:
+      "Sister vessel to Avalon Saigon built with a shallow draft for extended river navigation and 18 wide-window Panorama Suites (245 sq ft) where beds face the water directly.",
+    image: "/images/avalon_siem_reap_exterior.jpg",
+    highlights: ["18 Open-Air Balcony Suites (245 sq ft)", "Intimate 36-guest boutique scale", "Beds oriented directly toward river", "Panorama Lounge & Observation Deck"],
+  },
+  {
+    id: "la-marguerite",
+    name: "RV La Marguerite",
+    type: "French Colonial Classic",
+    style: "Teak galleries & sunlit upper swimming pool",
+    guests: 92,
+    cabins: 46,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Timeless French-colonial grace — teak galleries, sunlit pool, and 46 private havens.",
+    description:
+      "Inspired by Marguerite Duras, RV La Marguerite brings classic Indochinese warmth across 46 outside cabins topped by 41 m² Terrace Suites, Panoramic Restaurant, spa, and Sun Deck pool.",
+    image: "/images/la_marguerite_exterior.jpg",
+    highlights: ["46 cabins across 4 colonial decks", "41 m² Sun Deck Terrace Suites", "Sun Deck swimming pool & spa", "Popular 7-night cross-border value"],
+  },
+  {
+    id: "mekong-prestige",
+    name: "RV Mekong Prestige II",
+    type: "Boutique French-Balcony",
+    style: "64-guest serenity with whirlpool sun deck",
+    guests: 64,
+    cabins: 32,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Sixty-four guests max, French balconies in every room, and panoramic sun-deck calm.",
+    description:
+      "Chic French-balcony boutique riverboat carrying 64 guests in 32 bright outside cabins alongside a whirlpool plunge pool, fitness center, spa, and Upper Deck dining hall.",
+    image: "/images/mekong_prestige_exterior.jpg",
+    highlights: ["32 suites (20–28 m²) with balconies", "Sun Deck whirlpool plunge pool", "Single-seating Upper Deck restaurant", "30 attentive crew for 64 guests"],
+  },
+  {
+    id: "toum-tiou-i",
+    name: "RV Toum Tiou I",
+    type: "Shallow-Draft Expedition",
+    style: "Pioneer 10-cabin vessel crossing Lake Tonle Sap",
+    guests: 20,
+    cabins: 10,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Ten cabins, shallow draft, and uninterrupted navigation across Lake Tonle Sap.",
+    description:
+      "Sibling pioneer to Toum Tiou II with just 10 colonial timber cabins (20 guests max) and a 1.7m draft built to dock smoothly and navigate Tonle Sap lake passages.",
+    image: "/images/toum_tiou_i_exterior.jpg",
+    highlights: ["Max 20 travelers in 10 cabins", "Shallow 1.7m navigable draft", "Open shaded Roof Observation Patio", "Zero large-ship coach transfers in high water"],
+  },
+  {
+    id: "mekong-eyes-explorer",
+    name: "Mekong Eyes Explorer",
+    type: "Colonial Hardwood Cruiser",
+    style: "Multi-day Delta & Cambodia hardwood comfort",
+    guests: 32,
+    cabins: 16,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Hardwood Indochine craftsmanship scaled for hidden Mekong Delta arteries.",
+    description:
+      "Intimate 55-meter Indochine cruiser featuring 12 Superior window cabins and 4 Upper Deck private balcony suites, bridge-friendly height, and breezy canopy sundecks.",
+    image: "/images/mekong_eyes_explorer_exterior.jpg",
+    highlights: ["4 Upper Deck private balcony suites", "Sail-canopy observation & cocktail deck", "Runs 2–8 day Delta & Cambodia trips", "Max 32 guests with 16 crew"],
+  },
+  {
+    id: "mekong-dawn",
+    name: "Mekong Dawn",
+    type: "Cambodia Boutique Riverboat",
+    style: "8-cabin authentic Khmer timber immersion",
+    guests: 16,
+    cabins: 8,
+    regions: ["Cambodia Mekong"],
+    tagline: "Eight Khmer hardwood cabins drifting quietly between Phnom Penh and Angkor.",
+    description:
+      "Built in traditional Cambodian timber for just 16 guests, Mekong Dawn sails off-radar Tonle Sap & Cambodian river villages on 2- to 4-day boutique itineraries.",
+    image: "/images/mekong_dawn_exterior.jpg",
+    highlights: ["Just 8 timber cabins (max 16 guests)", "Phnom Penh ↔ Siem Reap routes", "Quiet non-urban night moorings", "Khmer home-style fresh cuisine"],
+  },
+  {
+    id: "mekong-saga",
+    name: "Mekong Saga",
+    type: "Delta Boutique Luxury",
+    style: "Viet-Champa luxury with Delta infinity pool",
+    guests: 48,
+    cabins: 24,
+    regions: ["Vietnam Mekong"],
+    tagline: "Viet-Champa heritage artistry with an onboard infinity pool and mini-golf in the Delta.",
+    description:
+      "Indochina Sails' luxury Mekong Delta sanctuary offering 24 spacious suites up to 40 m², Horizon Bar & Lounge, mini-golf green, and infinity swimming pool on 2D/1N and 3D/2N sailings.",
+    image: "/images/mekong_saga_exterior.jpg",
+    highlights: ["Onboard infinity pool & rooftop mini-golf", "24 spacious 24–40 m² Indochine suites", "Cai Be ↔ Can Tho 1–2 night trips", "Private balconies on Grand & Royal Suites"],
+  },
+  {
+    id: "mekong-eyes-classic",
+    name: "Mekong Eyes Classic",
+    type: "Heritage Rice Barge",
+    style: "Iconic converted rice barge in Vietnam's Delta",
+    guests: 28,
+    cabins: 14,
+    regions: ["Vietnam Mekong"],
+    tagline: "Traditional converted rice barge, wide upper timber deck, and dawn delta stillness.",
+    description:
+      "A 39-meter converted wooden Mekong rice barge with 14 cozy exterior cabins, breezy top sundeck, and unforgettable sunrise visits to Cai Rang floating market.",
+    image: "/images/mekong_eyes_classic_exterior.jpg",
+    highlights: ["14 hardwood rice-barge cabins", "2D/1N & 3D/2N Cai Be–Can Tho routes", "Guided orchard & village bicycle tours", "Dawn sampan to Cai Rang market"],
+  },
+  {
+    id: "bassac",
+    name: "Bassac Fleet (Bassac I, II & III)",
+    type: "Heritage Rice Barge",
+    style: "TransMékong Sao-hardwood river barges",
+    guests: 24,
+    cabins: 12,
+    regions: ["Vietnam Mekong"],
+    tagline: "Traditional Phung Hiep rice barges crafted from Sao hardwood for unhurried Delta discovery.",
+    description:
+      "Pioneering TransMékong wooden vessels (Bassac I with 6 cabins; Bassac II & III with 12 cabins) showcasing authentic Phung Hiep carpentry and rustic Delta elegance.",
+    image: "/images/bassac_exterior.jpg",
+    highlights: ["Handcrafted local Sao wood hulls", "Curved cobalt-cushioned upper lounge deck", "Shared 1–2 night cruises & private charters", "Mang Thit, Cai Be & Can Tho backwaters"],
+  },
+  {
+    id: "le-cochinchine",
+    name: "Le Cochinchine",
+    type: "Colonial Wooden Barge",
+    style: "Old-world Indochine overnight barge",
+    guests: 24,
+    cabins: 12,
+    regions: ["Vietnam Mekong"],
+    tagline: "Old-world Indochine teak floating hotel exploring the side-streams of Cochinchina.",
+    description:
+      "Classic Vietnamese oak & teak boat carrying max 24 guests across 12 staterooms with open-air dining decks, foot massages, and quiet orchard island stops.",
+    image: "/images/le_cochinchine_exterior.jpg",
+    highlights: ["8–12 air-conditioned wood cabins", "Covered open-air teak dining salon", "Family interconnecting cabin options", "French & English Delta guiding"],
+  },
+  {
+    id: "song-xanh-sampan",
+    name: "Song Xanh Sampans",
+    type: "Private Luxury Sampan",
+    style: "Victoria TMG exclusive private bamboo charters",
+    guests: 6,
+    cabins: 3,
+    regions: ["Vietnam Mekong"],
+    tagline: "Your own handcrafted bamboo and teak sampan slipping into arroyos no ship can enter.",
+    description:
+      "Private 1-, 2-, and 3-cabin luxury bamboo sampans managed by Victoria Hotels (TMG), custom-routing couples and families past Cai Be, Sa Dec, Long Xuyen & Can Tho.",
+    image: "/images/song_xanh_exterior.jpg",
+    highlights: ["100% exclusive charter (no strangers)", "Handwoven bamboo & rattan salon", "Candlelit colonial Le Longanier villa dinner", "Accesses remote narrow Delta canals"],
+  },
+  {
+    id: "dragon-eyes",
+    name: "Dragon Eyes (I & II)",
+    type: "Boutique Canal Boat",
+    style: "Two-cabin shallow-draft Delta sisters",
+    guests: 4,
+    cabins: 2,
+    regions: ["Vietnam Mekong"],
+    tagline: "Two cabins, shallow draft, and private canal passages to Cai Rang at first light.",
+    description:
+      "Nimble 25-meter shallow-hull twin canal vessels with just two French-window cabins each, breezy sun terraces, and direct navigation into small Ben Tre creeks.",
+    image: "/images/dragon_eyes_exterior.jpg",
+    highlights: ["Only 2 spacious cabins (4–6 guests)", "Available per-cabin or full private charter", "100 m² breezy wood sun & bar decks", "Glides into small palm-lined waterways"],
+  },
+  {
+    id: "gecko-eyes",
+    name: "Gecko Eyes",
+    type: "Private Luxury Houseboat",
+    style: "Single-suite bespoke romantic charter",
+    guests: 4,
+    cabins: 1,
+    regions: ["Vietnam Mekong"],
+    tagline: "A single 40 m² river villa crafted from an An Giang houseboat — wholly yours.",
+    description:
+      "Modelled after a heritage An Giang wooden fishing vessel exclusively for one couple or family (1 master suite + convertible daybeds, 3 crew) across 2–3 day Delta trips.",
+    image: "/images/gecko_eyes_exterior.jpg",
+    highlights: ["1 exclusive 40 m² master river suite", "Dedicated captain, private chef & guide", "Romantic bow daybed & canopy terrace", "Bespoke pacing around Cai Be & Can Tho"],
+  },
+  {
+    id: "mango-mekong",
+    name: "Mango Cruise",
+    type: "Private Boutique Barge",
+    style: "Ben Tre coconut-canal private expeditions",
+    guests: 8,
+    cabins: 4,
+    regions: ["Vietnam Mekong"],
+    tagline: "Slip past the coconut groves of Ben Tre on an unhurried private boutique barge.",
+    description:
+      "Low-clearance 22m Ben Tre hardwood vessel offering deeply local Mo Cay and Tra Vinh explorations far away from tourist crowds on private overnight charters.",
+    image: "/images/mango_cruise_exterior.jpg",
+    highlights: ["Exclusively operates deeper Ben Tre canals", "2 to 4 timber staterooms (max 8 guests)", "Open-air bow sunbed deck", "Handmade breakfast & family farm lunches"],
+  },
 ]
 
 const LAOS_SHIPS: Ship[] = [
@@ -424,6 +662,34 @@ const LAOS_SHIPS: Ship[] = [
     image: "/images/mekong_sun_exterior.jpg",
     highlights: ["14 teak river-view cabins", "Upper & Main Deck staterooms", "Open-air teak sun deck", "Laos & Thailand river voyages"],
   },
+  {
+    id: "vat-phou",
+    name: "RV Vat Phou",
+    type: "Southern Laos Heritage Vessel",
+    style: "Classic 3D/2N Pakse & 4,000 Islands cruiser",
+    guests: 24,
+    cabins: 12,
+    regions: ["Laos Mekong"],
+    tagline: "Twelve teak cabins drifting past UNESCO Wat Phou ruins and Southern Laos's 4,000 Islands.",
+    description:
+      "Southern Laos's signature teak overnight riverboat sailing 34 meters through Champasak, UNESCO Wat Phou, and the emerald islands of Si Phan Don.",
+    image: "/images/vat_phou_exterior.jpg",
+    highlights: ["12 air-conditioned teak cabins", "Pakse ↔ Wat Phou ↔ 4,000 Islands route", "Open-air upper lounge bar deck", "Authentic Lao cuisine & village shore visits"],
+  },
+  {
+    id: "gypsy",
+    name: "Mekong Kingdoms Gypsy",
+    type: "Ultra-Luxury Private Villa",
+    style: "Two opposing 30 m² suites — 100% private",
+    guests: 4,
+    cabins: 2,
+    regions: ["Laos Mekong"],
+    tagline: "Just two suites on opposite ends of the vessel — the Upper Mekong's pinnacle private villa.",
+    description:
+      "An intimate 41-meter bespoke private river yacht from Minor Hotels carrying just four guests across two opulent hardwood suites between the Golden Triangle and Luang Prabang.",
+    image: "/images/gypsy_exterior.jpg",
+    highlights: ["Two ultra-private 30 m² luxury suites", "Dedicated private executive chef & crew", "Bespoke Chiang Khong ↔ Luang Prabang pace", "Forward rosewood veranda & bar salon"],
+  },
 ]
 
 export const SHIPS_BY_DESTINATION: Record<string, { ships: Ship[]; heroImage: string; description: string }> = {
@@ -443,7 +709,7 @@ export const SHIPS_BY_DESTINATION: Record<string, { ships: Ship[]; heroImage: st
     ships: LAOS_SHIPS,
     heroImage: "/images/dest_laos.avif",
     description:
-      "The upper Mekong through Laos is the river at its most itself — slow, golden, utterly unhurried. Eight ships. Eight ways to fall quiet in a landscape that rewards patience.",
+      "The Mekong through Laos is the river at its most itself — from Golden Triangle gorges around Luang Prabang down to UNESCO Wat Phou and the 4,000 Islands in Southern Laos.",
   },
 }
 
@@ -452,37 +718,37 @@ const allShips = [...ALL_VIETNAM_CAMBODIA_SHIPS, ...LAOS_SHIPS]
 export const SHIPS_BY_STYLE: Record<string, { ships: Ship[]; heroImage: string; description: string; title: string }> = {
   luxury: {
     title: "Luxury Cruises",
-    ships: Array.from(new Set([...allShips.filter(s => s.type.includes('Luxury') || s.type.includes('Boutique')), ...allShips])).slice(0, 11),
+    ships: Array.from(new Set([...allShips.filter(s => s.type.includes('Luxury') || s.type.includes('Boutique')), ...allShips])).slice(0, 16),
     heroImage: "/images/aqua_mekong_banner.jpg",
     description: "For those who know exactly what they want. Michelin-trained chefs, private infinity pools, and a level of service that anticipates your next thought. The river's finest floating addresses."
   },
   family: {
     title: "Family Voyages",
-    ships: Array.from(new Set([...allShips.filter(s => s.cabins >= 15), ...allShips])).slice(0, 17),
+    ships: Array.from(new Set([...allShips.filter(s => s.cabins >= 15), ...allShips])).slice(0, 22),
     heroImage: "/images/dest_cambodia.avif",
     description: "Stories your kids will tell their kids. Spacious connecting cabins, engaging activities from village cycling to cooking classes, and ships large enough to give everyone their own space."
   },
   adventure: {
     title: "Adventure Cruises",
-    ships: Array.from(new Set([...allShips.filter(s => s.type.includes('Expedition') || s.id.includes('pandaw')), ...allShips])).slice(0, 15),
+    ships: Array.from(new Set([...allShips.filter(s => s.type.includes('Expedition') || s.id.includes('pandaw') || s.type.includes('Rice Barge')), ...allShips])).slice(0, 20),
     heroImage: "/images/dest_myanmar.avif",
     description: "Off the map, on the water. For travellers who prefer backwaters to main channels. We navigate shallower, quieter tributaries where larger vessels simply cannot go."
   },
   honeymoon: {
     title: "Honeymoon Escapes",
-    ships: Array.from(new Set([...allShips.filter(s => s.cabins <= 15), ...allShips])).slice(0, 11),
+    ships: Array.from(new Set([...allShips.filter(s => s.cabins <= 15), ...allShips])).slice(0, 16),
     heroImage: "/images/dest_laos.avif",
     description: "The most romantic river on Earth. Private sunset sampan rides, candlelit deck dinners, and waking up to the mist lifting off the Mekong. Intimate vessels built for two."
   },
   charter: {
     title: "Private Charters",
-    ships: Array.from(new Set([...allShips.filter(s => s.cabins <= 14), ...allShips])).slice(0, 6),
+    ships: Array.from(new Set([...allShips.filter(s => s.type.includes('Private') || s.type.includes('Villa') || s.cabins <= 12), ...allShips])).slice(0, 12),
     heroImage: "/images/jayavarman_banner.jpg",
-    description: "The entire ship. Just yours. Gather your family or closest friends and take over a boutique vessel. You set the pace, you choose the stops, and the river is yours alone."
+    description: "The entire ship. Just yours. Gather your family or closest friends and take over a boutique vessel or private Delta sampan. You set the pace, you choose the stops, and the river is yours alone."
   },
   solo: {
     title: "Solo Journeys",
-    ships: Array.from(new Set([...allShips.filter(s => s.guests <= 30), ...allShips])).slice(0, 5),
+    ships: Array.from(new Set([...allShips.filter(s => s.guests <= 30), ...allShips])).slice(0, 10),
     heroImage: "/images/dest_vietnam.avif",
     description: "Go alone. Come back changed. The Mekong is profoundly safe and welcoming for solo travellers. Single-occupancy rates available on vessels where the crew becomes family."
   }
