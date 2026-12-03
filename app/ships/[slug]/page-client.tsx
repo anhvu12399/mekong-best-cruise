@@ -10,22 +10,75 @@ export default function ShipsClient({ data }: { data: ShipData }) {
   const [activeSection, setActiveSection] = useState("overview")
   const [isScrolled, setIsScrolled] = useState(false)
 
-  // Priority list: Suite image first, then cabin category photos, then gallery photos
+  const isUpperMekong = data.corridor === "upper-mekong"
   const cabinPhotos = (data.cabins || []).map((c) => c.image).filter(Boolean)
-  const combinedPhotos = [
-    data.suites.image,
-    ...cabinPhotos,
-    ...(data.gallery || []),
-  ]
-  // Deduplicate while strictly maintaining order
-  const uniquePhotos = Array.from(new Set(combinedPhotos)).filter(Boolean)
+  const uniquePhotos = Array.from(
+    new Set([
+      data.suites.image,
+      ...cabinPhotos,
+      ...(data.gallery || []),
+      data.dining?.image,
+      data.design?.image,
+      data.heroImage,
+    ])
+  ).filter(Boolean)
   const suiteImages = uniquePhotos.length >= 6
     ? uniquePhotos.slice(0, 6)
-    : [
-        ...uniquePhotos,
-        "/images/full_mekong_hero.png",
-        "/images/halong_junk_cruise.png",
+    : Array.from({ length: Math.min(6, uniquePhotos.length || 1) }, (_, idx) => uniquePhotos[idx % uniquePhotos.length])
+
+  const galleryPool = Array.from(
+    new Set([
+      ...(data.gallery || []),
+      data.dining?.image,
+      data.design?.image,
+      data.suites?.image,
+      data.heroImage,
+    ])
+  ).filter(Boolean)
+
+  const upperDeckCountText =
+    data.decks && data.decks.length > 0
+      ? data.decks.length === 2
+        ? "two decks"
+        : data.decks.length === 3
+          ? "three decks"
+          : `${data.decks.length} decks`
+      : "multiple decks"
+
+  const amenityItems = (data.suites?.amenities || []).length > 0
+    ? [
+        ...data.suites.amenities,
+        "Individually controlled air conditioning",
+        "Private en-suite bathroom & botanical toiletries",
       ].slice(0, 6)
+    : [
+        "Spacious en-suite bathrooms with hot rain showers",
+        "Individually controlled silent climate air conditioning",
+        "Panoramic river windows or private balconies",
+        "Daily tea, coffee service & purified water",
+        "In-room electronic safe for passports & valuables",
+        "Organic botanical bath amenities & plush robes",
+      ]
+
+  const deckList = data.decks && data.decks.length > 0
+    ? data.decks
+    : [
+        {
+          name: "Observation & Sun Deck",
+          description: `Open-air viewing vantage aboard ${data.name}, ideal for morning tai chi, sunset cocktails, and uninterrupted Mekong horizons.`,
+          features: ["Open-Air Observation Deck", "Shaded Daybed & Lounge", "360° Scenic Vistas"],
+        },
+        {
+          name: "Upper Deck",
+          description: `Houses elevated panoramic accommodations alongside public dining and bar salons overlooking passing riverbanks.`,
+          features: ["Upper Deck Staterooms", "Panoramic Dining & Bar", "Lounge Library"],
+        },
+        {
+          name: "Main Deck",
+          description: `Features mainline waterline staterooms plus guest reception and seamless disembarkation for daily shore excursions.`,
+          features: ["Main Deck Staterooms", "Reception & Briefing Desk", "Shore Excursion Access"],
+        },
+      ]
 
   const [activeSuiteIdx, setActiveSuiteIdx] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -138,11 +191,13 @@ export default function ShipsClient({ data }: { data: ShipData }) {
             Operated by {data.operator || "Official Fleet Partner"} · Curated by Mekong River Cruise
           </div>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-[42px] text-[#222] mb-10 leading-tight">
-            Luxury sailing in Cambodia & Vietnam
+            {isUpperMekong
+              ? "Boutique sailing in Laos & Golden Triangle"
+              : "Luxury sailing in Cambodia & Vietnam"}
           </h2>
           <p className="text-[#555] text-[15px] leading-relaxed font-sans font-light text-left md:text-center">
-            A magnificent presence on the Mekong river, {data.name} showcases authentic maritime architecture and exquisite interiors. 
-            Operated by {data.operator || "our licensed partner"}, this vessel features {data.stats.cabins} suites offering spectacular panoramas of the river.
+            A magnificent presence on the Mekong river, {data.name} showcases authentic maritime architecture and exquisite interiors.
+            Operated by {data.operator || "our licensed partner"}, this vessel features {data.stats.cabins} cabins and suites offering panoramic river vistas.
             <br/><br/>
             As authorized luxury cruise specialists, we provide direct access to verified cabin allocations with our Best Price Guarantee, dedicated pre-trip concierge, and seamless door-to-ship private transfers.
           </p>
@@ -164,23 +219,23 @@ export default function ShipsClient({ data }: { data: ShipData }) {
           {/* Collage Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div className="relative aspect-[4/3] md:aspect-auto md:h-full w-full bg-gray-100">
-              <Image src={data.gallery[0] || data.design.image} alt="Ship Overview 1" fill className="object-cover" />
+              <Image src={galleryPool[0] || data.design.image} alt={`${data.name} exterior overview`} fill className="object-cover" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="relative aspect-square bg-gray-100">
-                <Image src={data.gallery[1] || data.design.image} alt="Ship Overview 2" fill className="object-cover" />
+                <Image src={galleryPool[1 % galleryPool.length] || data.dining.image} alt={`${data.name} interior salon`} fill className="object-cover" />
               </div>
               <div className="relative aspect-square bg-gray-100">
-                <Image src={data.gallery[2] || data.design.image} alt="Ship Overview 3" fill className="object-cover" />
+                <Image src={galleryPool[2 % galleryPool.length] || data.suites.image} alt={`${data.name} suites & dining`} fill className="object-cover" />
               </div>
               <div className="relative aspect-square bg-gray-100">
-                <Image src={data.gallery[3] || data.design.image} alt="Ship Overview 4" fill className="object-cover" />
+                <Image src={galleryPool[3 % galleryPool.length] || data.design.image} alt={`${data.name} onboard lifestyle`} fill className="object-cover" />
               </div>
               <div
                 onClick={() => scrollToSection('gallery')}
                 className="relative aspect-square bg-gray-100 flex items-center justify-center p-6 text-center group cursor-pointer overflow-hidden"
               >
-                <Image src={data.gallery[4] || data.design.image} alt="Ship Overview 5" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                <Image src={galleryPool[4 % galleryPool.length] || data.dining.image} alt={`${data.name} full gallery`} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors" />
                 <button type="button" className="relative z-10 bg-white text-[#222] px-6 py-3 text-[10px] tracking-widest font-bold uppercase group-hover:bg-gold group-hover:text-navy transition-colors">See all photos</button>
               </div>
@@ -463,30 +518,16 @@ export default function ShipsClient({ data }: { data: ShipData }) {
               Standard Stateroom Inclusions on {data.name}
             </h3>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              <div className="flex items-start gap-3 bg-white p-4 border border-gray-200/80">
-                <Check className="w-5 h-5 text-gold shrink-0 mt-0.5" strokeWidth={2} />
-                <span className="text-[#444] text-sm font-light">Spacious en-suite bathrooms with premium hot rain showers</span>
-              </div>
-              <div className="flex items-start gap-3 bg-white p-4 border border-gray-200/80">
-                <Wind className="w-5 h-5 text-gold shrink-0 mt-0.5" strokeWidth={2} />
-                <span className="text-[#444] text-sm font-light">Individually controlled silent climate air conditioning</span>
-              </div>
-              <div className="flex items-start gap-3 bg-white p-4 border border-gray-200/80">
-                <Grid className="w-5 h-5 text-gold shrink-0 mt-0.5" strokeWidth={2} />
-                <span className="text-[#444] text-sm font-light">Direct river-view windows and private balcony verandas</span>
-              </div>
-              <div className="flex items-start gap-3 bg-white p-4 border border-gray-200/80">
-                <Coffee className="w-5 h-5 text-gold shrink-0 mt-0.5" strokeWidth={2} />
-                <span className="text-[#444] text-sm font-light">Daily artisanal tea & coffee service and purified drinking water</span>
-              </div>
-              <div className="flex items-start gap-3 bg-white p-4 border border-gray-200/80">
-                <Lock className="w-5 h-5 text-gold shrink-0 mt-0.5" strokeWidth={2} />
-                <span className="text-[#444] text-sm font-light">In-room electronic digital safe for passports and valuables</span>
-              </div>
-              <div className="flex items-start gap-3 bg-white p-4 border border-gray-200/80">
-                <Scissors className="w-5 h-5 text-gold shrink-0 mt-0.5" strokeWidth={2} />
-                <span className="text-[#444] text-sm font-light">Organic botanical amenities, plush bathrobes and slippers</span>
-              </div>
+              {amenityItems.map((amenity, idx) => {
+                const Icons = [Check, Wind, Grid, Coffee, Lock, Scissors]
+                const IconComp = Icons[idx % Icons.length]
+                return (
+                  <div key={idx} className="flex items-start gap-3 bg-white p-4 border border-gray-200/80">
+                    <IconComp className="w-5 h-5 text-gold shrink-0 mt-0.5" strokeWidth={2} />
+                    <span className="text-[#444] text-sm font-light">{amenity}</span>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </div>
@@ -508,26 +549,26 @@ export default function ShipsClient({ data }: { data: ShipData }) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
             {[
-              { title: "Exceptional speed and comfort", fallback: "/images/luxury-balcony-sunset.avif" },
-              { title: "Fully equipped for adventure", fallback: "/images/cultural-encounters-new.avif" },
-              { title: "World-class cuisine", fallback: "/images/fine-dining-deck.avif" },
-              { title: "State of the art design", fallback: "/images/luxury_dining.avif" },
-              { title: "Expert-led excursions", fallback: "/images/dest_vietnam.avif" },
-              { title: "Cultural experiences", fallback: "/images/dest_cambodia.avif" },
-            ].map((highlight, idx) => {
-              const imageSrc = data.gallery[idx] || highlight.fallback
+              "River-facing suites & private views",
+              "Intimate public lounges & decks",
+              "Authentic regional dining",
+              "Crafted maritime architecture",
+              "Guided daily shore excursions",
+              "Authentic cultural encounters",
+            ].map((title, idx) => {
+              const imageSrc = galleryPool[idx % galleryPool.length] || data.heroImage
               return (
                 <div key={idx} className="relative aspect-[4/3] group overflow-hidden bg-gray-100 shadow-sm">
                   <Image
                     src={imageSrc}
-                    alt={`${data.name} - ${highlight.title}`}
+                    alt={`${data.name} - ${title}`}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                   <h3 className="absolute bottom-6 left-6 right-6 text-white font-serif text-lg md:text-xl">
-                    {highlight.title}
+                    {title}
                   </h3>
                 </div>
               )
@@ -550,13 +591,13 @@ export default function ShipsClient({ data }: { data: ShipData }) {
             </div>
             <div className="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-4">
                <div className="relative aspect-square md:aspect-[4/3] bg-gray-100">
-                  <Image src={data.gallery[2] || data.dining.image} alt="Cuisine Detail" fill className="object-cover" />
+                  <Image src={galleryPool[1 % galleryPool.length] || data.dining.image} alt={`${data.name} Culinary Lounge`} fill className="object-cover" />
                </div>
                <div
                   onClick={() => scrollToSection('gallery')}
                   className="relative aspect-square md:aspect-[4/3] bg-gray-100 flex flex-col items-center justify-center p-6 text-center cursor-pointer group overflow-hidden"
                >
-                  <Image src={data.gallery[3] || data.dining.image} alt="Cuisine Detail 2" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <Image src={galleryPool[2 % galleryPool.length] || data.dining.image} alt={`${data.name} Gallery Preview`} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors" />
                   <button type="button" className="relative z-10 bg-white text-[#222] px-6 py-3 text-[10px] tracking-widest font-bold uppercase mt-auto mb-4 group-hover:bg-gold group-hover:text-navy transition-colors">See all photos</button>
                </div>
@@ -566,7 +607,7 @@ export default function ShipsClient({ data }: { data: ShipData }) {
           <div className="max-w-4xl">
             <h3 className="font-serif text-lg font-bold text-[#222] mb-4">Flavors of the Mekong</h3>
             <p className="text-[#555] text-[15px] leading-relaxed font-sans font-light mb-12">
-              {data.dining.description} Guests can expect seasonal menus showcasing the full repertoire of flavors from Vietnam and Cambodia in refined style. Our chefs use peak season produce and the freshest ingredients from the Mekong river and the region. Some of their signature creations include authentic curries and fresh seafood, most of which are served in a communal dining style authentic to the region's traditions.
+              {data.dining.description} Guests can expect seasonal menus showcasing the full repertoire of regional flavors from {isUpperMekong ? "Laos and Northern Thailand" : "Vietnam and Cambodia"} in refined style. Our chefs use peak season produce and fresh catches along the Mekong, paired with international classics upon request.
             </p>
 
             <h3 className="font-serif text-lg font-bold text-[#222] mb-4">Special dietary needs</h3>
@@ -597,53 +638,28 @@ export default function ShipsClient({ data }: { data: ShipData }) {
         </div>
       </section>
 
-      {/* ── DECK PLAN (Creative Adaptation) ── */}
+      {/* ── DECK PLAN ── */}
       <section id="deck-plan" className="py-20 lg:py-32 bg-white border-t border-gray-200">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
           <span className="text-[#333] text-[13px] font-serif block mb-2">Deck Plan</span>
           <h2 className="font-serif text-3xl md:text-5xl text-[#222] mb-16 max-w-3xl mx-auto">
-            Spread across three decks, {data.name} showcases masterful design and use of space.
+            Across {upperDeckCountText}, {data.name} showcases masterful design and use of space.
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            <div className="p-8 bg-[#f5f5f5] hover:bg-[#eaeaea] transition-colors">
-              <h3 className="font-serif text-2xl text-[#222] mb-4">Top Deck</h3>
-              <p className="text-[#555] text-sm leading-relaxed font-light mb-6">
-                Opening up to the vast Mekong sky, the top deck on both ends of {data.name} is the highest vantage point aboard the cruise ship with postcard-perfect views. An ideal spot for photography, yoga or meditation.
-              </p>
-              <ul className="text-xs text-[#777] uppercase tracking-widest space-y-3">
-                <li>• Sun Deck & Plunge Pool</li>
-                <li>• Screening Room</li>
-                <li>• Indoor Lounge & Bar</li>
-                <li>• Gym & Spa</li>
-              </ul>
-            </div>
-            
-            <div className="p-8 bg-[#f5f5f5] hover:bg-[#eaeaea] transition-colors">
-              <h3 className="font-serif text-2xl text-[#222] mb-4">Second Deck</h3>
-              <p className="text-[#555] text-sm leading-relaxed font-light mb-6">
-                The second deck houses {Math.floor(Number(data.stats.cabins) / 2)} Design Suites with panoramic windows. This deck also houses the boutique, main dining room, and the interactive galley where guests can observe our chefs.
-              </p>
-              <ul className="text-xs text-[#777] uppercase tracking-widest space-y-3">
-                <li>• {Math.floor(Number(data.stats.cabins) / 2)} Design Suites</li>
-                <li>• Main Dining Restaurant</li>
-                <li>• Lobby & Boutique</li>
-                <li>• Interactive Galley</li>
-              </ul>
-            </div>
-
-            <div className="p-8 bg-[#f5f5f5] hover:bg-[#eaeaea] transition-colors">
-              <h3 className="font-serif text-2xl text-[#222] mb-4">First Deck</h3>
-              <p className="text-[#555] text-sm leading-relaxed font-light mb-6">
-                The first deck features the remaining Design Suites and acts as the main launchpad for all shore excursions via our private tenders, ensuring seamless transitions from ship to shore.
-              </p>
-              <ul className="text-xs text-[#777] uppercase tracking-widest space-y-3">
-                <li>• {Math.ceil(Number(data.stats.cabins) / 2)} Design Suites</li>
-                <li>• Tender Boarding Area</li>
-                <li>• Guest Services</li>
-                <li>• Private Spa Treatment Rooms</li>
-              </ul>
-            </div>
+          <div className={`grid grid-cols-1 ${deckList.length === 2 ? "md:grid-cols-2 max-w-4xl mx-auto" : "md:grid-cols-3"} gap-8 text-left`}>
+            {deckList.map((deck, idx) => (
+              <div key={idx} className="p-8 bg-[#f5f5f5] hover:bg-[#eaeaea] transition-colors">
+                <h3 className="font-serif text-2xl text-[#222] mb-4">{deck.name}</h3>
+                <p className="text-[#555] text-sm leading-relaxed font-light mb-6">
+                  {deck.description}
+                </p>
+                <ul className="text-xs text-[#777] uppercase tracking-widest space-y-3">
+                  {deck.features.map((feat, fIdx) => (
+                    <li key={fIdx}>• {feat}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -657,20 +673,23 @@ export default function ShipsClient({ data }: { data: ShipData }) {
          <div className="relative z-10 text-center px-6">
             <h2 className="font-serif text-4xl md:text-5xl text-white mb-6">Early Bird Bonus</h2>
             <p className="text-white/80 font-sans font-light text-[15px] mb-10 max-w-xl mx-auto">
-               Enjoy 30% off when you book to travel across all departure dates in 2026, 2027, and 2028.
+               Reserve early for seasonal savings, preferred upper-deck cabins, and Best Price Guarantee on 2026–2028 departures aboard {data.name}.
             </p>
-            <button className="bg-white text-[#222] px-8 py-4 text-[11px] font-bold tracking-widest uppercase hover:bg-gray-100 transition-colors">
-               Learn More
-            </button>
+            <Link
+              href={`/plan-your-journey?ship=${data.slug}`}
+              className="inline-block bg-white text-[#222] px-8 py-4 text-[11px] font-bold tracking-widest uppercase hover:bg-gray-100 transition-colors"
+            >
+               Request Early Bird Availability
+            </Link>
          </div>
       </section>
 
       {/* ── CHOOSE YOUR ITINERARY ── */}
-      <section className="py-20 lg:py-32 bg-[#f5f5f5]">
+      <section id="itineraries" className="py-20 lg:py-32 bg-[#f5f5f5]">
         <div className="max-w-[1400px] mx-auto px-6 text-center">
           <h2 className="font-serif text-3xl md:text-5xl text-[#222] mb-6">Verified Itineraries & Tariff</h2>
           <p className="text-[#555] text-[15px] font-light max-w-2xl mx-auto mb-16">
-            {data.name} sails key route segments across Vietnam and Cambodia. Select an itinerary below to view schedules or check cabin availability with our specialist.
+            {data.name} sails key route segments across {isUpperMekong ? "Laos and the Golden Triangle" : "Vietnam and Cambodia"}. Select an itinerary below to check schedules or cabin availability with our specialists.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
@@ -678,12 +697,17 @@ export default function ShipsClient({ data }: { data: ShipData }) {
              <div className="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between">
                 <div>
                   <div className="relative aspect-[4/3] overflow-hidden">
-                     <Image src="/images/dest_vietnam.avif" alt="Vietnam Itinerary" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">3 Nights</div>
+                     <Image
+                       src={isUpperMekong ? "/images/dest_laos.avif" : "/images/dest_vietnam.avif"}
+                       alt={isUpperMekong ? "Upper Mekong Laos Itinerary" : "Vietnam Mekong Itinerary"}
+                       fill
+                       className="object-cover group-hover:scale-105 transition-transform duration-700"
+                     />
+                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">Short Voyage</div>
                   </div>
                   <div className="p-8 flex flex-col items-center text-center">
                      <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Discovery</h3>
-                     <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.threeNight?.route || "Ho Chi Minh City ↔ Phnom Penh"}</p>
+                     <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.threeNight?.route || (isUpperMekong ? "Huay Xai ↔ Luang Prabang" : "Ho Chi Minh City ↔ Phnom Penh")}</p>
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
                        From ${data.pricing?.threeNight?.from?.toLocaleString() || "1,260"}
                      </p>
@@ -692,7 +716,7 @@ export default function ShipsClient({ data }: { data: ShipData }) {
                 </div>
                 <div className="px-8 pb-8">
                   <Link
-                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.threeNight?.route || "Ho Chi Minh City ↔ Phnom Penh")}&nights=3`}
+                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.threeNight?.route || (isUpperMekong ? "Huay Xai ↔ Luang Prabang" : "Ho Chi Minh City ↔ Phnom Penh"))}&nights=3`}
                     className="w-full bg-[#505a5f] text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#3d4549] transition-colors block text-center"
                   >
                      Inquire Availability
@@ -704,12 +728,17 @@ export default function ShipsClient({ data }: { data: ShipData }) {
              <div className="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between">
                 <div>
                   <div className="relative aspect-[4/3] overflow-hidden">
-                     <Image src="/images/dest_cambodia.avif" alt="Cambodia Itinerary" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">4 Nights</div>
+                     <Image
+                       src={isUpperMekong ? "/images/dest_thailand.avif" : "/images/dest_cambodia.avif"}
+                       alt={isUpperMekong ? "Golden Triangle & Laos Itinerary" : "Cambodia Mekong Itinerary"}
+                       fill
+                       className="object-cover group-hover:scale-105 transition-transform duration-700"
+                     />
+                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">Mid Voyage</div>
                   </div>
                   <div className="p-8 flex flex-col items-center text-center">
                      <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Explorer</h3>
-                     <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.fourNight?.route || "Phnom Penh ↔ Siem Reap"}</p>
+                     <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.fourNight?.route || (isUpperMekong ? "Luang Prabang ↔ Vientiane" : "Phnom Penh ↔ Siem Reap")}</p>
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
                        From ${data.pricing?.fourNight?.from?.toLocaleString() || "1,680"}
                      </p>
@@ -718,7 +747,7 @@ export default function ShipsClient({ data }: { data: ShipData }) {
                 </div>
                 <div className="px-8 pb-8">
                   <Link
-                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.fourNight?.route || "Phnom Penh ↔ Siem Reap")}&nights=4`}
+                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.fourNight?.route || (isUpperMekong ? "Luang Prabang ↔ Vientiane" : "Phnom Penh ↔ Siem Reap"))}&nights=4`}
                     className="w-full bg-[#505a5f] text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#3d4549] transition-colors block text-center"
                   >
                      Inquire Availability
@@ -730,12 +759,17 @@ export default function ShipsClient({ data }: { data: ShipData }) {
              <div className="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between border-2 border-gold/40">
                 <div>
                   <div className="relative aspect-[4/3] overflow-hidden">
-                     <Image src="/images/hero-3.avif" alt="Full Itinerary" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                     <div className="absolute top-4 left-4 bg-gold text-white text-[10px] tracking-widest uppercase px-3 py-1 font-bold">7 Nights · Classic</div>
+                     <Image
+                       src={isUpperMekong ? "/images/dest_laos_hero.avif" : "/images/hero-3.avif"}
+                       alt={isUpperMekong ? "Full Upper Mekong Expedition" : "Full Lower Mekong Itinerary"}
+                       fill
+                       className="object-cover group-hover:scale-105 transition-transform duration-700"
+                     />
+                     <div className="absolute top-4 left-4 bg-gold text-white text-[10px] tracking-widest uppercase px-3 py-1 font-bold">Classic Full Route</div>
                   </div>
                   <div className="p-8 flex flex-col items-center text-center">
                      <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Expedition</h3>
-                     <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.sevenNight?.route || "Ho Chi Minh City ↔ Siem Reap"}</p>
+                     <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap")}</p>
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
                        From ${data.pricing?.sevenNight?.from?.toLocaleString() || "2,403"}
                      </p>
@@ -744,7 +778,7 @@ export default function ShipsClient({ data }: { data: ShipData }) {
                 </div>
                 <div className="px-8 pb-8">
                   <Link
-                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.sevenNight?.route || "Ho Chi Minh City ↔ Siem Reap")}&nights=7`}
+                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap"))}&nights=7`}
                     className="w-full bg-navy text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-gold transition-colors block text-center"
                   >
                      Book With Best Price Guarantee
@@ -803,10 +837,13 @@ export default function ShipsClient({ data }: { data: ShipData }) {
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link href="/mekong-cruise-cost-comparison" className="text-[#222] text-[10px] tracking-widest uppercase font-bold border border-[#222] px-8 py-3 hover:bg-[#222] hover:text-white transition-colors inline-block">
-              Compare All 20 Ship Prices →
+              Compare All 29 Ship Prices →
             </Link>
-            <Link href="/itineraries/vietnam-cambodia" className="text-[#222] text-[10px] tracking-widest uppercase font-bold border border-[#222]/40 px-8 py-3 hover:border-[#222] transition-colors inline-block">
-              View Classic 7-Night Route →
+            <Link
+              href={isUpperMekong ? "/destinations/laos" : "/itineraries/vietnam-cambodia"}
+              className="text-[#222] text-[10px] tracking-widest uppercase font-bold border border-[#222]/40 px-8 py-3 hover:border-[#222] transition-colors inline-block"
+            >
+              {isUpperMekong ? "Explore Laos & Upper Mekong Routes →" : "View Classic 7-Night Route →"}
             </Link>
           </div>
         </div>

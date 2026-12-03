@@ -175,7 +175,7 @@ const faqData: FAQCategory[] = [
       {
         q: "How much does it cost to charter a private luxury riverboat for 10–30 guests?",
         shortA: "Private full-ship charters range from $35,000 to $160,000 USD per week, depending on vessel intimacy and luxury tier.",
-        detailA: "Full charters are exceptionally popular for milestone anniversaries, family reunions, and executive retreats. Representative weekly charter costs: (1) Toum Tiou II (12 cabins, up to 24 guests): $35,000–$50,000; (2) The Jayavarman or Bassac Pandaw (14–16 cabins, up to 32 guests): $55,000–$85,000; (3) Aqua Mekong (20 designer suites, up to 40 guests): $120,000–$160,000 inclusive of private tenders and master-chef dining.",
+        detailA: "Full charters are exceptionally popular for milestone anniversaries, family reunions, and executive retreats. Representative weekly charter costs: (1) Toum Tiou II or Champa Pandaw (14 cabins, up to 28 guests): $35,000–$55,000; (2) Bassac Pandaw or The Jayavarman (27–28 cabins, up to 56 guests): $65,000–$95,000; (3) Aqua Mekong (20 designer suites, up to 40 guests): $120,000–$160,000 inclusive of private tenders and master-chef dining.",
         link: { text: "Inquire About Private Ship Charters", href: "/itineraries/private-charter" }
       }
     ]

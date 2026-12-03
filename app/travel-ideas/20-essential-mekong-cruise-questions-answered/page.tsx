@@ -483,8 +483,8 @@ export default function MekongFAQEditorialPage() {
                 Full-boat private charters for multi-generational families and executive retreats typically cost:
               </p>
               <ul className="space-y-2 text-sm text-[#4a5568] list-disc pl-5 mb-4">
-                <li><strong>Boutique Heritage (10–12 cabins / up to 24 guests):</strong> $35,000 – $55,000 USD/week (e.g., Toum Tiou II).</li>
-                <li><strong>Colonial Luxury (14–16 cabins / up to 32 guests):</strong> $55,000 – $85,000 USD/week (e.g., The Jayavarman or Bassac Pandaw).</li>
+                <li><strong>Boutique Heritage (10–14 cabins / up to 28 guests):</strong> $35,000 – $55,000 USD/week (e.g., Toum Tiou II or Champa Pandaw).</li>
+                <li><strong>Colonial & Teak Fleet (24–28 cabins / up to 56 guests):</strong> $65,000 – $95,000 USD/week (e.g., The Jayavarman or Bassac Pandaw).</li>
                 <li><strong>Ultra-Luxury All-Suite (20 suites / up to 40 guests):</strong> $120,000 – $160,000 USD/week (e.g., Aqua Mekong).</li>
               </ul>
             </article>
