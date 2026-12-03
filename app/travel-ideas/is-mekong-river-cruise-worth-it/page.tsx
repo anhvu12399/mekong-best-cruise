@@ -48,13 +48,13 @@ export const metadata: Metadata = {
       "A complete financial, logistical, and cultural ROI breakdown. Comparing 5-star river cruising against luxury private car touring across Vietnam and Cambodia.",
     type: "article",
     url: PAGE_URL,
-    images: [{ url: `${BASE_URL}/images/bassac_pandaw.avif`, width: 1200, height: 630, alt: "Is Mekong Cruise Worth It Analysis" }],
+    images: [{ url: `${BASE_URL}/images/bassac_pandaw_header.webp`, width: 1200, height: 630, alt: "Is Mekong Cruise Worth It Analysis" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Is a Mekong River Cruise Worth the Money? (2026 Honest Review)",
     description: "Unfiltered cost-to-benefit analysis of luxury cruising vs overland touring in Vietnam & Cambodia.",
-    images: [`${BASE_URL}/images/bassac_pandaw.avif`],
+    images: [`${BASE_URL}/images/bassac_pandaw_header.webp`],
   },
 }
 
@@ -63,7 +63,7 @@ const articleJsonLd = {
   "@type": "Article",
   "headline": "Is a Mekong River Cruise Worth It? A Brutally Honest 2026 Value Breakdown",
   "description": "Comprehensive economic and logistical analysis comparing 7-night luxury river cruises against overland private travel across Vietnam and Cambodia, factoring in highway fatigue, hidden port taxes, single supplements, and Tonle Sap hydrology.",
-  "image": `${BASE_URL}/images/bassac_pandaw.avif`,
+  "image": `${BASE_URL}/images/bassac_pandaw_header.webp`,
   "about": [
     {
       "@type": "Thing",
@@ -171,7 +171,7 @@ export default function IsMekongCruiseWorthItPage() {
         <header className="relative bg-[#1A2B49] text-white py-16 md:py-24 px-4 overflow-hidden">
           <div className="absolute inset-0 opacity-20 mix-blend-overlay">
             <Image 
-              src="/images/bassac_pandaw.avif" 
+              src="/images/bassac_pandaw_header.webp" 
               alt="Mekong cruise value and ROI evaluation" 
               fill 
               priority

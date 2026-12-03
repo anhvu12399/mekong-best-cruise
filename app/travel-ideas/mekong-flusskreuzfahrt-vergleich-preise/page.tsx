@@ -50,13 +50,13 @@ export const metadata: Metadata = {
       "Detaillierter Expertenbericht: Welches Mekong-Schiff lohnt sich? Technische Daten, Treppensteigung, Aufzüge, Tonle Sap Niedrigwasser-Fakten und Trinkgeld-Standards.",
     type: "article",
     url: PAGE_URL,
-    images: [{ url: `${BASE_URL}/images/the_jahan.avif`, width: 1200, height: 630, alt: "Mekong Flusskreuzfahrt Schiffsvergleich" }],
+    images: [{ url: `${BASE_URL}/images/the_jahan_banner.jpg`, width: 1200, height: 630, alt: "Mekong Flusskreuzfahrt Schiffsvergleich" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mekong Flusskreuzfahrt: Vergleich, Preise & Tonle Sap Realität (2026)",
     description: "Der objektive Ratgeber für Flusskreuzfahrten zwischen Saigon und Siem Reap. Fakten zu Schiffen, Nebenkosten und Barrierefreiheit.",
-    images: [`${BASE_URL}/images/the_jahan.avif`],
+    images: [`${BASE_URL}/images/the_jahan_banner.jpg`],
   },
 }
 
@@ -65,7 +65,7 @@ const articleJsonLd = {
   "@type": "Article",
   "headline": "Mekong Flusskreuzfahrt: Schiffsvergleich, Echte Kosten und Tonle Sap Fakten 2026",
   "description": "Präziser technischer und wirtschaftlicher Vergleich für anspruchsvolle Reisende aus Deutschland, Österreich und der Schweiz. Schiffsanalyse, Nebenkosten und hydrologische Realitäten.",
-  "image": `${BASE_URL}/images/the_jahan.avif`,
+  "image": `${BASE_URL}/images/the_jahan_banner.jpg`,
   "inLanguage": "de-DE",
   "about": [
     {
@@ -173,7 +173,7 @@ export default function MekongFlusskreuzfahrtPage() {
         {/* Hero Section */}
         <header className="relative w-full h-[60vh] min-h-[460px] flex items-center justify-center bg-[#1A2B49] text-white overflow-hidden">
           <Image
-            src="/images/the_jahan.avif"
+            src="/images/the_jahan_banner.jpg"
             alt="Mekong Flusskreuzfahrt Vietnam Kambodscha Schiffsvergleich"
             fill
             priority

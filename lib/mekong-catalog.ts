@@ -82,7 +82,16 @@ export interface VerifiedShipRecord {
   url: string
 }
 
-const UPPER_MEKONG_SLUGS = new Set(["anouvong", "boheme", "mekong-pearl", "mekong-sun"])
+const UPPER_MEKONG_SLUGS = new Set([
+  "anouvong",
+  "boheme",
+  "mekong-pearl",
+  "mekong-sun",
+  "laos-pandaw",
+  "champa-pandaw",
+  "sabaidee-pandaw",
+  "mekong-star",
+])
 const ELEVATOR_SLUGS = new Set([
   "victoria-mekong",
   "scenic-spirit",
@@ -105,14 +114,23 @@ const SHIP_STYLE_MAP: Record<string, string> = {
   "mekong-princess": "Boutique All-Suite",
   "mekong-navigator": "Grand French Colonial",
   "victoria-mekong": "Eco-Boutique Comfort",
+  "mekong-symphony": "Modern Comfort Cruise",
   "bassac-pandaw": "Classic Teak Expedition",
   "mekong-pandaw": "Expedition Heritage",
+  "tonle-pandaw": "Heritage Expedition",
+  "indochina-pandaw": "Cross-Border Heritage Expedition",
   "toum-tiou-ii": "Shallow-Draft Boutique",
   "lan-diep": "Traditional Heritage",
+  "indochine-i": "Classic Colonial Heritage",
+  "indochine-ii": "Classic Colonial Heritage",
   anouvong: "Upper Mekong Heritage Boutique",
   boheme: "Upper Mekong Ultra-Luxury Boutique",
   "mekong-pearl": "Upper Mekong Comfort Expedition",
   "mekong-sun": "Upper Mekong Classic Boutique",
+  "laos-pandaw": "Upper Mekong Teak Expedition",
+  "champa-pandaw": "Upper Mekong Floral Heritage",
+  "sabaidee-pandaw": "Upper Mekong Welcoming Heritage",
+  "mekong-star": "Upper Mekong Modern Comfort",
 }
 
 function classifyTier(sevenNightFrom: number): VerifiedShipRecord["tier"] {

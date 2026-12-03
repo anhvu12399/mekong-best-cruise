@@ -50,13 +50,13 @@ export const metadata: Metadata = {
       "Guide complet et impartial pour choisir sa croisière fluviale 5 étoiles entre Saïgon et Siem Reap : confort des cabines, francophonie à bord, frais cachés et réalités hydrologiques.",
     type: "article",
     url: PAGE_URL,
-    images: [{ url: `${BASE_URL}/images/the_jahan.avif`, width: 1200, height: 630, alt: "Croisière sur le Mékong Comparatif de Luxe" }],
+    images: [{ url: `${BASE_URL}/images/the_jahan_banner.jpg`, width: 1200, height: 630, alt: "Croisière sur le Mékong Comparatif de Luxe" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Croisière Mékong : Comparatif Bateaux, Prix & Avis (Guide 2026)",
     description: "Analyse objective des meilleures compagnies fluviales : Aqua Mekong, Heritage Line, CroisiEurope et Victoria Mekong.",
-    images: [`${BASE_URL}/images/the_jahan.avif`],
+    images: [`${BASE_URL}/images/the_jahan_banner.jpg`],
   },
 }
 
@@ -65,7 +65,7 @@ const articleJsonLd = {
   "@type": "Article",
   "headline": "Croisière sur le Mékong : Comparatif Bateaux de Luxe, Prix Réels et Avis 2026",
   "description": "Comparatif indépendant et chiffré des croisières de prestige sur le Mékong entre Saïgon et Siem Reap. Analyse du confort francophone, de l'hydrologie du Tonlé Sap et des frais réels à bord.",
-  "image": `${BASE_URL}/images/the_jahan.avif`,
+  "image": `${BASE_URL}/images/the_jahan_banner.jpg`,
   "inLanguage": "fr-FR",
   "about": [
     {
@@ -178,7 +178,7 @@ export default function CroisiereMekongPage() {
         {/* Hero Section */}
         <header className="relative w-full h-[60vh] min-h-[460px] flex items-center justify-center bg-[#1A2B49] text-white overflow-hidden">
           <Image
-            src="/images/the_jahan.avif"
+            src="/images/the_jahan_banner.jpg"
             alt="Croisière de prestige sur le Mékong Vietnam Cambodge"
             fill
             priority

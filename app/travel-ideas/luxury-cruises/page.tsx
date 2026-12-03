@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     description: "Experience the slow art of river luxury. Discover the Vĩnh Xương border crossing, taste authentic Cambodian fish amok, and savor beef lok lak with Kampot pepper.",
     type: "article",
     url: "https://www.mekongrivercruise.com/travel-ideas/luxury-cruises",
-    images: [{ url: "https://www.mekongrivercruise.com/images/jayavarman.avif", width: 1200, height: 630, alt: "Luxury cruise on the Mekong at golden hour" }],
+    images: [{ url: "https://www.mekongrivercruise.com/images/jayavarman_banner.jpg", width: 1200, height: 630, alt: "Luxury cruise on the Mekong at golden hour" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Luxury Mekong River Cruises",
     description: "Sunset champagne, temple mornings, and the slow art of doing nothing on the Mekong.",
-    images: ["https://www.mekongrivercruise.com/images/jayavarman.avif"],
+    images: ["https://www.mekongrivercruise.com/images/jayavarman_banner.jpg"],
   },
 }
 
@@ -39,7 +39,7 @@ const articleJsonLd = {
   "@type": "Article",
   "headline": "Luxury Mekong River Cruises — Travel Ideas & Inspiration",
   "description": "Experience the slow art of river luxury. Discover the Vĩnh Xương border crossing, taste authentic Cambodian fish amok, and savor beef lok lak with Kampot pepper.",
-  "image": "https://www.mekongrivercruise.com/images/jayavarman.avif",
+  "image": "https://www.mekongrivercruise.com/images/jayavarman_banner.jpg",
   "about": [
     {
       "@type": "Thing",
@@ -104,7 +104,7 @@ export default function LuxuryCruisesPage() {
       {/* ── HERO ── */}
       <section className="relative h-screen flex items-end">
         <Image
-          src="/images/jayavarman.avif"
+          src="/images/jayavarman_banner.jpg"
           alt="Luxury cruise on the Mekong at golden hour"
           fill
           className="object-cover"
@@ -208,7 +208,7 @@ export default function LuxuryCruisesPage() {
       {/* ── FULL-WIDTH IMAGE BREAK ── */}
       <section className="relative w-full aspect-[16/7]">
         <Image
-          src="/images/jayavarman_deck.avif"
+          src="/images/jayavarman_outdoor_lounge.jpg"
           alt="Couple watching sunset from the observation deck"
           fill
           className="object-cover"

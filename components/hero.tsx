@@ -22,7 +22,7 @@ const heroSlides = [
     link: "/cruises",
   },
   {
-    image: "/images/mekong_navigator.avif",
+    image: "/images/mekong_navigator_exterior.jpg",
     title: "The Timeless Elegance of the Mekong Navigator",
     heading: (
       <>

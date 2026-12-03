@@ -10,7 +10,7 @@ const data: LeadArticleData = {
   "headline": "How to Choose a Mekong Delta Tour Operator",
   "eyebrow": "Tour Buyer's Guide",
   "intro": "A one-day My Tho and Ben Tre tour is easy to find and hard to compare. Use these five checks before you pay.",
-  "image": "/images/bassac_pandaw.avif",
+  "image": "/images/bassac_pandaw_header.webp",
   "imageAlt": "Sampan on a Mekong Delta canal",
   "specialistId": "emily",
   "datePublished": "2026-11-24",

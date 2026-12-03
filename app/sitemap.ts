@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'anouvong', 'boheme', 'mekong-pearl', 'mekong-sun', 'bassac-pandaw',
     'mekong-pandaw', 'tonle-pandaw', 'indochina-pandaw', 'laos-pandaw',
     'champa-pandaw', 'indochine-i', 'indochine-ii', 'mekong-princess',
-    'mekong-symphony',
+    'mekong-symphony', 'mekong-star', 'sabaidee-pandaw',
   ]
 
   const staticPages = [

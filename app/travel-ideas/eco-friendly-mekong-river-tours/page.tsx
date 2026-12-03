@@ -10,7 +10,7 @@ const data: LeadArticleData = {
   "headline": "Eco-Friendly Mekong River Tours: What to Ask Before You Book",
   "eyebrow": "Responsible Travel",
   "intro": "'Eco' is easy to claim. Here are the five questions that tell you whether a Mekong tour earns the label.",
-  "image": "/images/bassac_pandaw.avif",
+  "image": "/images/bassac_pandaw_header.webp",
   "imageAlt": "Cajuput forest canal on the Mekong Delta",
   "specialistId": "mai",
   "datePublished": "2026-11-24",

@@ -204,7 +204,7 @@ const FLEET_COMPARISON = [
     guestRatio: "1:1.5 Staff-to-Guest",
     highlight: "100% private step-out balconies, hand-carved teak architecture, Apsara wellness spa",
     priceFrom: "$3,800",
-    image: "/images/the_jahan.avif",
+    image: "/images/the_jahan_banner.jpg",
     bestFor: "Romance, heritage & spacious verandas"
   },
   {
@@ -215,7 +215,7 @@ const FLEET_COMPARISON = [
     guestRatio: "1:1.3 Staff-to-Guest",
     highlight: "Top-deck swimming pool, private butler service, eco-friendly dual propulsion",
     priceFrom: "$4,899",
-    image: "/images/mekong_jewel_v2.avif",
+    image: "/images/mekong_jewel_exterior.jpg",
     bestFor: "Five-star hotel comforts & butler service"
   },
   {
@@ -226,7 +226,7 @@ const FLEET_COMPARISON = [
     guestRatio: "1:1.6 Staff-to-Guest",
     highlight: "1930s French-Indochinese art salon, panoramic observatory sun deck, expert lecture series",
     priceFrom: "$2,980",
-    image: "/images/jayavarman_hero.avif",
+    image: "/images/jayavarman_banner.jpg",
     bestFor: "Culture enthusiasts & history seekers"
   }
 ]

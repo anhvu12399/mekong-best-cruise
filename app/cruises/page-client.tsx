@@ -35,7 +35,7 @@ const styles = [
   {
     title: "Luxury Cruises",
     sub: "For those who know what they want",
-    image: "/images/aqua_mekong.avif",
+    image: "/images/aqua_mekong_banner.jpg",
     href: "/cruises/styles/luxury",
   },
   {
@@ -53,7 +53,7 @@ const styles = [
   {
     title: "Private Charters",
     sub: "The entire ship. Just yours.",
-    image: "/images/jayavarman.avif",
+    image: "/images/jayavarman_banner.jpg",
     href: "/cruises/styles/charter",
   },
   {
@@ -76,42 +76,42 @@ const ships = [
     slug: "aqua-mekong",
     type: "Ultra-Luxury · 20 suites",
     line: "Floor-to-ceiling glass. Michelin-trained chefs. The Aqua Mekong is the river's finest address.",
-    image: "/images/aqua_mekong.avif",
+    image: "/images/aqua_mekong_banner.jpg",
   },
   {
     name: "Jayavarman",
     slug: "jayavarman",
     type: "Colonial Boutique · 27 cabins",
     line: "Teak decks, hand-stitched fabrics, the scent of frangipani. History feels like it's in the next room.",
-    image: "/images/jayavarman.avif",
+    image: "/images/jayavarman_banner.jpg",
   },
   {
     name: "Mekong Jewel",
     slug: "mekong-jewel",
     type: "Eco-Luxury · 34 suites",
     line: "Sustainable splendor. The silence on the sundeck at dusk. Some ships earn their name slowly.",
-    image: "/images/mekong_jewel.avif",
+    image: "/images/mekong_jewel_exterior.jpg",
   },
   {
     name: "Mekong Princess",
     slug: "mekong-princess",
     type: "Exclusive Boutique · 14 suites",
     line: "An intimacy unmatched by larger vessels. Bringing you closer to the authentic life of the delta.",
-    image: "/images/mekong_princess.avif",
+    image: "/images/mekong_princess_exterior.jpg",
   },
   {
     name: "The Jahan",
     slug: "the-jahan",
     type: "Romantic Elegance · 26 cabins",
     line: "A floating palace combining British-Indian design with unparalleled service on the river.",
-    image: "/images/the_jahan.avif",
+    image: "/images/the_jahan_banner.jpg",
   },
   {
     name: "Victoria Mekong",
     slug: "victoria-mekong",
     type: "Modern Comfort · 35 cabins",
     line: "Sleek and contemporary, focusing on offering a fresh approach to river cruising.",
-    image: "/images/victoria_mekong.avif",
+    image: "/images/victoria_mekong_sideview.jpg",
   },
 ]
 

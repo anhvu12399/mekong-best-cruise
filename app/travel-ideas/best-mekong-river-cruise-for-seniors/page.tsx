@@ -49,13 +49,13 @@ export const metadata: Metadata = {
       "Naval stair angles, elevator specs, sampan transfers, and Main Deck cabin strategies for travelers aged 60+ sailing Vietnam and Cambodia.",
     type: "article",
     url: PAGE_URL,
-    images: [{ url: `${BASE_URL}/images/aqua_mekong.avif`, width: 1200, height: 630, alt: "Senior Mekong River Cruise Guide" }],
+    images: [{ url: `${BASE_URL}/images/aqua_mekong_banner.jpg`, width: 1200, height: 630, alt: "Senior Mekong River Cruise Guide" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Best Mekong River Cruises for Seniors: Mobility & Stair Realities",
     description: "Detailed accessibility breakdown of top Mekong cruise ships: elevators, stairs, medical facilities, and exertion levels.",
-    images: [`${BASE_URL}/images/aqua_mekong.avif`],
+    images: [`${BASE_URL}/images/aqua_mekong_banner.jpg`],
   },
 }
 
@@ -64,7 +64,7 @@ const articleJsonLd = {
   "@type": "Article",
   "headline": "Best Mekong River Cruises for Seniors: Mobility, Elevators, and Health Realities",
   "description": "Comprehensive physical and logistical audit of Mekong River luxury cruisers for older travelers, covering stair riser heights, elevator availability, shore tender stability, and international medical evacuation access.",
-  "image": `${BASE_URL}/images/aqua_mekong.avif`,
+  "image": `${BASE_URL}/images/aqua_mekong_banner.jpg`,
   "about": [
     {
       "@type": "Thing",
@@ -172,7 +172,7 @@ export default function SeniorCruisingPage() {
         <header className="relative bg-[#1A2B49] text-white py-16 md:py-24 px-4 overflow-hidden">
           <div className="absolute inset-0 opacity-20 mix-blend-overlay">
             <Image 
-              src="/images/aqua_mekong.avif" 
+              src="/images/aqua_mekong_banner.jpg" 
               alt="Luxury cruising along the Mekong River" 
               fill 
               priority

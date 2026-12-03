@@ -48,13 +48,13 @@ export const metadata: Metadata = {
       "Naval draft realities, tender skiffs vs sampans, elevator access, David Thompson dining, and real pricing between Southeast Asia's top luxury ships.",
     type: "article",
     url: PAGE_URL,
-    images: [{ url: `${BASE_URL}/images/aqua_mekong.avif`, width: 1200, height: 630, alt: "Aqua Mekong vs Heritage Line" }],
+    images: [{ url: `${BASE_URL}/images/aqua_mekong_banner.jpg`, width: 1200, height: 630, alt: "Aqua Mekong vs Heritage Line" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Aqua Mekong vs. Heritage Line: Which Luxury Cruise Is Right For You?",
     description: "Detailed side-by-side analysis of naval architecture, suites, dining, and rates for Vietnam & Cambodia cruising.",
-    images: [`${BASE_URL}/images/aqua_mekong.avif`],
+    images: [`${BASE_URL}/images/aqua_mekong_banner.jpg`],
   },
 }
 
@@ -63,7 +63,7 @@ const articleJsonLd = {
   "@type": "Article",
   "headline": "Aqua Mekong vs. Heritage Line (The Jayavarman & The Jahan): The Definitive Luxury Comparison",
   "description": "Exhaustive comparison between Aqua Expeditions' Aqua Mekong and Heritage Line's The Jayavarman and The Jahan, evaluating naval draft, tender craft, suite dimensions, culinary directors, accessibility, and total pricing.",
-  "image": `${BASE_URL}/images/aqua_mekong.avif`,
+  "image": `${BASE_URL}/images/aqua_mekong_banner.jpg`,
   "about": [
     {
       "@type": "Thing",
@@ -179,7 +179,7 @@ export default function AquaMekongVsHeritageLinePage() {
         {/* ── HERO ── */}
         <section className="relative h-[85vh] flex items-end">
           <Image
-            src="/images/aqua_mekong.avif"
+            src="/images/aqua_mekong_banner.jpg"
             alt="Aqua Mekong cruising the Lower Mekong River"
             fill
             className="object-cover"
@@ -383,7 +383,7 @@ export default function AquaMekongVsHeritageLinePage() {
           <div className="grid md:grid-cols-2 gap-6 my-10">
             <div className="relative h-64 border border-[#E0D9CE]">
               <Image
-                src="/images/jayavarman_lounge.avif"
+                src="/images/jayavarman_lounge_real.jpg"
                 alt="Heritage Line Jayavarman Club 1930 Lounge"
                 fill
                 className="object-cover"
@@ -394,7 +394,7 @@ export default function AquaMekongVsHeritageLinePage() {
             </div>
             <div className="relative h-64 border border-[#E0D9CE]">
               <Image
-                src="/images/jahan_suite.avif"
+                src="/images/the_jahan_signature_suite.jpg"
                 alt="The Jahan British-Raj suite"
                 fill
                 className="object-cover"

@@ -110,7 +110,7 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     tagline: "The newest ship on the oldest river. Built to listen.",
     description:
       "All-suite eco-conscious river cruising operated by Lotus Cruises and Uniworld. Reclaimed timber interiors, private balconies in every suite, swimming pool on the top deck, and passenger elevator.",
-    image: "/images/mekong_jewel_royal_suite.jpg",
+    image: "/images/mekong_jewel_exterior.jpg",
     highlights: ["100% all-suite accommodations with private balconies", "Passenger elevator across cabin decks", "Sundeck swimming pool & spa", "Advanced eco-friendly water purification"],
   },
   {
@@ -152,7 +152,7 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     tagline: "Every morning on the river is a different movement.",
     description:
       "The Mekong Symphony moves with purpose — spacious cabins, generous deck space, and itineraries that feel composed rather than crowded. For travellers who want the full delta experience without sacrificing comfort.",
-    image: "/images/mekong_symphony.avif",
+    image: "/images/mekong_symphony_exterior.jpg",
     highlights: ["Sun deck with panoramic bar", "30 river-view cabins", "Cooking classes on board", "Village excursions daily"],
   },
   {
@@ -166,7 +166,7 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     tagline: "The river's most intimate address.",
     description:
       "Fourteen cabins. Never more. The Mekong Princess earns her name through scale — small enough that the crew knows your coffee order by morning two, graceful enough that you forget you're moving.",
-    image: "/images/mekong_princess_saigon_suite.jpg",
+    image: "/images/mekong_princess_exterior.jpg",
     highlights: ["14 intimate cabins", "Personalized butler service", "Signature cocktail bar", "Sunset sampan excursions"],
   },
   {
@@ -180,7 +180,7 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     tagline: "Built from history. Sailed into it.",
     description:
       "Pandaw ships are built to a 1947 Irrawaddy Flotilla blueprint — all teak and polished brass, with the open veranda decks that let the river in at every hour. The Tonle is among the finest of them, named for the great Cambodian lake she loves to explore.",
-    image: "/images/tonle_pandaw.avif",
+    image: "/images/tonle_pandaw_header.webp",
     highlights: ["1947 heritage blueprint design", "All-teak open veranda decks", "Tonle Sap Lake excursions", "Included shore excursions"],
   },
   {
@@ -222,7 +222,7 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     tagline: "Two countries. One river. No two days the same.",
     description:
       "The Indochina Pandaw was built for journeys that cross borders — Vietnam into Cambodia and back again, following the river as it doesn't care about lines on maps. Heritage teak, veranda decks, the daily rhythms of life at water level.",
-    image: "/images/indochina_pandaw.avif",
+    image: "/images/indochina_pandaw_header.webp",
     highlights: ["Cross-border itineraries", "Veranda deck dining", "20 teak cabins", "Border crossing assistance"],
   },
   {
@@ -250,7 +250,7 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     tagline: "Some ships feel like someone built them with love. This is one.",
     description:
       "A traditional wooden vessel, hand-crafted and intimate. Toum Tiou II carries just 24 guests through the quietest parts of the Mekong — the parts where the water is brown and wide and the silence is absolute.",
-    image: "/images/toum_tiou_ii_exterior.jpg",
+    image: "/images/toum_tiou_ii_vessel.jpg",
     highlights: ["12 handcrafted wooden cabins", "Traditional boat architecture", "Access to shallow backwaters", "Hammock deck"],
   },
   {
@@ -264,7 +264,7 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     tagline: "The river runs through everything she does.",
     description:
       "Inspired by her older sister but with more space, more light, and more time to breathe. The Indochine II is a classic heritage vessel that moves between Vietnam and Cambodia with the unhurried confidence of a ship that knows exactly where it belongs.",
-    image: "/images/indochine_ii.avif",
+    image: "/images/indochine_ii_exterior.jpg",
     highlights: ["Heritage colonial style", "18 climate-controlled cabins", "Panoramic observation deck", "French-Vietnamese cuisine"],
   },
   {
@@ -278,7 +278,7 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     tagline: "She's been sailing this river since before it was fashionable.",
     description:
       "The original Indochine — smaller, older, and carrying something the newer ships are still learning: a sense of place. She fits into the Mekong's rhythms the way only time can teach a ship to do.",
-    image: "/images/indochine_i.avif",
+    image: "/images/indochine_i_exterior.jpg",
     highlights: ["14 classic heritage cabins", "Original teak fittings", "Intimate dining room", "Guided village walks"],
   },
   {
@@ -323,7 +323,7 @@ const LAOS_SHIPS: Ship[] = [
     tagline: "A king's river, sailed with a king's patience.",
     description:
       "Named after the last king of Vientiane, the Anouvong carries a quiet nobility through the upper Mekong. The slow bends of the Laotian river suit her temperament — unhurried, golden, and impossibly serene.",
-    image: "/images/anouvong_signature_suite.jpg",
+    image: "/images/anouvong_exterior.jpg",
     highlights: ["10 heritage-style staterooms", "Luang Prabang excursions", "Buddhist temple visits at dawn", "Laotian cuisine on board"],
   },
   {
@@ -365,7 +365,7 @@ const LAOS_SHIPS: Ship[] = [
     tagline: "Teak decks. Open verandas. The river, always within reach.",
     description:
       "A classic Pandaw vessel built to the original 1947 blueprint — all teak and brass, with the open veranda decks that let the Laotian breeze in at all hours. Her itineraries reach the remote northern stretches most ships never attempt.",
-    image: "/images/mekong_pandaw_header.webp",
+    image: "/images/laos_pandaw_header.webp",
     highlights: ["1947 heritage blueprint design", "Northern Laos routes", "20 teak veranda cabins", "All shore excursions included"],
   },
   {
@@ -379,7 +379,7 @@ const LAOS_SHIPS: Ship[] = [
     tagline: "The frangipani blooms. The river turns gold. You understand.",
     description:
       "Named for the champa flower — Laos's fragrant national bloom — this vessel carries something of that sweetness. She's among the more intimate Pandaw ships, and Laos suits her scale perfectly.",
-    image: "/images/champa_pandaw.avif",
+    image: "/images/champa_pandaw_header.webp",
     highlights: ["16 teak-panelled cabins", "Fragrant garden deck", "Mekong sunrise yoga", "Luang Prabang alms-giving ceremony"],
   },
   {
@@ -393,7 +393,7 @@ const LAOS_SHIPS: Ship[] = [
     tagline: "On the upper Mekong, the stars are worth staying up for.",
     description:
       "The Mekong Star earns her name every evening — when the lights go out along the riverbank and the Laotian sky opens up in a way that cities never allow. Days of temple visits and village walks. Nights of absolute stillness.",
-    image: "/images/enhanced_hero_2_sharp_optimized.avif",
+    image: "/images/mekong_star_exterior.jpg",
     highlights: ["Rooftop stargazing deck", "22 river-facing cabins", "Night sky photography guide", "Remote village access"],
   },
   {
@@ -407,7 +407,7 @@ const LAOS_SHIPS: Ship[] = [
     tagline: "The Laotian greeting given freely. This ship lives up to it.",
     description:
       "Sabaidee is the Laotian word for hello — but said with warmth, it means far more. This vessel carries that spirit: open, generous, at ease with itself and with the river. Her itineraries reach from Vientiane to the misty hills of the north.",
-    image: "/images/mekong_pandaw_header.webp",
+    image: "/images/sabaidee_pandaw_header.webp",
     highlights: ["18 welcoming veranda cabins", "Laotian cooking school", "Monk blessing ceremony", "Full Vientiane to Luang Prabang route"],
   },
   {
@@ -453,7 +453,7 @@ export const SHIPS_BY_STYLE: Record<string, { ships: Ship[]; heroImage: string; 
   luxury: {
     title: "Luxury Cruises",
     ships: Array.from(new Set([...allShips.filter(s => s.type.includes('Luxury') || s.type.includes('Boutique')), ...allShips])).slice(0, 11),
-    heroImage: "/images/aqua_mekong.avif",
+    heroImage: "/images/aqua_mekong_banner.jpg",
     description: "For those who know exactly what they want. Michelin-trained chefs, private infinity pools, and a level of service that anticipates your next thought. The river's finest floating addresses."
   },
   family: {
@@ -477,7 +477,7 @@ export const SHIPS_BY_STYLE: Record<string, { ships: Ship[]; heroImage: string; 
   charter: {
     title: "Private Charters",
     ships: Array.from(new Set([...allShips.filter(s => s.cabins <= 14), ...allShips])).slice(0, 6),
-    heroImage: "/images/jayavarman.avif",
+    heroImage: "/images/jayavarman_banner.jpg",
     description: "The entire ship. Just yours. Gather your family or closest friends and take over a boutique vessel. You set the pace, you choose the stops, and the river is yours alone."
   },
   solo: {

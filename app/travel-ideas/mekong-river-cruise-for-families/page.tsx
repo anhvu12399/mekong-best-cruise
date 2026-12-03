@@ -10,7 +10,7 @@ const data: LeadArticleData = {
   "headline": "Luxury Mekong River Cruises for Families",
   "eyebrow": "Family Travel Guide",
   "intro": "Age limits vary sharply between ships. This guide lists them, then matches cabins and itinerary length to the age of your children.",
-  "image": "/images/jayavarman_hero.avif",
+  "image": "/images/jayavarman_banner.jpg",
   "imageAlt": "Family cabin ship on the Mekong",
   "specialistId": "mai",
   "datePublished": "2026-11-24",

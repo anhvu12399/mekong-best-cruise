@@ -16,7 +16,7 @@ const ships = [
     operator: "Operated by Aqua Expeditions",
     subtitle: "Where the River Meets the Future",
     description: "The Aqua Mekong is unlike anything else on the water. Floor-to-ceiling glass, Michelin-consulted dining, and an architectural design that brings the river into every suite. Curated by our specialists with private skiff excursions.",
-    image: "/images/aqua_mekong.avif"
+    image: "/images/aqua_mekong_banner.jpg"
   },
   {
     slug: "mekong-jewel",
@@ -24,7 +24,7 @@ const ships = [
     operator: "Operated by Lotus Cruises",
     subtitle: "Quiet Luxury. No Compromise.",
     description: "All-suite, eco-conscious river cruising. The Mekong Jewel earns its acclaim quietly — in the silence on the sundeck, private balconies in every suite, and an unhurried pace designed for discerning travelers.",
-    image: "/images/mekong_jewel.avif"
+    image: "/images/mekong_jewel_exterior.jpg"
   },
   {
     slug: "jayavarman",
@@ -32,7 +32,7 @@ const ships = [
     operator: "Operated by Heritage Line",
     subtitle: "Built for Those Who Cherish Heritage",
     description: "Named after Angkor's visionary king and masterfully operated by Heritage Line. French Indochine design, handcrafted teak, antique art, and an intimate 27-cabin sanctuary sailing the classic Saigon–Siem Reap route.",
-    image: "/images/jayavarman.avif"
+    image: "/images/jayavarman_banner.jpg"
   },
   {
     slug: "victoria-mekong",
@@ -40,7 +40,7 @@ const ships = [
     operator: "Operated by Victoria Mekong Cruises",
     subtitle: "Contemporary Eco-Luxury on the Delta",
     description: "State-of-the-art green propulsion, 360-degree observation decks, infinity pool, and fresh contemporary design. An active, immersive river experience exploring pristine tributaries.",
-    image: "/images/victoria_mekong.avif"
+    image: "/images/victoria_mekong_sideview.jpg"
   },
   {
     slug: "the-jahan",
@@ -48,7 +48,7 @@ const ships = [
     operator: "Operated by Heritage Line",
     subtitle: "The Romantic British-India Era",
     description: "Heritage Line's flagship vessel on the Mekong. British-Indian colonial grandeur, 26 opulent private balcony suites, dedicated butler service, and daily cultural lectures as you traverse between Vietnam and Cambodia.",
-    image: "/images/the_jahan.avif"
+    image: "/images/the_jahan_banner.jpg"
   }
 ]
 

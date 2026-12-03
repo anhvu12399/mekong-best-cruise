@@ -157,7 +157,7 @@ export const shipsData: Record<string, ShipData> = {
     operator: "Heritage Line",
     operatorNote: "Built and operated by Heritage Line. Curated and booked by Mekong River Cruise with Best Price Guarantee and verified cabin allocations.",
     tagline: "Where teak meets twilight, and history pours the drinks",
-    heroImage: "/images/jayavarman.avif",
+    heroImage: "/images/jayavarman_banner.jpg",
     pricing: {
       threeNight: { from: 1260, route: "Ho Chi Minh City ↔ Phnom Penh" },
       fourNight: { from: 1680, route: "Phnom Penh ↔ Siem Reap" },
@@ -179,7 +179,7 @@ export const shipsData: Record<string, ShipData> = {
     design: {
       title: "Colonial bones, Khmer soul",
       description: "The designers raided Saigon's antique shops and Phnom Penh's silk markets. The result is a ship that looks like a French colonial officer's dream filtered through Cambodian warmth. Dark teak panels absorb the light; hand-woven rugs soften the floors. The library has actual books — dog-eared novels about Indochina alongside photography collections.",
-      image: "/images/jayavarman_lounge.avif",
+      image: "/images/jayavarman_lounge_real.jpg",
     },
     suites: {
       title: "Boutique Staterooms",
@@ -218,15 +218,15 @@ export const shipsData: Record<string, ShipData> = {
     dining: {
       title: "Club 1930 — where the evening starts",
       description: "The dining room is called Club 1930, and it earns the name. Candlelight on white linen. A Vietnamese chef who trained in Saigon but grew up watching his grandmother make bún bò Huế. The Cambodian fish amok arrives in a coconut, and the French onion soup that follows is so good it's almost an insult to the local cuisine.",
-      image: "/images/jayavarman_dining.avif",
+      image: "/images/jayavarman_dining_real.jpg",
     },
     gallery: [
-      "/images/jayavarman.avif",
+      "/images/jayavarman_banner.jpg",
       "/images/jayavarman_deluxe_cabin.jpg",
       "/images/jayavarman_signature_suite.jpg",
-      "/images/jayavarman_banner.jpg",
-      "/images/jayavarman_lounge.avif",
-      "/images/jayavarman_dining.avif"
+      "/images/jayavarman_superior_cabin.jpg",
+      "/images/jayavarman_lounge_real.jpg",
+      "/images/jayavarman_dining_real.jpg"
     ],
   },
   "mekong-jewel": {
@@ -235,7 +235,7 @@ export const shipsData: Record<string, ShipData> = {
     operator: "Lotus Cruises",
     operatorNote: "Operated by Lotus Cruises. Curated and booked by Mekong River Cruise with Best Price Guarantee.",
     tagline: "The newest ship on the oldest river. Built to listen.",
-    heroImage: "/images/jewel_hero.avif",
+    heroImage: "/images/mekong_jewel_exterior.jpg",
     pricing: {
       threeNight: { from: 1650, route: "Ho Chi Minh City ↔ Phnom Penh" },
       fourNight: { from: 2200, route: "Phnom Penh ↔ Siem Reap" },
@@ -257,7 +257,7 @@ export const shipsData: Record<string, ShipData> = {
     design: {
       title: "Light, space, and the sound of water",
       description: "The architects gave this ship something most river cruisers lack: breathing room. The two dining venues never feel crowded. The sundeck pool is big enough to actually swim in. The lounge has floor-to-ceiling windows that make the Mekong feel like a living painting — changing color, shifting mood, never the same river twice.",
-      image: "/images/jewel_pool.avif",
+      image: "/images/mekong_jewel_sundeck.jpg",
     },
     suites: {
       title: "All-Balcony Suites",
@@ -309,93 +309,136 @@ export const shipsData: Record<string, ShipData> = {
     dining: {
       title: "Two kitchens, one philosophy: fresh",
       description: "The main dining room handles the evening theater — multi-course dinners where the chef explains each dish like a story. But the real magic happens at the alfresco venue upstairs, where lunch is served family-style and the cook might pull you aside to teach you how to roll a proper spring roll.",
-      image: "/images/jewel_dining.avif",
+      image: "/images/mekong_jewel_dining.jpg",
     },
     gallery: [
-      "/images/mekong_jewel.avif",
+      "/images/mekong_jewel_exterior.jpg",
+      "/images/mekong_jewel_banner.jpg",
       "/images/mekong_jewel_royal_suite.jpg",
       "/images/mekong_jewel_grand_suite.jpg",
       "/images/mekong_jewel_lotus_suite.jpg",
-      "/images/jewel_dining.avif",
-      "/images/jewel_pool.avif"
+      "/images/mekong_jewel_sundeck.jpg"
     ],
   },
   "mekong-princess": {
     slug: "mekong-princess",
     name: "Mekong Princess",
     operator: "Viet Princess Cruises",
-    operatorNote: "Operated by Viet Princess Cruises. Curated and booked by Mekong River Cruise with Best Price Guarantee.",
-    tagline: "Fourteen suites. No crowds. Just the river and you.",
-    heroImage: "/images/princess_hero.avif",
+    operatorNote: "Built and operated by Viet Princess Cruises. Curated and booked by Mekong River Cruise with Best Price Guarantee.",
+    tagline: "Fourteen French-colonial suites. Shallow-draft grace for untouched delta tributaries.",
+    heroImage: "/images/mekong_princess_exterior.jpg",
     pricing: {
       threeNight: { from: 1580, route: "Ho Chi Minh City ↔ Phnom Penh" },
       fourNight: { from: 2100, route: "Phnom Penh ↔ Siem Reap" },
       sevenNight: { from: 3680, route: "Ho Chi Minh City ↔ Siem Reap" },
       basis: "Per person, twin-share Junior Suite",
-      inclusions: "All gourmet meals, private butler service, daily excursions, house wine with dinner, port charges.",
-      lastVerified: "November 2026",
+      inclusions: "All gourmet meals, private butler service, daily excursions, house spirits & beer, port charges.",
+      lastVerified: "December 2026",
     },
     stats: {
-      length: "61m",
+      length: "63m",
       cabins: "14",
       guests: "28",
       crew: "28",
     },
     overview: {
-      title: "Small enough to disappear",
-      description: "There's a narrow tributary south of Châu Đốc where the water hyacinths close in and the bigger ships simply can't follow. The Mekong Princess can. She slips through channels so narrow you could reach out and touch the banana leaves. This is what fourteen suites buys you: access to the Mekong that feels less like tourism and more like personal discovery.",
+      title: "Small enough to slip where big ships cannot",
+      description: "Built in Saigon in classic French-colonial style, the 63-meter Mekong Princess accommodates just 28 guests across 14 intimate suites. Thanks to her ultra-shallow draft, she navigates the Cho Gao Canal, Hao Giang waterways, and narrow tributaries South of Châu Đốc where larger vessels never enter.",
     },
     design: {
-      title: "The charm of not trying too hard",
-      description: "The Princess doesn't have the glitz of the bigger ships, and she knows it. What she has instead is warmth. The observation lounge feels like someone's living room — mismatched vintage chairs, shelves of actual books, a bar where the bartender has time to talk because there are only twenty-eight guests.",
-      image: "/images/princess_hero.avif",
+      title: "Ramvong Lounge & French Colonial Craftsmanship",
+      description: "Hand-finished in teak and brass, Mekong Princess feels like a private colonial manor afloat. Guests gather on the open-air Observation Sundeck or inside the climate-controlled Ramvong Lounge overlooking panoramic floor-to-ceiling windows, while the Princess Spa features all-natural Bodia Spa treatments.",
+      image: "/images/mekong_princess_ramvong_lounge.jpg",
     },
     suites: {
-      title: "Rooms that feel like hiding places",
-      description: "The suites on the Princess are generous for a ship this size — probably because there are only fourteen of them. French balconies with wrought-iron railings open onto the passing delta. The beds have white cotton and indigo silk. There's always a vase of fresh lotus flowers.",
-      image: "/images/mekong_princess_saigon_suite.jpg",
-      amenities: ["French balcony or private veranda", "Premium bath products by L'Occitane", "Silk robes and leather slippers", "Individual climate control"],
+      title: "Fourteen Colonial-Chic Suites",
+      description: "Every stateroom aboard Mekong Princess celebrates Indochine heritage — from royal paintings of Empress Nam Phương and carved Khmer Apsara motifs to Bat Trang ceramic lamps, French doors opening onto river views, and private balconies in Angkor Suites.",
+      image: "/images/mekong_princess_angkor_suite.jpg",
+      amenities: ["French balcony or private veranda", "Floor-to-ceiling sliding glass", "Bespoke French Colonial furnishings", "All-natural spa toiletries", "Individual silent climate control"],
     },
     cabins: [
       {
+        id: "angkor-suite",
+        name: "Angkor Suite",
+        deck: "Bassac Deck Upper Forward (2 Master Suites)",
+        size: "52 m² (560 sq ft)",
+        balconyType: "Private Step-Out Teak Veranda with chaise loungers",
+        bedOrientation: "Fixed King bed facing expansive river panorama through French doors",
+        bathroom: "Spa bathroom with large soaking tub, glass rain shower & twin vanities",
+        image: "/images/mekong_princess_angkor_suite.jpg",
+        imageAlt: "Mekong Princess Angkor Suite 52 sqm master stateroom on Bassac Deck",
+        description: "The signature stateroom aboard Mekong Princess on the Bassac Deck. Combines French doors opening onto a furnished private veranda with floor-to-ceiling glass windows, Kashmir rugs, four-poster bed, soaking tub, and separate rain shower.",
+        features: ["Private step-out veranda with outdoor seating", "Large soaking tub & separate glass rain shower", "Complimentary daily laundry & evening dinner at any time", "Stocked in-suite minibar & Bose music system", "Complimentary spa treatment included"]
+      },
+      {
+        id: "tonle-suite",
+        name: "Tonle Suite",
+        deck: "Bassac Deck Upper (2 Suites)",
+        size: "30 m² (323 sq ft)",
+        balconyType: "French Balcony with floor-to-ceiling sliding glass doors",
+        bedOrientation: "Fixed King bed with colonial hardwood framing & Kashmir rugs",
+        bathroom: "Luxury marble en-suite bathroom with soaking tub & rain shower",
+        image: "/images/mekong_princess_tonle_suite.jpg",
+        imageAlt: "Mekong Princess Tonle Suite with sage-green Indochine palette and sliding glass doors",
+        description: "Named after Tonlé Sap, decorated in poetic river-green tones and French colonial woodwork. Positioned on the upper Bassac Deck with generous living space and full river-facing French balcony.",
+        features: ["Bassac Upper Deck elevated view", "Floor-to-ceiling sliding French balcony doors", "Deep soaking bathtub & walk-in shower", "Dedicated cruise hospitality & turndown service", "Complimentary minibar & daily fresh fruit"]
+      },
+      {
         id: "saigon-suite",
         name: "Saigon Suite",
-        deck: "Bassac Deck Forward (2 Master Suites)",
-        size: "46 m² (495 sq ft)",
-        balconyType: "Private Forward Veranda with outdoor seating",
-        bedOrientation: "Royal portrait headboard facing private river veranda",
-        bathroom: "French colonial natural stone bath with clawfoot bathtub & separate shower",
+        deck: "Mekong Deck Main (4 Suites)",
+        size: "24 m² (256 sq ft)",
+        balconyType: "Floor-to-ceiling sliding glass doors with French balcony",
+        bedOrientation: "Queen bed (convertible to Twin) with Queen Nam Phuong portrait",
+        bathroom: "Marble-trimmed en-suite with walk-in rain shower & premium amenities",
         image: "/images/mekong_princess_saigon_suite.jpg",
-        imageAlt: "Mekong Princess Saigon Suite with Nam Phuong Queen portrait, French colonial decor and private veranda",
-        description: "The premier stateroom aboard Mekong Princess. Features authentic Indochine royal portraits, antique hardwood floors, a private forward veranda, and an indulgent clawfoot soaking tub.",
-        features: ["Private step-out forward veranda", "Clawfoot bathtub & separate rain shower", "Dedicated private butler service", "Complimentary daily laundry & mini-bar", "L'Occitane en Provence amenities"]
+        imageAlt: "Mekong Princess Saigon Suite featuring Queen Nam Phuong portrait and Bat Trang ceramic lamps",
+        description: "Adorned with delicate portraiture of Empress Nam Phương and handcrafted Bát Tràng ceramic bedside lamps. Floor-to-ceiling glass doors open wide to fresh Mekong river breezes.",
+        features: ["Authentic Vietnamese royal portrait & Bat Trang ceramics", "Convertible Queen or Twin bed configuration", "Floor-to-ceiling French balcony glass doors", "Bathrobes, slippers & individual climate control", "Flat-screen entertainment system & digital safe"]
       },
       {
         id: "apsara-suite",
         name: "Apsara Suite",
-        deck: "Mekong Deck (4 Suites)",
-        size: "24 m² (258 sq ft)",
-        balconyType: "French Balcony with floor-to-ceiling glass doors",
-        bedOrientation: "River-facing classic French colonial bed with indigo silks",
-        bathroom: "Natural stone bathroom with rain shower and luxury L'Occitane amenities",
+        deck: "Bassac Deck Mid-Ship (4 Suites)",
+        size: "24 m² (256 sq ft)",
+        balconyType: "French Balcony with full-height sliding glass doors",
+        bedOrientation: "Queen bed (convertible to Twin) with Cambodian Apsara artwork",
+        bathroom: "French-colonial natural stone bathroom with walk-in rain shower",
         image: "/images/mekong_princess_apsara_suite.jpg",
-        imageAlt: "Mekong Princess Apsara Suite with hand-carved Khmer bas-relief and French balcony",
-        description: "An intimate sanctuary celebrating Khmer craftsmanship with authentic carved apsara artwork, floor-to-ceiling French doors, and gentle river breezes.",
-        features: ["French doors opening to river breeze", "Authentic carved Khmer apsara art", "Dedicated private butler service", "Silk bathrobes & leather slippers", "Fresh lotus flowers replenished daily"]
+        imageAlt: "Mekong Princess Apsara Suite on Bassac Deck with Cambodian Apsara wall mural",
+        description: "Located mid-ship on the upper Bassac Deck, celebrating classical Khmer heritage through traditional Apsara dancer paintings, carved timber moldings, and crimson colonial armchairs.",
+        features: ["Upper Bassac Deck mid-ship stability", "Convertible Queen (2x1.8m) or Twin (2x0.9m) beds", "Floor-to-ceiling French balcony opening to breeze", "Luxury bathrobes, slippers & Bodia botanicals", "Private writing desk & panoramic armchair nook"]
+      },
+      {
+        id: "junior-suite",
+        name: "Junior Suite",
+        deck: "Mekong Deck Main (2 Suites)",
+        size: "20 m² (216 sq ft)",
+        balconyType: "French Balcony with floor-to-ceiling panoramic glass doors",
+        bedOrientation: "Convertible Queen / Twin beds with vintage Old Saigon imagery",
+        bathroom: "Marble en-suite bathroom with glass rain shower",
+        image: "/images/mekong_princess_junior_suite.jpg",
+        imageAlt: "Mekong Princess Junior Suite with vintage Saigon heritage photography",
+        description: "Stepping inside evokes old Saigon with archival black-and-white historical photographs, warm hardwood flooring, and full-length sliding glass doors overlooking the river.",
+        features: ["Archival Saigon historical wall photography", "Convertible Queen or Twin bed setup", "Floor-to-ceiling glass French balcony", "Marble bathroom with rain shower", "Same 5-star gourmet dining & excursion inclusions"]
       }
     ],
     dining: {
-      title: "When the chef knows your name",
-      description: "With twenty-eight guests, dinner isn't a production — it's a conversation. The chef comes out most evenings, still in his apron, to ask how the fish was. It was perfect, because he bought it six hours ago from a boat that pulled alongside.",
-      image: "/images/princess_dining.avif",
+      title: "Indochine Restaurant — Intimate Culinary Craft",
+      description: "Seating just 30 guests under warm chandeliers, the Indochine Restaurant pairs European hospitality leadership with Cambodian culinary talent. Enjoy generous breakfast buffets, market-fresh Vietnamese and Khmer multi-course dinners, and complimentary local spirits and house beer.",
+      image: "/images/mekong_princess_indochine_dining.jpg",
     },
     gallery: [
-      "/images/princess_hero.avif",
+      "/images/mekong_princess_exterior.jpg",
+      "/images/mekong_princess_angkor_suite.jpg",
+      "/images/mekong_princess_angkor_veranda.jpg",
       "/images/mekong_princess_saigon_suite.jpg",
       "/images/mekong_princess_apsara_suite.jpg",
-      "/images/princess_dining.avif",
-      "/images/dest_vietnam.avif",
-      "/images/dest_cambodia.avif"
+      "/images/mekong_princess_tonle_suite.jpg",
+      "/images/mekong_princess_ramvong_lounge.jpg",
+      "/images/mekong_princess_sundeck.jpg",
+      "/images/mekong_princess_indochine_dining.jpg",
+      "/images/mekong_princess_canal.jpg"
     ],
   },
   "the-jahan": {
@@ -404,7 +447,7 @@ export const shipsData: Record<string, ShipData> = {
     operator: "Heritage Line",
     operatorNote: "Heritage Line's flagship vessel. Curated and booked by Mekong River Cruise with Best Price Guarantee.",
     tagline: "Named for the emperor who built the Taj Mahal. She lives up to it.",
-    heroImage: "/images/the_jahan.avif",
+    heroImage: "/images/the_jahan_banner.jpg",
     pricing: {
       threeNight: { from: 1380, route: "Ho Chi Minh City ↔ Phnom Penh" },
       fourNight: { from: 1840, route: "Phnom Penh ↔ Siem Reap" },
@@ -426,7 +469,7 @@ export const shipsData: Record<string, ShipData> = {
     design: {
       title: "Mughal dreams on Mekong waters",
       description: "Shah Jahan built monuments to love. This ship borrows his aesthetic without his melancholy. The woodwork is intricate — hand-carved panels that catch the light differently at every hour. The colors are bold: saffron, turquoise, deep crimson. The observatory on the top deck has the best view on the river.",
-      image: "/images/the_jahan.avif",
+      image: "/images/the_jahan_exterior.jpg",
     },
     suites: {
       title: "Ornate Cabins",
@@ -478,15 +521,15 @@ export const shipsData: Record<string, ShipData> = {
     dining: {
       title: "The Viceroy Dining Hall",
       description: "The dining hall has crystal chandeliers that throw tiny rainbows across white tablecloths at sunset. The menu is unapologetically fusion: Cambodian curry alongside lamb kebabs, Vietnamese pho next to naan bread.",
-      image: "/images/jahan_dining.avif",
+      image: "/images/the_jahan_dining.jpg",
     },
     gallery: [
-      "/images/the_jahan.avif",
+      "/images/the_jahan_banner.jpg",
+      "/images/the_jahan_exterior.jpg",
       "/images/the_jahan_superior_cabin.jpg",
       "/images/the_jahan_signature_suite.jpg",
       "/images/the_jahan_taj_suite.jpg",
-      "/images/jahan_dining.avif",
-      "/images/cultural-encounters-new.avif"
+      "/images/the_jahan_dining.jpg"
     ],
   },
   "victoria-mekong": {
@@ -517,41 +560,54 @@ export const shipsData: Record<string, ShipData> = {
     design: {
       title: "What happens when you let light in",
       description: "Most river ships are built like hotels that happen to float. The Victoria Mekong is built like a greenhouse that happens to have beds. Light wood finishes replace dark teak, and floor-to-ceiling glass spans the entire public deck.",
-      image: "/images/victoria_hero.avif",
+      image: "/images/victoria_mekong_pool.jpg",
     },
     suites: {
       title: "Modern Retreats",
       description: "The cabins are crisp. White walls, light wood, beds that sit lower to frame the river through the balcony door like a painting. Bathrooms have walk-in rain showers with glass walls that let the morning light pour through.",
-      image: "/images/victoria_mekong_deluxe_cabin.jpg",
+      image: "/images/victoria_mekong_deluxe_suite.jpg",
       amenities: ["Private balcony", "Smart TV with streaming", "Walk-in rain shower", "In-room safe", "Bluetooth speaker"],
     },
     cabins: [
       {
         id: "deluxe-balcony-cabin",
         name: "Deluxe Balcony Stateroom",
-        deck: "River & Panorama Decks (35 Cabins)",
+        deck: "River & Panorama Decks (33 Cabins)",
         size: "25 m² (269 sq ft)",
         balconyType: "Private Step-out Balcony with table & chairs",
         bedOrientation: "Low-profile modern bed facing river panorama",
         bathroom: "Walk-in rain shower with glass enclosure",
-        image: "/images/victoria_mekong_deluxe_cabin.jpg",
+        image: "/images/victoria_mekong_deluxe_suite.jpg",
         imageAlt: "Victoria Mekong Deluxe Balcony Stateroom with contemporary eco-design and river balcony",
-        description: "Light, airy contemporary design with floor-to-ceiling sliding glass doors opening onto your private balcony. Features clean Scandinavian-influenced aesthetics, smart TV, and walk-in rain shower.",
+        description: "Light, airy contemporary design with floor-to-ceiling sliding glass doors opening onto your private balcony. Features clean modern aesthetics, smart TV, and walk-in rain shower.",
         features: ["Private step-out balcony with chairs", "Low-profile river-facing bed", "Walk-in glass rain shower", "Eco-friendly solar powered features", "Free-flow local beer & soft drinks"]
+      },
+      {
+        id: "vip-suite",
+        name: "Victoria & Mekong VIP Suites",
+        deck: "Panorama Deck Aft (2 Suites)",
+        size: "45 m² (484 sq ft)",
+        balconyType: "Expansive Aft-Facing Private Veranda with wrap-around river windows",
+        bedOrientation: "Master bedroom suite facing panoramic Mekong sunset vistas",
+        bathroom: "En-suite spa bathroom with soaking tub and enclosed glass rain shower",
+        image: "/images/victoria_mekong_vip_suite.jpg",
+        imageAlt: "Victoria Mekong VIP Aft Suite with panoramic bay windows and private river balcony",
+        description: "Occupying prime aft corners on the Panorama Deck, the VIP Suites offer dual-aspect glass facades, generous lounging space, a full private wraparound veranda, and soaking bathtub.",
+        features: ["45 m² panoramic aft corner layout", "Expansive private river terrace", "Full soaking bathtub & glass rain shower", "Complimentary minibar & priority disembarkation", "Sweeping 270-degree river views"]
       }
     ],
     dining: {
-      title: "A restaurant with no walls",
-      description: "The panoramic restaurant wraps around the ship like a glass embrace. At breakfast, the light is clean and the fruit is picked that morning. The menu borrows from everywhere the Mekong touches: Vietnamese bún chả, Cambodian lok lak, and fresh local catches.",
-      image: "/images/jewel_dining.avif",
+      title: "Claypot Restaurant — Panoramas Without Walls",
+      description: "The Claypot panoramic restaurant wraps around the ship like a glass embrace. At breakfast, the light is clean and the fruit is picked that morning. The menu borrows from everywhere the Mekong touches: Vietnamese bún chả, Cambodian lok lak, and fresh local catches.",
+      image: "/images/victoria_mekong_dining.jpg",
     },
     gallery: [
       "/images/victoria_mekong_sideview.jpg",
-      "/images/victoria_mekong_deluxe_cabin.jpg",
-      "/images/victoria_mekong.avif",
-      "/images/victoria_mekong_v2.avif",
-      "/images/victoria_mekong_v3.avif",
-      "/images/victoria_hero.avif"
+      "/images/victoria_mekong_deluxe_suite.jpg",
+      "/images/victoria_mekong_vip_suite.jpg",
+      "/images/victoria_mekong_pool.jpg",
+      "/images/victoria_mekong_sundeck.jpg",
+      "/images/victoria_mekong_dining.jpg"
     ],
   },
   "scenic-spirit": {
@@ -651,7 +707,7 @@ export const shipsData: Record<string, ShipData> = {
     operator: "Heritage Line",
     operatorNote: "Operated by Heritage Line. Boutique ultra-luxury expedition on the Upper Mekong in Laos.",
     tagline: "A king's vessel on the golden waters of Laos",
-    heroImage: "/images/anouvong.avif",
+    heroImage: "/images/anouvong_exterior.jpg",
     pricing: {
       threeNight: { from: 1850, route: "Huay Xai ↔ Luang Prabang" },
       fourNight: { from: 2450, route: "Luang Prabang ↔ Vientiane" },
@@ -725,15 +781,15 @@ export const shipsData: Record<string, ShipData> = {
     dining: {
       title: "De-Dining & Mountain Terrace",
       description: "Savor aromatic Laotian cuisine — fresh river fish with fragrant lemongrass, sticky rice in bamboo baskets, and French colonial-influenced fine dining under the stars.",
-      image: "/images/anouvong_deluxe_cabin.jpg",
+      image: "/images/anouvong_dining.jpg",
     },
     gallery: [
-      "/images/anouvong.avif",
+      "/images/anouvong_exterior.jpg",
       "/images/anouvong_signature_suite.jpg",
       "/images/anouvong_deluxe_cabin.jpg",
       "/images/anouvong_deluxe_executive.jpg",
       "/images/anouvong_terrace_deck.jpg",
-      "/images/anouvong_signature_suite.jpg"
+      "/images/anouvong_lounge.jpg"
     ],
   },
   "bassac-pandaw": {
@@ -764,7 +820,7 @@ export const shipsData: Record<string, ShipData> = {
     design: {
       title: "Promenade Deck Living",
       description: "Pandaw's signature open-plan promenade decks wrap completely around the vessel. French doors open directly onto wide wooden decks where guests can sit outside their stateroom in handcrafted rattan chairs.",
-      image: "/images/bassac_pandaw.avif",
+      image: "/images/bassac_pandaw_gallery_4.webp",
     },
     suites: {
       title: "Teak & Brass Staterooms",
@@ -810,8 +866,8 @@ export const shipsData: Record<string, ShipData> = {
       "/images/bassac_pandaw_premium_cabin.webp",
       "/images/bassac_pandaw_twin_cabin.webp",
       "/images/bassac_pandaw_dining.webp",
-      "/images/bassac_pandaw.avif",
-      "/images/mekong_pandaw_header.webp"
+      "/images/bassac_pandaw_gallery_4.webp",
+      "/images/pandaw_promenade_veranda.webp"
     ],
   },
   "viking-saigon": {
@@ -885,7 +941,7 @@ export const shipsData: Record<string, ShipData> = {
         balconyType: "Wrap-Around Veranda with private sundeck loungers",
         bedOrientation: "Master bedroom suite with panoramic river view",
         bathroom: "Master bathroom with heated floors, walk-in shower & premium Freyja cosmetics",
-        image: "/images/viking_saigon_suite.jpg",
+        image: "/images/viking_saigon_veranda_stateroom.jpg",
         imageAlt: "Viking Saigon Explorer Suite with wrap-around private veranda and Scandinavian living room",
         description: "Two-room suite with separate living area, expansive wrap-around teak veranda, complimentary laundry, and daily in-room champagne service.",
         features: ["Two-room suite with private parlor", "Expansive wrap-around veranda", "Heated bathroom floor & anti-fog mirror", "Complimentary laundry & minibar replenishment", "Priority excursion reservations"]
@@ -894,14 +950,12 @@ export const shipsData: Record<string, ShipData> = {
     dining: {
       title: "The Restaurant & Aquavit Terrace",
       description: "Regional Vietnamese-Cambodian dishes and familiar Western classics prepared with fresh ingredients sourced from ports along the river.",
-      image: "/images/viking_saigon_render.jpg",
+      image: "/images/viking_saigon_veranda_stateroom.jpg",
     },
     gallery: [
       "/images/viking_saigon_exterior.jpg",
       "/images/viking_saigon_veranda_stateroom.jpg",
-      "/images/viking_saigon_french_balcony.jpg",
-      "/images/viking_saigon_suite.jpg",
-      "/images/viking_saigon_render.jpg"
+      "/images/viking_saigon_french_balcony.jpg"
     ],
   },
   "emerald-harmony": {
@@ -1225,13 +1279,14 @@ export const shipsData: Record<string, ShipData> = {
     dining: {
       title: "Le Marché Restaurant",
       description: "Fine dining featuring multi-course French-Indochinese culinary creations alongside Western standards, paired with regional beverages.",
-      image: "/images/mekong_navigator_prestige_suite.jpg",
+      image: "/images/mekong_navigator_dining.jpg",
     },
     gallery: [
       "/images/mekong_navigator_exterior.jpg",
       "/images/mekong_navigator_prestige_suite.jpg",
       "/images/mekong_navigator_signature_suite.jpg",
       "/images/mekong_navigator_grand_suite.jpg",
+      "/images/mekong_navigator_dining.jpg",
       "/images/mekong_navigator_profile.jpg"
     ],
   },
@@ -1241,7 +1296,7 @@ export const shipsData: Record<string, ShipData> = {
     operator: "CF Mekong / CroisiEurope",
     operatorNote: "Operated by CF Mekong & CroisiEurope. Shallow-draft pioneer navigating direct to Siem Reap.",
     tagline: "Authentic teak charm and shallow draft reaching remote waterways",
-    heroImage: "/images/toum_tiou_ii_exterior.jpg",
+    heroImage: "/images/toum_tiou_ii_vessel.jpg",
     pricing: {
       threeNight: { from: 890, route: "Ho Chi Minh City ↔ Phnom Penh" },
       fourNight: { from: 1190, route: "Phnom Penh ↔ Siem Reap" },
@@ -1268,7 +1323,7 @@ export const shipsData: Record<string, ShipData> = {
     suites: {
       title: "Authentic Teak Wood Cabins",
       description: "14 cozy cabins paneled in exotic hardwoods, with large opening picture windows and en-suite private bathrooms.",
-      image: "/images/toum_tiou_ii_cabin.jpg",
+      image: "/images/toum_tiou_ii_stateroom.jpg",
       amenities: ["En-suite bathroom with shower", "Individual climate control", "Panoramic river window", "Direct promenade deck access"],
     },
     cabins: [
@@ -1280,7 +1335,7 @@ export const shipsData: Record<string, ShipData> = {
         balconyType: "Panoramic River Windows / Teak Promenade Access",
         bedOrientation: "Twin or double bed with riverside window",
         bathroom: "Private en-suite bathroom with shower and amenities",
-        image: "/images/toum_tiou_ii_cabin.jpg",
+        image: "/images/toum_tiou_ii_stateroom.jpg",
         imageAlt: "RV Toum Tiou II wood-paneled cabin with picture window overlooking the Mekong",
         description: "Cozy, authentic wood-paneled cabin with polished teak walls, large riverview picture windows, and air conditioning.",
         features: ["Direct access to open teak promenade deck", "Polished natural wood construction", "Shallow draft navigation into remote tributaries", "Individual air conditioning & en-suite shower", "Intimate family-style hospitality for 28 guests"]
@@ -1289,13 +1344,13 @@ export const shipsData: Record<string, ShipData> = {
     dining: {
       title: "Panoramic Indoor & Outdoor Restaurant",
       description: "Delicious French-Khmer fusion dishes prepared with market-fresh vegetables and local river fish, served in a relaxed communal setting.",
-      image: "/images/toum_tiou_ii_cabin.jpg",
+      image: "/images/toum_tiou_ii_aerial.jpg",
     },
     gallery: [
-      "/images/toum_tiou_ii_exterior.jpg",
-      "/images/toum_tiou_ii_cabin.jpg",
-      "/images/toum_tiou_ii_exterior.jpg",
-      "/images/toum_tiou_ii_cabin.jpg"
+      "/images/toum_tiou_ii_vessel.jpg",
+      "/images/toum_tiou_ii_stateroom.jpg",
+      "/images/toum_tiou_ii_aerial.jpg",
+      "/images/toum_tiou_ii_exterior.jpg"
     ],
   },
   "lan-diep": {
@@ -1326,12 +1381,12 @@ export const shipsData: Record<string, ShipData> = {
     design: {
       title: "Rich Teakwood Heritage & Open Promenade",
       description: "Traditional Southeast Asian riverboat architecture with broad wooden sun decks, bar lounge, and shaded wicker loungers.",
-      image: "/images/lan_diep_exterior.jpg",
+      image: "/images/lan_diep_sunset.jpg",
     },
     suites: {
       title: "Warm Wood River Staterooms",
       description: "All 22 outside cabins feature authentic handcrafted woods, brass nautical fixtures, individual A/C, and en-suite bathrooms.",
-      image: "/images/lan_diep_cabin.jpg",
+      image: "/images/lan_diep_stateroom.webp",
       amenities: ["En-suite bathroom with hot shower", "Opening picture windows", "Air conditioning", "Safe & wardrobe"],
     },
     cabins: [
@@ -1343,21 +1398,21 @@ export const shipsData: Record<string, ShipData> = {
         balconyType: "Panoramic Riverview Windows & Teak Walkway",
         bedOrientation: "Handcrafted wooden beds facing riverside",
         bathroom: "Private en-suite bathroom with hot shower",
-        image: "/images/lan_diep_cabin.jpg",
-        imageAlt: "RV Lan Diep handcrafted colonial cabin with polished wood finishes and large windows",
+        image: "/images/lan_diep_stateroom.webp",
+        imageAlt: "RV Lan Diep handcrafted colonial twin cabin with polished wood finishes and large windows",
         description: "Richly grained wood paneling, brass fittings, and panoramic windows opening to the Mekong delta scenery.",
         features: ["Authentic colonial wood aesthetic", "Large opening picture windows", "Open-air panoramic dining and lounge", "Traditional riverboat navigation into narrow canals", "En-suite bathroom with hot water & toiletries"]
       }
     ],
     dining: {
-      title: "Colonial Dining Hall & River Bar",
+      title: "Colonial Dining Hall & Sun Deck",
       description: "Family-style French and Indochinese meals served with warmth and genuine Cambodian hospitality.",
       image: "/images/lan_diep_cabin.jpg",
     },
     gallery: [
       "/images/lan_diep_exterior.jpg",
-      "/images/lan_diep_cabin.jpg",
-      "/images/lan_diep_exterior.jpg",
+      "/images/lan_diep_stateroom.webp",
+      "/images/lan_diep_sunset.jpg",
       "/images/lan_diep_cabin.jpg"
     ],
   },
@@ -1514,10 +1569,10 @@ export const shipsData: Record<string, ShipData> = {
   "mekong-sun": {
     slug: "mekong-sun",
     name: "Mekong Sun",
-    operator: "Lernidee Erlebnisreisen",
-    operatorNote: "Operated by Lernidee Erlebnisreisen. The legendary pioneer boutique river cruiser of northern Laos.",
+    operator: "Mekong River Cruises",
+    operatorNote: "Operated by Mekong River Cruises. The legendary pioneer boutique river cruiser of northern Laos.",
     tagline: "The iconic boutique riverboat of the Upper Mekong in Laos",
-    heroImage: "/images/mekong_sun_superior_cabin.jpg",
+    heroImage: "/images/mekong_sun_exterior.jpg",
     pricing: {
       threeNight: { from: 1550, route: "Huay Xai ↔ Luang Prabang" },
       fourNight: { from: 2050, route: "Luang Prabang ↔ Vientiane" },
@@ -1539,7 +1594,7 @@ export const shipsData: Record<string, ShipData> = {
     design: {
       title: "Authentic Teak Cruiser Architecture",
       description: "Two-deck timber construction featuring a shaded sun deck, panoramic restaurant salon, open-air bar, and authentic handcrafted teakwood throughout.",
-      image: "/images/mekong_sun_deckplan.png",
+      image: "/images/mekong_sun_exterior.jpg",
     },
     suites: {
       title: "Classic & Superior Teak Cabins",
@@ -1578,12 +1633,90 @@ export const shipsData: Record<string, ShipData> = {
     dining: {
       title: "Riverside Dining Salon",
       description: "Flavorful Lao, Thai, and European meals served in the panoramic indoor restaurant or on the open-air covered sun deck.",
-      image: "/images/mekong_sun_superior_cabin.jpg",
+      image: "/images/mekong_star_deck.jpg",
     },
     gallery: [
+      "/images/mekong_sun_exterior.jpg",
       "/images/mekong_sun_superior_cabin.jpg",
       "/images/mekong_sun_classic_cabin.jpg",
-      "/images/mekong_sun_deckplan.png"
+      "/images/mekong_sun_deckplan.png",
+      "/images/mekong_star_deck.jpg"
+    ],
+  },
+  "mekong-star": {
+    slug: "mekong-star",
+    name: "Mekong Star",
+    operator: "Mekong River Cruises",
+    operatorNote: "Operated by Mekong River Cruises. Bespoke sister vessel to Mekong Sun cruising remote northern Laos.",
+    tagline: "Navigating the hidden rapids and mountain gorges of northern Laos",
+    heroImage: "/images/mekong_star_exterior.jpg",
+    pricing: {
+      threeNight: { from: 1620, route: "Huay Xai ↔ Luang Prabang" },
+      fourNight: { from: 2150, route: "Luang Prabang ↔ Vientiane" },
+      sevenNight: { from: 3790, route: "Golden Triangle ↔ Vientiane" },
+      basis: "Per person, twin-share Main Deck Stateroom",
+      inclusions: "All meals onboard, bilingual cruise director, daily guided excursions, port charges.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "42m",
+      cabins: "14",
+      guests: "28",
+      crew: "17",
+    },
+    overview: {
+      title: "Engineered for the Remote Upper Mekong",
+      description: "Built specifically for the turbulent channels between the Golden Triangle and Vientiane, Mekong Star hosts just 28 guests in gleaming teak staterooms with an expansive shaded observation sundeck.",
+    },
+    design: {
+      title: "Open-Air Observation & Teak Dining Deck",
+      description: "Features wraparound teak walkways, an airy upper-deck restaurant opening to mountain breezes, and shallow-draft stability.",
+      image: "/images/mekong_star_deck.jpg",
+    },
+    suites: {
+      title: "All-Exterior Teak Staterooms",
+      description: "Hand-finished mahogany and teak cabins with French balconies or oversized picture windows facing forested banks.",
+      image: "/images/mekong_sun_superior_cabin.jpg",
+      amenities: ["Private balcony (Executive/Superior)", "Panoramic opening windows", "En-suite hot shower", "Individual air conditioning"],
+    },
+    cabins: [
+      {
+        id: "superior-balcony-cabin",
+        name: "Superior & Executive Balcony Stateroom",
+        deck: "Upper Deck",
+        size: "18 m² - 22 m²",
+        balconyType: "Private Step-Out Teak Balcony",
+        bedOrientation: "Direct river-facing twin/double configuration",
+        bathroom: "En-suite bathroom with glass shower & toiletries",
+        image: "/images/mekong_sun_superior_cabin.jpg",
+        imageAlt: "Mekong Star Upper Deck teak stateroom with private balcony",
+        description: "Elevated on the Upper Deck with private outdoor veranda seating overlooking limestone karst hills and tranquil fishing hamlets.",
+        features: ["Private step-out wooden balcony", "Solid teakwood walls & floors", "Individual silent A/C", "En-suite private bathroom"]
+      },
+      {
+        id: "classic-stateroom",
+        name: "Classic Main Deck Stateroom",
+        deck: "Main Deck",
+        size: "15 m²",
+        balconyType: "Large Opening Picture Window",
+        bedOrientation: "Riverside twin/double beds",
+        bathroom: "En-suite hot water shower",
+        image: "/images/mekong_sun_classic_cabin.jpg",
+        imageAlt: "Mekong Star Main Deck wood-paneled stateroom",
+        description: "Cozy Main Deck stateroom crafted in fine Lao hardwoods with large opening picture windows.",
+        features: ["Large opening river window", "Handcrafted Lao timber furniture", "Individual air conditioning", "Daily housekeeping"]
+      }
+    ],
+    dining: {
+      title: "Open-Air Upper Deck Restaurant",
+      description: "Fresh Laotian river specialities, BBQ evenings beside quiet sandbanks, and Continental breakfast favorites.",
+      image: "/images/mekong_star_deck.jpg",
+    },
+    gallery: [
+      "/images/mekong_star_exterior.jpg",
+      "/images/mekong_star_deck.jpg",
+      "/images/mekong_sun_superior_cabin.jpg",
+      "/images/mekong_sun_classic_cabin.jpg"
     ],
   },
   "mekong-pandaw": {
@@ -1614,7 +1747,7 @@ export const shipsData: Record<string, ShipData> = {
     design: {
       title: "Promenade Deck Living",
       description: "Signature wraparound teak decks where French doors open directly to private rattan chairs outside your cabin.",
-      image: "/images/mekong_pandaw_header.webp",
+      image: "/images/pandaw_promenade_veranda.webp",
     },
     suites: {
       title: "Handcrafted Teak Staterooms",
@@ -1659,7 +1792,525 @@ export const shipsData: Record<string, ShipData> = {
       "/images/mekong_pandaw_header.webp",
       "/images/bassac_pandaw_twin_cabin.webp",
       "/images/bassac_pandaw_premium_cabin.webp",
+      "/images/bassac_pandaw_dining.webp",
+      "/images/pandaw_promenade_veranda.webp"
+    ],
+  },
+  "tonle-pandaw": {
+    slug: "tonle-pandaw",
+    name: "RV Tonle Pandaw",
+    operator: "Pandaw Expeditions",
+    operatorNote: "Operated by Pandaw Expeditions. Built to the classic 1947 Irrawaddy Flotilla blueprint.",
+    tagline: "Timeless colonial expeditions across Vietnam and Cambodia's hidden lakes",
+    heroImage: "/images/tonle_pandaw_header.webp",
+    pricing: {
+      threeNight: { from: 1380, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 1820, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 3050, route: "Ho Chi Minh City ↔ Siem Reap" },
+      basis: "Per person, twin-share Upper/Main Deck Stateroom",
+      inclusions: "All meals, guided shore excursions, local spirits/beer, bikes, port fees, crew gratuities.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "60m",
+      cabins: "28",
+      guests: "56",
+      crew: "30",
+    },
+    overview: {
+      title: "Built to Explore Cambodia's Great Lake",
+      description: "Named for the Tonlé Sap river and lake, RV Tonle Pandaw merges shallow-draft engineering with hand-rubbed teakwood decks and intimate 56-guest camaraderie.",
+    },
+    design: {
+      title: "1947 Irrawaddy Heritage Promenade",
+      description: "Classic open-deck Pandaw architecture lined in Burmese teak and polished brass, encouraging outdoor living along the riverbanks.",
+      image: "/images/pandaw_promenade_veranda.webp",
+    },
+    suites: {
+      title: "Handcrafted Colonial Staterooms",
+      description: "Finished in solid teak with twin French doors opening directly onto the continuous promenade veranda.",
+      image: "/images/bassac_pandaw_twin_cabin.webp",
+      amenities: ["Direct promenade veranda", "En-suite teak shower", "Kimono robes & eco-flasks", "Air conditioning"],
+    },
+    cabins: [
+      {
+        id: "promenade-stateroom",
+        name: "Main & Upper Deck Teak Stateroom",
+        deck: "Main & Upper Decks (28 Cabins)",
+        size: "16 m² (170 sq ft)",
+        balconyType: "360-degree Covered Teak Promenade Veranda",
+        bedOrientation: "Convertible twin/king beds with panoramic wooden shutters",
+        bathroom: "Teak & brass en-suite bathroom with hot rain shower",
+        image: "/images/bassac_pandaw_twin_cabin.webp",
+        imageAlt: "RV Tonle Pandaw handcrafted teak cabin interior",
+        description: "Signature Pandaw teak-lined stateroom with French doors stepping straight onto your covered promenade seating area.",
+        features: ["Direct French-door access to promenade deck", "Hand-crafted Burmese teak finish", "Complimentary bikes & daily excursions", "Boutique spa & fitness facilities onboard"]
+      }
+    ],
+    dining: {
+      title: "Al-Fresco Bistro Dining Hall",
+      description: "Locally sourced seasonal menus combining Khmer flavors, Vietnamese street classics, and European bistro dishes.",
+      image: "/images/bassac_pandaw_dining.webp",
+    },
+    gallery: [
+      "/images/tonle_pandaw_header.webp",
+      "/images/pandaw_promenade_veranda.webp",
+      "/images/bassac_pandaw_twin_cabin.webp",
+      "/images/bassac_pandaw_dining.webp",
+      "/images/bassac_pandaw_gallery_4.webp"
+    ],
+  },
+  "champa-pandaw": {
+    slug: "champa-pandaw",
+    name: "RV Champa Pandaw",
+    operator: "Pandaw Expeditions",
+    operatorNote: "Operated by Pandaw Expeditions for intimate Upper Mekong Laos expeditions.",
+    tagline: "Intimate 14-cabin teak cruiser built for Laos's mist-wrapped rapids",
+    heroImage: "/images/champa_pandaw_header.webp",
+    pricing: {
+      threeNight: { from: 1650, route: "Vientiane ↔ Luang Prabang" },
+      fourNight: { from: 2200, route: "Luang Prabang ↔ Huay Xai" },
+      sevenNight: { from: 3950, route: "Vientiane ↔ Golden Triangle (10 Nights)" },
+      basis: "Per person, twin-share Stateroom",
+      inclusions: "All meals onboard, local beer & spirits, shore excursions, bikes, entrance fees.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "42m",
+      cabins: "14",
+      guests: "28",
+      crew: "16",
+    },
+    overview: {
+      title: "Grace Among the Laotian Gorges",
+      description: "Named after Laos's fragrant national blossom, RV Champa Pandaw carries just 28 guests into wild upper Mekong tributaries inaccessible to standard cruise liners.",
+    },
+    design: {
+      title: "Shallow-Draft Brass & Teak Vessel",
+      description: "Double-deck colonial design with generous covered observation deck, open-air lounge bar, and signature wraparound teak walkways.",
+      image: "/images/pandaw_promenade_veranda.webp",
+    },
+    suites: {
+      title: "Boutique Expedition Staterooms",
+      description: "14 teak-paneled cabins featuring French doors onto the promenade deck, individual A/C, and bespoke Laotian textile touches.",
+      image: "/images/bassac_pandaw_twin_cabin.webp",
+      amenities: ["Direct promenade deck doors", "Air conditioning", "En-suite bathroom", "Complimentary daily laundry"],
+    },
+    cabins: [
+      {
+        id: "champa-stateroom",
+        name: "Upper & Main Deck Stateroom",
+        deck: "Upper & Main Decks (14 Cabins)",
+        size: "16 m² (170 sq ft)",
+        balconyType: "Private Seating along Teak Promenade Deck",
+        bedOrientation: "Twin or queen beds with full river-view glass",
+        bathroom: "En-suite bathroom with hot power shower & organic toiletries",
+        image: "/images/bassac_pandaw_twin_cabin.webp",
+        imageAlt: "RV Champa Pandaw classic teak stateroom",
+        description: "Crafted in dark teak and brass with French doors opening to uninterrupted mountain and river vistas along the Laotian Mekong.",
+        features: ["Shallow draft conquering Northern Laos rapids", "Only 14 cabins onboard", "Included excursions & bikes", "Wraparound shaded teak walkways"]
+      }
+    ],
+    dining: {
+      title: "Laotian Open-Deck Dining",
+      description: "Fresh grilled river fish, fragrant Lao herbs, sticky rice specialties, and curated wines beneath the sunset sky.",
+      image: "/images/bassac_pandaw_dining.webp",
+    },
+    gallery: [
+      "/images/champa_pandaw_header.webp",
+      "/images/pandaw_promenade_veranda.webp",
+      "/images/bassac_pandaw_twin_cabin.webp",
       "/images/bassac_pandaw_dining.webp"
+    ],
+  },
+  "laos-pandaw": {
+    slug: "laos-pandaw",
+    name: "RV Laos Pandaw",
+    operator: "Pandaw Expeditions",
+    operatorNote: "Operated by Pandaw Expeditions. Pioneering 10-cabin vessel for remote Upper Mekong routes.",
+    tagline: "Teak decks, brass fixtures, and northern Laos routes few travelers see",
+    heroImage: "/images/laos_pandaw_header.webp",
+    pricing: {
+      threeNight: { from: 1750, route: "Luang Prabang ↔ Chiang Saen" },
+      fourNight: { from: 2300, route: "Vientiane ↔ Luang Prabang" },
+      sevenNight: { from: 4150, route: "Full Laos Mekong Expedition (10 Nights)" },
+      basis: "Per person, twin-share Stateroom",
+      inclusions: "All meals, excursions, transfers, local spirits, soft drinks, port dues.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "38m",
+      cabins: "10",
+      guests: "20",
+      crew: "14",
+    },
+    overview: {
+      title: "Ten Cabins Beyond the Map",
+      description: "With only 10 staterooms and an extraordinary shallow draft, RV Laos Pandaw explores remote tribal villages, limestone gorges, and tranquil river reaches north toward the Golden Triangle.",
+    },
+    design: {
+      title: "1947 Flotilla Craftsmanship",
+      description: "Wrapped completely in Burmese teak with open promenade decks and breezy indoor/outdoor lounge spaces.",
+      image: "/images/pandaw_promenade_veranda.webp",
+    },
+    suites: {
+      title: "Intimate Teak Staterooms",
+      description: "Ten serene riverfront cabins opening onto shaded rattan veranda seating outside every door.",
+      image: "/images/bassac_pandaw_twin_cabin.webp",
+      amenities: ["Teak promenade access", "Air conditioning", "En-suite shower", "Complimentary laundry"],
+    },
+    cabins: [
+      {
+        id: "laos-stateroom",
+        name: "Classic Teak Promenade Stateroom",
+        deck: "Main & Upper Decks (10 Cabins)",
+        size: "16 m² (170 sq ft)",
+        balconyType: "Covered Teak Promenade Deck",
+        bedOrientation: "Twin or double beds with French doors",
+        bathroom: "Teak bathroom with brass shower",
+        image: "/images/bassac_pandaw_twin_cabin.webp",
+        imageAlt: "RV Laos Pandaw Upper Deck teak cabin",
+        description: "Designed to let the Laotian mountain air flow straight through your cabin with authentic wooden louvers and sliding doors.",
+        features: ["Maximum 20 guests onboard", "Shallow-draft Northern Laos reach", "Handcrafted Burmese teak throughout", "Included guided shore expeditions"]
+      }
+    ],
+    dining: {
+      title: "Upper Deck Al-Fresco Salon",
+      description: "Enjoy freshly prepared regional Lao dishes, market produce, and international dining overlooking misty peaks.",
+      image: "/images/bassac_pandaw_dining.webp",
+    },
+    gallery: [
+      "/images/laos_pandaw_header.webp",
+      "/images/pandaw_promenade_veranda.webp",
+      "/images/bassac_pandaw_twin_cabin.webp",
+      "/images/bassac_pandaw_dining.webp"
+    ],
+  },
+  "sabaidee-pandaw": {
+    slug: "sabaidee-pandaw",
+    name: "RV Sabaidee Pandaw",
+    operator: "Pandaw Expeditions",
+    operatorNote: "Operated by Pandaw Expeditions across Laos and Thailand borderlands.",
+    tagline: "Handcrafted hospitality across the Golden Triangle and Luang Prabang",
+    heroImage: "/images/sabaidee_pandaw_header.webp",
+    pricing: {
+      threeNight: { from: 1750, route: "Luang Prabang ↔ Chiang Saen" },
+      fourNight: { from: 2300, route: "Vientiane ↔ Luang Prabang" },
+      sevenNight: { from: 4100, route: "Upper Mekong Laos Voyage" },
+      basis: "Per person, twin-share Stateroom",
+      inclusions: "All meals, excursions, transfers, local spirits, port fees, crew gratuities.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "42m",
+      cabins: "14",
+      guests: "28",
+      crew: "16",
+    },
+    overview: {
+      title: "Warmth on the Northern Mekong",
+      description: "Named for Laos's warmest greeting, RV Sabaidee Pandaw navigates gracefully between Vientiane, Luang Prabang, and Northern Thailand with just 28 guests.",
+    },
+    design: {
+      title: "Colonial Teak & Observation Lounging",
+      description: "Two decks of timeless teak construction, open sun deck seating, and Pandaw's signature promenade verandas.",
+      image: "/images/pandaw_promenade_veranda.webp",
+    },
+    suites: {
+      title: "Teak Promenade Cabins",
+      description: "Warm timber staterooms with French doors stepping straight onto open promenade walkways.",
+      image: "/images/bassac_pandaw_twin_cabin.webp",
+      amenities: ["Teak promenade access", "Air conditioning", "En-suite shower", "Refillable flasks"],
+    },
+    cabins: [
+      {
+        id: "sabaidee-stateroom",
+        name: "Promenade Teak Stateroom",
+        deck: "Main & Upper Decks (14 Cabins)",
+        size: "16 m² (170 sq ft)",
+        balconyType: "Wraparound Covered Teak Promenade",
+        bedOrientation: "River-facing convertible beds",
+        bathroom: "Teak & brass en-suite shower",
+        image: "/images/bassac_pandaw_twin_cabin.webp",
+        imageAlt: "RV Sabaidee Pandaw teak stateroom interior",
+        description: "Cozy and airy teak cabins crafted for slow cruising through Laos's sacred gorges.",
+        features: ["Promenade French doors", "Traditional Lao hospitality", "Included dawn alms-giving visits", "Full Upper Mekong access"]
+      }
+    ],
+    dining: {
+      title: "Mekong Riverside Salon",
+      description: "Authentic Laotian, Thai, and Western menus served fresh under the shaded deck canopy.",
+      image: "/images/bassac_pandaw_dining.webp",
+    },
+    gallery: [
+      "/images/sabaidee_pandaw_header.webp",
+      "/images/pandaw_promenade_veranda.webp",
+      "/images/bassac_pandaw_twin_cabin.webp",
+      "/images/bassac_pandaw_dining.webp"
+    ],
+  },
+  "indochina-pandaw": {
+    slug: "indochina-pandaw",
+    name: "RV Indochina Pandaw",
+    operator: "Pandaw Expeditions",
+    operatorNote: "Operated by Pandaw Expeditions between Saigon and Siem Reap.",
+    tagline: "Iconic colonial rivercraft sailing the heart of the Lower Mekong",
+    heroImage: "/images/indochina_pandaw_header.webp",
+    pricing: {
+      threeNight: { from: 1350, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 1800, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 2950, route: "Ho Chi Minh City ↔ Siem Reap" },
+      basis: "Per person, twin-share Stateroom",
+      inclusions: "All meals, excursions, transfers, local beer & soft drinks, gratuities.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "58m",
+      cabins: "24",
+      guests: "48",
+      crew: "28",
+    },
+    overview: {
+      title: "Heritage Expedition Style Across Borders",
+      description: "Blending authentic Irrawaddy colonial craftsmanship with modern stabilization and eco-design, RV Indochina Pandaw delivers classic Lower Mekong immersion.",
+    },
+    design: {
+      title: "Two-Deck Teak & Brass Promenade",
+      description: "Wide shaded observation decks, indoor/outdoor bistro dining, and tranquil teakwood stateroom promenades.",
+      image: "/images/pandaw_promenade_veranda.webp",
+    },
+    suites: {
+      title: "Classic Colonial Staterooms",
+      description: "24 airy staterooms wrapped in warm teak with direct veranda walkway access and panoramic windows.",
+      image: "/images/bassac_pandaw_twin_cabin.webp",
+      amenities: ["Promenade veranda doors", "Individual climate control", "En-suite shower", "Bathrobes & flasks"],
+    },
+    cabins: [
+      {
+        id: "indochina-stateroom",
+        name: "Teak Promenade Stateroom",
+        deck: "Main & Upper Decks (24 Cabins)",
+        size: "16 m² (170 sq ft)",
+        balconyType: "Continuous Teak Promenade Veranda",
+        bedOrientation: "Twin or double beds with French doors",
+        bathroom: "Teak bathroom with power shower",
+        image: "/images/bassac_pandaw_twin_cabin.webp",
+        imageAlt: "RV Indochina Pandaw teak cabin interior",
+        description: "Refined colonial travel stripped of ostentation, letting guests wake directly to floating markets and river villages.",
+        features: ["French doors to teak deck", "Ultra-shallow delta navigation", "Mountain bikes onboard", "Included crew gratuities"]
+      }
+    ],
+    dining: {
+      title: "Al-Fresco Bistro & Sundeck",
+      description: "Fresh regional cuisine served indoors or outdoors beside the passing Indochinese delta.",
+      image: "/images/bassac_pandaw_dining.webp",
+    },
+    gallery: [
+      "/images/indochina_pandaw_header.webp",
+      "/images/pandaw_promenade_veranda.webp",
+      "/images/bassac_pandaw_twin_cabin.webp",
+      "/images/bassac_pandaw_dining.webp"
+    ],
+  },
+  "indochine-i": {
+    slug: "indochine-i",
+    name: "RV Indochine I",
+    operator: "CF Mekong / CroisiEurope",
+    operatorNote: "Operated by CF Mekong & CroisiEurope. Classic wooden-clad colonial pioneer ship.",
+    tagline: "Authentic French-colonial charm with intimate wood interiors",
+    heroImage: "/images/indochine_i_exterior.jpg",
+    pricing: {
+      threeNight: { from: 1120, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 1490, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 2490, route: "Ho Chi Minh City ↔ Siem Reap" },
+      basis: "Per person, twin-share Main/Upper Deck Cabin",
+      inclusions: "All gourmet meals, local beverages & select wines, shore excursions, transfers.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "51m",
+      cabins: "24",
+      guests: "48",
+      crew: "24",
+    },
+    overview: {
+      title: "The Original Colonial Pioneer",
+      description: "Crafted with noble exotic woods in classic colonial lines, RV Indochine I navigates deep into the Mekong Delta and Tonlé Sap with warm French hospitality and just 48 guests.",
+    },
+    design: {
+      title: "Warm Hardwood Decks & Sundeck Solarium",
+      description: "Features an expansive teak sun deck, panoramic restaurant lounge serving French-Indochinese gastronomy, and exterior cabin promenades.",
+      image: "/images/indochine_i_twilight.webp",
+    },
+    suites: {
+      title: "Wood-Paneled River Cabins",
+      description: "24 all-exterior staterooms with large picture windows, rich mahogany finishes, air conditioning, and en-suite bathrooms.",
+      image: "/images/indochine_i_cabin.webp",
+      amenities: ["Large riverview picture window", "Solid hardwood interior", "En-suite shower", "Individual A/C", "In-room safe"],
+    },
+    cabins: [
+      {
+        id: "indochine-i-cabin",
+        name: "Upper & Main Deck River Cabin",
+        deck: "Main & Upper Decks (24 Cabins)",
+        size: "16 m² (172 sq ft)",
+        balconyType: "Large Opening Picture Window onto Exterior Walkway",
+        bedOrientation: "Twin or queen beds wrapped in exotic hardwood paneling",
+        bathroom: "Private en-suite bathroom with hot rain shower",
+        image: "/images/indochine_i_cabin.webp",
+        imageAlt: "RV Indochine I wood-paneled stateroom overlooking Mekong River",
+        description: "Cozy colonial staterooms clad in gleaming tropical wood with large windows and immediate access to the open exterior decks.",
+        features: ["Exotic hardwood colonial paneling", "Large scenic river window", "Direct access to shaded outdoor walkway", "Individual air conditioning"]
+      },
+      {
+        id: "indochine-i-twin",
+        name: "Twin Configuration Cabin",
+        deck: "Main & Upper Decks",
+        size: "16 m² (172 sq ft)",
+        balconyType: "Exterior Promenade Window",
+        bedOrientation: "Two single beds beside panoramic window",
+        bathroom: "En-suite with tiled shower & French amenities",
+        image: "/images/indochine_i_twin_cabin.webp",
+        imageAlt: "RV Indochine I twin stateroom with bright panoramic river view",
+        description: "Flexible twin sleeping configuration flooded with natural daylight across the delta channels.",
+        features: ["Bright panoramic window", "Convertible twin beds", "En-suite shower bathroom", "Full CroisiEurope culinary inclusions"]
+      }
+    ],
+    dining: {
+      title: "French-Indochinese Panoramic Restaurant",
+      description: "Refined culinary blend marrying French gastronomy with vibrant Vietnamese and Khmer dishes.",
+      image: "/images/indochine_i_twilight.webp",
+    },
+    gallery: [
+      "/images/indochine_i_exterior.jpg",
+      "/images/indochine_i_cabin.webp",
+      "/images/indochine_i_twin_cabin.webp",
+      "/images/indochine_i_twilight.webp"
+    ],
+  },
+  "indochine-ii": {
+    slug: "indochine-ii",
+    name: "RV Indochine II",
+    operator: "CF Mekong / CroisiEurope",
+    operatorNote: "Operated by CF Mekong & CroisiEurope. 5-anchor modern colonial cruiser with private balconies and sundeck pool.",
+    tagline: "All-balcony French luxury with top-deck swimming pool across Vietnam & Cambodia",
+    heroImage: "/images/indochine_ii_exterior.jpg",
+    pricing: {
+      threeNight: { from: 1320, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 1750, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 2990, route: "Ho Chi Minh City ↔ Siem Reap" },
+      basis: "Per person, twin-share Balcony Cabin",
+      inclusions: "All gourmet meals, house wines & beer, daily guided shore excursions, port dues.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "65m",
+      cabins: "31",
+      guests: "62",
+      crew: "29",
+    },
+    overview: {
+      title: "Contemporary Colonial Five-Anchor Luxury",
+      description: "Launched as a modern evolution of Indochine I, RV Indochine II offers 31 spacious staterooms every single one with private outdoor balconies or terraces, plus a refreshing sun deck pool.",
+    },
+    design: {
+      title: "Airy Balcony Decks & Plunge Pool",
+      description: "Sleek French-colonial hull crowned by an open-air sun deck with swimming pool, panoramic lounge bar, and wide teak rails.",
+      image: "/images/indochine_ii_aerial.jpg",
+    },
+    suites: {
+      title: "100% Private Balcony Cabins",
+      description: "Warm colonial wood tones combined with floor-to-ceiling sliding glass opening directly onto private riverside verandas.",
+      image: "/images/indochine_ii_cabin.jpg",
+      amenities: ["Private balcony or terrace", "Sundeck swimming pool", "French culinary program", "Individual air conditioning"],
+    },
+    cabins: [
+      {
+        id: "balcony-stateroom",
+        name: "Main & Upper Deck Private Balcony Cabin",
+        deck: "Main & Upper Decks (31 Cabins)",
+        size: "18 m² (194 sq ft)",
+        balconyType: "Private Step-Out Balcony with outdoor table & armchairs",
+        bedOrientation: "Direct river-facing sliding glass wall beside queen/twin bed",
+        bathroom: "Contemporary en-suite bathroom with glass rain shower",
+        image: "/images/indochine_ii_cabin.jpg",
+        imageAlt: "RV Indochine II private balcony stateroom overlooking twilight Mekong River",
+        description: "Each of the 31 staterooms opens via wide sliding doors onto a furnished private veranda for effortless sunset viewing.",
+        features: ["100% private outdoor balcony", "Floor-to-ceiling sliding glass doors", "Sun deck swimming pool access", "Gourmet French-Indochinese dining"]
+      }
+    ],
+    dining: {
+      title: "Indochine Restaurant & Bistro",
+      description: "Generous international and Southeast Asian buffet lunches paired with refined waiter-served dinners.",
+      image: "/images/indochine_ii_dining.jpg",
+    },
+    gallery: [
+      "/images/indochine_ii_exterior.jpg",
+      "/images/indochine_ii_cabin.jpg",
+      "/images/indochine_ii_aerial.jpg",
+      "/images/indochine_ii_dining.jpg"
+    ],
+  },
+  "mekong-symphony": {
+    slug: "mekong-symphony",
+    name: "Mekong Symphony",
+    operator: "Lotus Cruises",
+    operatorNote: "Operated by Lotus Cruises. Next-generation all-suite boutique vessel on the Lower Mekong.",
+    tagline: "All-suite French-Indochine artistry crafted for serene cross-border voyages",
+    heroImage: "/images/mekong_symphony_exterior.jpg",
+    pricing: {
+      threeNight: { from: 1620, route: "Ho Chi Minh City ↔ Phnom Penh" },
+      fourNight: { from: 2150, route: "Phnom Penh ↔ Siem Reap" },
+      sevenNight: { from: 3780, route: "Ho Chi Minh City ↔ Siem Reap" },
+      basis: "Per person, twin-share Suite",
+      inclusions: "All gourmet meals, house wines & regional beverages, daily guided shore excursions, port charges.",
+      lastVerified: "November 2026",
+    },
+    stats: {
+      length: "72m",
+      cabins: "30",
+      guests: "60",
+      crew: "44",
+    },
+    overview: {
+      title: "Harmonic Luxury Between Saigon & Angkor",
+      description: "From Lotus Cruises comes Mekong Symphony — combining boutique scale with contemporary French-Indochine interiors, spacious balcony suites, an elegant piano bar salon, spa sanctuary, and panoramic sundeck.",
+    },
+    design: {
+      title: "Artisanal Lounges & Sun Deck Bar",
+      description: "Emerald and champagne botanical motifs anchor the lounge bar, library sanctuary, wellness spa, and open-air observation decks.",
+      image: "/images/mekong_symphony_lounge.jpg",
+    },
+    suites: {
+      title: "All-Suite Balcony Staterooms",
+      description: "Expansive light-filled suites featuring bespoke floral headboards, separate vanity desks, and private outdoor verandas.",
+      image: "/images/mekong_symphony_suite.jpg",
+      amenities: ["Private step-out veranda", "En-suite rain shower", "Concierge & spa access", "Botanical bath essentials"],
+    },
+    cabins: [
+      {
+        id: "prestige-suite",
+        name: "Prestige & Signature Balcony Suite",
+        deck: "Lotus & Orchid Decks",
+        size: "28 m² to 42 m²",
+        balconyType: "Private Step-Out River Balcony",
+        bedOrientation: "Direct river-facing bed framed by botanical murals",
+        bathroom: "Marble-trimmed spa en-suite with walk-in rainfall shower",
+        image: "/images/mekong_symphony_suite.jpg",
+        imageAlt: "Mekong Symphony Prestige Suite with private balcony and Indochine botanical design",
+        description: "Inspired by Indochine colonial ateliers, featuring hand-tufted rugs, warm recessed ceiling lighting, and full-height balcony doors.",
+        features: ["Private river balcony", "Bespoke Indochine interior decor", "Full dining & house wine inclusions", "Access to onboard spa & gym"]
+      }
+    ],
+    dining: {
+      title: "Symphony Restaurant & Lounge Bar",
+      description: "Multi-course Vietnamese, Khmer, and Continental dining paired with cocktails in the emerald velvet Lounge Bar.",
+      image: "/images/mekong_symphony_lounge.jpg",
+    },
+    gallery: [
+      "/images/mekong_symphony_exterior.jpg",
+      "/images/mekong_symphony_suite.jpg",
+      "/images/mekong_symphony_lounge.jpg"
     ],
   },
 };
@@ -1671,7 +2322,7 @@ export const defaultShipData = (slug: string, name: string): ShipData => ({
   operator: "Official Partner Vessel",
   operatorNote: "Curated and booked by Mekong River Cruise with Best Price Guarantee.",
   tagline: "An unforgettable journey on the Mekong",
-  heroImage: `/images/${slug.replace(/-/g, '_')}.avif`,
+  heroImage: "/images/aqua_mekong_banner.jpg",
   pricing: {
     threeNight: { from: 1250, route: "Ho Chi Minh City ↔ Phnom Penh" },
     fourNight: { from: 1750, route: "Phnom Penh ↔ Siem Reap" },
@@ -1693,7 +2344,7 @@ export const defaultShipData = (slug: string, name: string): ShipData => ({
   design: {
     title: "Thoughtful Design",
     description: `The ${name} is designed to maximize your connection with the river, featuring open decks and panoramic windows.`,
-    image: "/images/the_jahan_superior_cabin.jpg",
+    image: "/images/the_jahan_exterior.jpg",
   },
   suites: {
     title: "Comfortable Suites",

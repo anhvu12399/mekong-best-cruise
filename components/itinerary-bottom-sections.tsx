@@ -13,19 +13,19 @@ const SHIPS_LIST = [
     name: "Mekong Jewel",
     type: "Ultra-Luxury Suite Vessel",
     desc: "The pinnacle of contemporary luxury on the river, featuring all-suite accommodation, a swimming pool, spa, and private butler service.",
-    image: "/images/mekong_jewel_v2.avif",
+    image: "/images/mekong_jewel_exterior.jpg",
   },
   {
     name: "The Jahan",
     type: "Romantic Heritage Vessel",
     desc: "A work of art combining Indian-British colonial styling, hand-carved details, private balconies, and unparalleled on-board space.",
-    image: "/images/the_jahan.avif",
+    image: "/images/the_jahan_banner.jpg",
   },
   {
     name: "Jayavarman",
     type: "Art-Deco Boutique Vessel",
     desc: "Marrying French-colonial elegance with traditional Indochinese artistry, featuring grand cabins and an open sun deck.",
-    image: "/images/jayavarman_hero.avif",
+    image: "/images/jayavarman_banner.jpg",
   }
 ]
 
@@ -52,7 +52,7 @@ const ITINERARIES_LIST = [
     duration: "4–8 Days",
     route: "Saigon — Phnom Penh — Siem Reap",
     desc: "Glide through the waters of the Mekong on our handpicked luxury boutique vessels.",
-    image: "/images/jayavarman_hero.avif"
+    image: "/images/jayavarman_banner.jpg"
   },
   {
     slug: "private-charter",

@@ -72,7 +72,9 @@ const URLS = [
   `https://${HOST}/ships/mekong-navigator`,
   `https://${HOST}/ships/anouvong`,
   `https://${HOST}/ships/bassac-pandaw`,
-  `https://${HOST}/ships/mekong-pandaw`
+  `https://${HOST}/ships/mekong-pandaw`,
+  `https://${HOST}/ships/mekong-star`,
+  `https://${HOST}/ships/sabaidee-pandaw`
 ];
 
 async function submitToIndexNow(endpoint, name) {

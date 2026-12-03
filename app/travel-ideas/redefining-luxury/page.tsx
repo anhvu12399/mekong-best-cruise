@@ -228,13 +228,13 @@ export default function RedefiningLuxuryPage() {
       <section className="max-w-[1400px] mx-auto px-6 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="relative aspect-[3/4]">
-            <Image src="/images/jayavarman_dining.avif" alt="Dinner on deck" fill className="object-cover" />
+            <Image src="/images/jayavarman_dining_real.jpg" alt="Dinner on deck" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
-            <Image src="/images/jewel_spa.avif" alt="Spa space on a river ship" fill className="object-cover" />
+            <Image src="/images/mekong_princess_spa.jpg" alt="Spa space on a river ship" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
-            <Image src="/images/jayavarman_suite.avif" alt="Suite with river view" fill className="object-cover" />
+            <Image src="/images/jayavarman_signature_suite.jpg" alt="Suite with river view" fill className="object-cover" />
           </div>
         </div>
         <p className="text-center text-[#999] text-xs mt-4 tracking-wider">
@@ -245,7 +245,7 @@ export default function RedefiningLuxuryPage() {
       {/* ── PARALLAX ── */}
       <section
         className="relative py-40 flex items-center justify-center bg-fixed bg-center bg-cover"
-        style={{ backgroundImage: "url(/images/jahan_dining.avif)" }}
+        style={{ backgroundImage: "url(/images/the_jahan_dining.jpg)" }}
       >
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 text-center px-8 max-w-3xl">
@@ -297,7 +297,7 @@ export default function RedefiningLuxuryPage() {
           >
             <div className="relative w-full sm:w-[35%] min-h-[200px] sm:min-h-full overflow-hidden bg-navy/5 shrink-0">
               <Image
-                src="/images/full_mekong_hero.avif"
+                src="/images/full_mekong_hero.png"
                 alt="Private Charter Expedition"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"

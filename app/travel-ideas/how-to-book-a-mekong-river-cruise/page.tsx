@@ -10,7 +10,7 @@ const data: LeadArticleData = {
   "headline": "How to Book a Mekong River Cruise: The 2026 Checklist",
   "eyebrow": "Booking Guide · US & UK",
   "intro": "Seven steps, in order, from choosing your month to paying the deposit, written by specialists who place guests on these ships every season.",
-  "image": "/images/bassac_pandaw.avif",
+  "image": "/images/bassac_pandaw_header.webp",
   "imageAlt": "Heritage ship moored on the Mekong at sunset",
   "specialistId": "emily",
   "datePublished": "2026-11-24",

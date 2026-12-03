@@ -375,7 +375,7 @@ export default function UpstreamVsDownstreamPage() {
               <div className="bg-white p-6 border border-[#E0D9CE] shadow-sm flex flex-col justify-between">
                 <div>
                   <div className="relative aspect-[4/3] mb-4 overflow-hidden">
-                    <Image src="/images/aqua_mekong.avif" alt="Aqua Mekong" fill className="object-cover" />
+                    <Image src="/images/aqua_mekong_banner.jpg" alt="Aqua Mekong" fill className="object-cover" />
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B4A2A] block mb-1">Ultra-Luxury Expedition</span>
                   <h4 className="font-serif text-xl text-navy mb-2">Aqua Mekong</h4>
@@ -395,7 +395,7 @@ export default function UpstreamVsDownstreamPage() {
               <div className="bg-white p-6 border border-[#E0D9CE] shadow-sm flex flex-col justify-between">
                 <div>
                   <div className="relative aspect-[4/3] mb-4 overflow-hidden">
-                    <Image src="/images/jayavarman.avif" alt="The Jayavarman" fill className="object-cover" />
+                    <Image src="/images/jayavarman_banner.jpg" alt="The Jayavarman" fill className="object-cover" />
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B4A2A] block mb-1">Colonial Heritage</span>
                   <h4 className="font-serif text-xl text-navy mb-2">The Jayavarman</h4>
@@ -415,7 +415,7 @@ export default function UpstreamVsDownstreamPage() {
               <div className="bg-white p-6 border border-[#E0D9CE] shadow-sm flex flex-col justify-between">
                 <div>
                   <div className="relative aspect-[4/3] mb-4 overflow-hidden">
-                    <Image src="/images/victoria_mekong.avif" alt="Victoria Mekong" fill className="object-cover" />
+                    <Image src="/images/victoria_mekong_sideview.jpg" alt="Victoria Mekong" fill className="object-cover" />
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B4A2A] block mb-1">Eco-Modern Luxury</span>
                   <h4 className="font-serif text-xl text-navy mb-2">Victoria Mekong</h4>

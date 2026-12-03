@@ -52,13 +52,13 @@ export const metadata: Metadata = {
       "A complete naval and operational breakdown of 10 major Mekong river cruise vessels. Exposing excursion crowd sizes, central Saigon docking realities, stair steepness, and Tonle Sap dry-season flight policies.",
     type: "article",
     url: PAGE_URL,
-    images: [{ url: `${BASE_URL}/images/the_jahan.avif`, width: 1200, height: 630, alt: "Mekong River Cruise Ships Compared" }],
+    images: [{ url: `${BASE_URL}/images/the_jahan_banner.jpg`, width: 1200, height: 630, alt: "Mekong River Cruise Ships Compared" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mekong Cruise Ships Compared: 2026 Fleet Ranking & Hidden Specs",
     description: "Detailed comparison matrix of Aqua Mekong, Scenic Spirit, The Jahan, AmaDara, Viking Saigon, and Emerald Harmony.",
-    images: [`${BASE_URL}/images/the_jahan.avif`],
+    images: [`${BASE_URL}/images/the_jahan_banner.jpg`],
   },
 }
 
@@ -67,7 +67,7 @@ const articleJsonLd = {
   "@type": "Article",
   "headline": "Mekong River Cruise Ships Compared: 2026 Fleet Ranking, Hidden Flaws & Specs",
   "description": "Exhaustive empirical comparison of 10 luxury river cruise vessels operating between Vietnam and Cambodia. Includes passenger-to-crew ratios, stair dimensions, elevator access, docking ports, and drink inclusions.",
-  "image": `${BASE_URL}/images/the_jahan.avif`,
+  "image": `${BASE_URL}/images/the_jahan_banner.jpg`,
   "about": [
     {
       "@type": "Thing",
@@ -165,7 +165,7 @@ export default function MekongShipsComparisonPage() {
         {/* Hero Section */}
         <header className="relative w-full h-[60vh] min-h-[460px] flex items-center justify-center bg-[#1A2B49] text-white overflow-hidden">
           <Image
-            src="/images/the_jahan.avif"
+            src="/images/the_jahan_banner.jpg"
             alt="Mekong River Cruise Ships Compared: 2026 Fleet Guide"
             fill
             priority
