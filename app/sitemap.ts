@@ -112,6 +112,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'mekong-river-cruise-for-families',
     'choose-a-mekong-delta-tour-operator',
     'eco-friendly-mekong-river-tours',
+    'viking-mekong-river-cruise',
+    'amawaterways-mekong-river-cruise',
+    'scenic-mekong-river-cruise',
+    'mekong-river-cruise-deals',
   ]
 
   const travelIdeaPages = travelIdeas.map((slug) => ({

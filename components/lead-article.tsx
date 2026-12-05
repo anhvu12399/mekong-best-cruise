@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, HelpCircle } from "lucide-react"
 import { AuthorByline, AuthorCard, type SpecialistId } from "@/components/author-box"
 import { WIKI_ENTITIES, buildEntityList, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding"
 import { WikimediaFigure, SpecialistVerdictQuote } from "@/components/geo-blocks"
+import { QuickQuoteForm } from "@/components/quick-quote-form"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
@@ -36,6 +37,8 @@ export interface LeadArticleData {
   about: { name: string; sameAs: string }[]
   cta: { heading: string; body: string; button: string; href: string }
   related: { label: string; href: string }[]
+  /** Options for the in-article quote form (ship names or styles). */
+  quoteShips?: string[]
 }
 
 const SPECIALIST_SCHEMA_NAME: Record<SpecialistId, string> = {
@@ -125,7 +128,7 @@ export function LeadArticle({ data, jsonLd }: { data: LeadArticleData; jsonLd: o
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main>
       <article className="min-h-screen bg-[#FDFBF7] text-[#2C3E50]">
-        <header className="relative bg-[#1A2B49] text-white py-16 md:py-24 px-4 overflow-hidden">
+        <header className="relative bg-[#1A2B49] text-white pt-28 pb-16 md:pt-36 md:pb-24 px-4 overflow-hidden">
           <div className="absolute inset-0 opacity-20 mix-blend-overlay">
             <Image src={data.image} alt={data.imageAlt} fill priority className="object-cover" />
           </div>
@@ -149,6 +152,9 @@ export function LeadArticle({ data, jsonLd }: { data: LeadArticleData; jsonLd: o
               <div>
                 <h2 className="text-xl font-bold text-[#1A2B49] mb-2">{data.shortAnswerLabel}</h2>
                 <p className="text-base text-[#4A5568] leading-relaxed">{data.shortAnswer}</p>
+                <a href="#quote" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#8B4A2A] underline underline-offset-4">
+                  Get live cabins and a free quote <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             </div>
           </section>
@@ -253,14 +259,17 @@ export function LeadArticle({ data, jsonLd }: { data: LeadArticleData; jsonLd: o
 
           <AuthorCard specialistId={data.specialistId} reviewedDate="November 2026" />
 
-          <div className="mt-12 text-center bg-[#F7F5F0] p-8 rounded-2xl border border-[#E5E0D8]">
+          <div id="quote" className="scroll-mt-28 mt-12 text-center bg-[#F7F5F0] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8]">
             <h3 className={`text-2xl font-normal text-[#1A2B49] mb-3 ${playfair.className}`}>{data.cta.heading}</h3>
             <p className="text-sm text-[#4A5568] max-w-xl mx-auto mb-6">{data.cta.body}</p>
+            <div className="max-w-2xl mx-auto">
+              <QuickQuoteForm sourcePath={`/travel-ideas/${data.slug}`} topic={data.headline} shipOptions={data.quoteShips} />
+            </div>
             <Link
               href={data.cta.href}
-              className="px-6 py-3 bg-[#8B4A2A] text-white rounded-lg text-sm font-semibold hover:bg-[#723c21] transition inline-flex items-center gap-2"
+              className="mt-5 text-sm font-semibold text-[#8B4A2A] underline underline-offset-4 inline-flex items-center gap-2"
             >
-              {data.cta.button} <ArrowRight className="w-4 h-4" />
+              Prefer the full planner? {data.cta.button} <ArrowRight className="w-4 h-4" />
             </Link>
             <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs">
               {data.related.map((r) => (

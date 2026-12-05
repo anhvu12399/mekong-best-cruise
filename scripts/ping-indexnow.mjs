@@ -8,7 +8,7 @@ const HOST = "www.mekongrivercruise.com";
 const KEY = "c78b66f212874dc990710609ea8364e6";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
-const URLS = [
+const STATIC_URLS = [
   `https://${HOST}/`,
   `https://${HOST}/discover`,
   `https://${HOST}/about-us`,
@@ -61,6 +61,10 @@ const URLS = [
   `https://${HOST}/travel-ideas/slow-day`,
   `https://${HOST}/travel-ideas/hate-crowds`,
   `https://${HOST}/travel-ideas/redefining-luxury`,
+  `https://${HOST}/travel-ideas/viking-mekong-river-cruise`,
+  `https://${HOST}/travel-ideas/amawaterways-mekong-river-cruise`,
+  `https://${HOST}/travel-ideas/scenic-mekong-river-cruise`,
+  `https://${HOST}/travel-ideas/mekong-river-cruise-deals`,
   // Full Active Mekong Fleet (52 Vessels)
   `https://${HOST}/ships/aqua-mekong`,
   `https://${HOST}/ships/scenic-spirit`,
@@ -116,6 +120,24 @@ const URLS = [
   `https://${HOST}/ships/mekong-star`
 ];
 
+/** Prefer the live sitemap so every published URL is submitted; fall back to the static list. */
+async function loadUrls() {
+  try {
+    const res = await fetch(`https://${HOST}/sitemap.xml`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const xml = await res.text();
+    const fromSitemap = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+    const all = [...new Set([...fromSitemap, ...STATIC_URLS])].filter((u) => u.startsWith(`https://${HOST}`));
+    console.log(`🗺️  ${fromSitemap.length} URLs from sitemap.xml, ${all.length} after merge`);
+    return all;
+  } catch (err) {
+    console.warn(`⚠️ Could not read sitemap (${err.message}); using static list`);
+    return STATIC_URLS;
+  }
+}
+
+let URLS = STATIC_URLS;
+
 async function submitToIndexNow(endpoint, name) {
   const payload = {
     host: HOST,
@@ -153,6 +175,11 @@ async function main() {
   console.log(`🔑 Verification Key: ${KEY}`);
   console.log("=================================================\n");
 
+  URLS = await loadUrls();
+  if (process.argv.includes("--dry-run")) {
+    console.log(URLS.join("\n"));
+    return;
+  }
   await submitToIndexNow("https://api.indexnow.org/indexnow", "IndexNow Global (api.indexnow.org)");
   await submitToIndexNow("https://www.bing.com/indexnow", "Microsoft Bing (bing.com)");
 
