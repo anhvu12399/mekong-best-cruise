@@ -32,7 +32,7 @@ const experiences = [
     label: "Ancient Kingdoms",
     title: "Angkor Before the Crowds",
     body: "Your guide meets you at 4:45am. The tuk-tuk moves through empty streets. By the time you reach the outer wall of Angkor Wat, the sky is a deep purple-blue and there are perhaps thirty people in the entire complex. The towers emerge slowly from the night — massive, inevitable — as if the sky is being pushed back to reveal them. When the first line of orange appears, it doesn't feel like a tourist attraction. It feels like an event. Like something that has been happening every morning for nine hundred years, with or without an audience.",
-    image: "/images/angkor_bayon_face.png",
+    image: "/images/angkor_bayon_face.avif",
     tag: "5:15am · Angkor Wat, Siem Reap",
   },
   {
@@ -69,7 +69,7 @@ const itineraries = [
     duration: "15 Days / 14 Nights",
     route: "Hanoi — Saigon — Phnom Penh — Siem Reap — Luang Prabang",
     desc: "A magnificent 15-day grand cross-border private pilgrimage tracing the Red River, the Perfume River, the Thu Bon, and the Mekong through Vietnam, Cambodia, and Laos.",
-    image: "/images/indochina_rivers_hero.png",
+    image: "/images/indochina_rivers_hero.avif",
     highlights: ["Halong Bay overnight junk", "Angkor Wat 2-day pass", "Mekong cross-border speedboat"],
   },
   {
@@ -89,7 +89,7 @@ const itineraries = [
     duration: "10 Days / 9 Nights",
     route: "Ho Chi Minh City — Golden Triangle",
     desc: "A grand 10-day private journey tracing the Mekong from the flat green delta of Vietnam to the mountainous borderlands of Laos and the Golden Triangle.",
-    image: "/images/full_mekong_hero.png",
+    image: "/images/full_mekong_hero.avif",
     highlights: ["Mekong Delta backwaters", "Luang Prabang alms dawn", "Golden Triangle confluence"],
   },
 ]
@@ -174,7 +174,7 @@ const featuredShips = [
   },
 ]
 
-export default function CambodiaClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
+export default function CambodiaClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode } = {}) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
 
   return (
@@ -193,7 +193,7 @@ export default function CambodiaClient({ ssrBriefing }: { ssrBriefing?: ReactNod
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/25 to-black/80" />
 
         {/* Issue line */}
-        <div className="absolute top-0 left-0 right-0 z-10 flex justify-between items-center px-8 lg:px-16 py-8 border-b border-white/10">
+        <div className="absolute top-16 lg:top-20 left-0 right-0 z-10 flex justify-between items-center gap-4 px-6 lg:px-16 py-4 lg:py-6 border-b border-white/10">
           <span className="text-white/60 text-[10px] tracking-[0.3em] uppercase font-bold">Destinations</span>
           <span className="text-white/60 text-[10px] tracking-[0.3em] uppercase font-bold">Issue No. 02 · Cambodia</span>
         </div>
@@ -217,6 +217,7 @@ export default function CambodiaClient({ ssrBriefing }: { ssrBriefing?: ReactNod
           </div>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── OPENING DISPATCH ── */}
       <section className="max-w-3xl mx-auto px-6 lg:px-8 py-24 md:py-32">

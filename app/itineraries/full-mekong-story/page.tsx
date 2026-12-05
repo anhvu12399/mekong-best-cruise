@@ -5,6 +5,8 @@ import { Header } from "@/components/header"
 import { ITINERARY_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo"
 import { PageGeoBriefing } from "@/components/page-geo-briefing"
 import { buildEntityList, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding"
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/itineraries/full-mekong-story`
@@ -72,7 +74,7 @@ export default function FullMekongStoryPage() {
       />
       <Header />
       <main>
-        <FullMekongStoryClient />
+        <FullMekongStoryClient ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["full-mekong-story"]} id="full-mekong-story-short" briefingHref="#itinerary-fullstory-briefing-heading" />} />
         <PageGeoBriefing config={geoCfg} sectionId="itinerary-fullstory-briefing" />
       </main>
     </>

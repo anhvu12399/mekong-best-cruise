@@ -215,7 +215,7 @@ export default function BenTrePage() {
       <section className="relative w-full aspect-[16/7]">
         <Image
           src="/images/bentre_cycling.avif"
-          alt="Cycling path through coconut groves"
+          alt="Cycling a village road in the Mekong Delta"
           fill
           className="object-cover"
         />
@@ -247,10 +247,10 @@ export default function BenTrePage() {
       <section className="max-w-[1400px] mx-auto px-6 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="relative aspect-[3/4]">
-            <Image src="/images/vc_day2.avif" alt="Village cycling in Ben Tre" fill className="object-cover" />
+            <Image src="/images/vc_day2.avif" alt="Riverside houses at Sa Dec in the Mekong Delta" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
-            <Image src="/images/bentre_tea.avif" alt="Local tea with family" fill className="object-cover" />
+            <Image src="/images/bentre_tea.avif" alt="A Vietnamese family meal" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
             <Image src="/images/bentre_candy.avif" alt="Making coconut candy" fill className="object-cover" />

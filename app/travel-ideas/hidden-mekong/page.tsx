@@ -244,10 +244,10 @@ export default function HiddenMekongPage() {
       <section className="max-w-[1400px] mx-auto px-6 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="relative aspect-[3/4]">
-            <Image src="/images/hidden_boy.avif" alt="Boy fishing at dusk" fill className="object-cover" />
+            <Image src="/images/hidden_boy.avif" alt="Men and a boy resting on Koh Trong Island, Kratie" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
-            <Image src="/images/hidden_sampan.avif" alt="Sampan on muddy bank" fill className="object-cover" />
+            <Image src="/images/hidden_sampan.avif" alt="Riverside houses and boats in the Mekong Delta" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
             <Image src="/images/monk-temple.avif" alt="Quiet village temple" fill className="object-cover" />

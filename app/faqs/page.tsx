@@ -392,7 +392,7 @@ export default function FAQsPage() {
                       <span className="shrink-0 w-8 h-8 rounded-full bg-[#0f1a2b] text-[#c9a962] font-serif font-bold text-sm flex items-center justify-center mt-1">
                         {catIdx * 4 + qIdx + 1}
                       </span>
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0 break-words">
                         <h3 className="font-serif text-lg md:text-xl text-navy mb-3 leading-snug">
                           {item.q}
                         </h3>

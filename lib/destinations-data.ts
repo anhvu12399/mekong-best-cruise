@@ -1,7 +1,7 @@
 export const destinationsData = [
   {
     slug: "ho-chi-minh-city",
-    heroImage: "/images/banner_1.avif",
+    heroImage: "/images/wiki_saigon_river.jpg",
     name: "Ho Chi Minh City",
     tagline: "The vibrant southern metropolis.",
     narrative: "Where colonial elegance meets chaotic energy. A sensory overload of motorbikes, French architecture, and hidden alleyways breathing life into the Mekong's gateway.",
@@ -26,7 +26,7 @@ export const destinationsData = [
   },
   {
     slug: "can-tho",
-    heroImage: "/images/banner_2.avif",
+    heroImage: "/images/wiki_cai_rang.jpg",
     name: "Can Tho",
     tagline: "The beating heart of the Delta.",
     narrative: "The epicenter of river commerce. Wake up to the profound symphony of hundreds of wooden sampans trading pineapples and dragon fruit on the mirror-like waters.",
@@ -50,7 +50,7 @@ export const destinationsData = [
   },
   {
     slug: "my-tho",
-    heroImage: "/images/banner_3.avif",
+    heroImage: "/images/wiki_my_tho.jpg",
     name: "My Tho",
     tagline: "The gateway to the nine dragons.",
     narrative: "Quiet islands and the first taste of the river's immense scale. Here, the Mekong shatters into nine mighty tributaries, nurturing everything it touches.",
@@ -73,7 +73,7 @@ export const destinationsData = [
   },
   {
     slug: "sa-dec",
-    heroImage: "/images/banner_4.avif",
+    heroImage: "/images/wiki_sa_dec.jpg",
     name: "Sa Dec",
     tagline: "The romantic flower town.",
     narrative: "A sleepy, romantic town famous for its French colonial mansions and endless flower nurseries. The lingering ghost of Marguerite Duras' 'The Lover' still haunts its quiet streets.",
@@ -96,7 +96,7 @@ export const destinationsData = [
   },
   {
     slug: "phnom-penh",
-    heroImage: "/images/dest_cambodia.avif",
+    heroImage: "/images/wiki_phnom_penh.jpg",
     name: "Phnom Penh",
     tagline: "The Pearl of Asia.",
     narrative: "A city of profound history and resilient spirit, where the golden spires of the Royal Palace glimmer next to the bustling, life-giving riverfront.",
@@ -119,7 +119,7 @@ export const destinationsData = [
   },
   {
     slug: "siem-reap",
-    heroImage: "/images/banner_2.avif",
+    heroImage: "/images/wiki_angkor_wat.jpg",
     name: "Siem Reap",
     tagline: "Gateway to the ancient Khmer empire.",
     narrative: "Ancient temple ruins hidden in deep jungles, whispering tales of gods and kings. The spiritual culmination of any true Mekong journey.",
@@ -142,7 +142,7 @@ export const destinationsData = [
   },
   {
     slug: "kampong-cham",
-    heroImage: "/images/banner_3.avif",
+    heroImage: "/images/wiki_kampong_cham.jpg",
     name: "Kampong Cham",
     tagline: "The quiet, authentic province.",
     narrative: "Rural Cambodia at its most authentic, framed by ancient bamboo bridges, quiet pagodas, and impossibly green rice paddies.",
@@ -164,7 +164,7 @@ export const destinationsData = [
   },
   {
     slug: "luang-prabang",
-    heroImage: "/images/dest_laos.avif",
+    heroImage: "/images/wiki_luang_prabang.jpg",
     name: "Luang Prabang",
     tagline: "The spiritual sanctuary.",
     narrative: "A timeless UNESCO town where time simply stops. Saffron-robed monks walk silently past gilded wats in the misty morning light.",
@@ -188,7 +188,7 @@ export const destinationsData = [
   },
   {
     slug: "vientiane",
-    heroImage: "/images/banner_1.avif",
+    heroImage: "/images/wiki_vientiane.jpg",
     name: "Vientiane",
     tagline: "The relaxed capital.",
     narrative: "Tree-lined boulevards and quiet riverside cafes define this sleepiest of capital cities. A place to sip dark coffee and watch the river slide by.",
@@ -210,7 +210,7 @@ export const destinationsData = [
   },
   {
     slug: "pakse",
-    heroImage: "/images/banner_2.avif",
+    heroImage: "/images/wiki_vat_phou.jpg",
     name: "Pakse",
     tagline: "The southern gateway.",
     narrative: "Where the Mekong expands to unimaginable widths, leading into the mystical 4,000 Islands and the ancient, pre-Angkorian ruins of Wat Phou.",
@@ -232,7 +232,7 @@ export const destinationsData = [
   },
   {
     slug: "chiang-rai",
-    heroImage: "/images/dest_thailand.avif",
+    heroImage: "/images/wiki_chiang_rai.jpg",
     name: "Chiang Rai",
     tagline: "The northern frontier.",
     narrative: "Mist-covered mountains and ancient Lanna culture mark the beginning of the journey. A region defined by striking contemporary temples and deep mountain traditions.",
@@ -256,7 +256,7 @@ export const destinationsData = [
   },
   {
     slug: "golden-triangle",
-    heroImage: "/images/banner_4.avif",
+    heroImage: "/images/wiki_golden_triangle_land.jpg",
     name: "Golden Triangle",
     tagline: "The crossroads of nations.",
     narrative: "The infamous convergence of Thailand, Laos, and Myanmar. A landscape rich in dramatic history, opium lore, and striking river panoramas.",

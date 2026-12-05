@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Bodoni_Moda } from "next/font/google"
@@ -76,7 +77,7 @@ const DAYS = [
     label: "Day 3",
     place: "Halong Bay: Onboard Overnight",
     tagline: "Limestone karsts & Kayaking hidden lagoons",
-    image: "/images/halong_junk_cruise.png",
+    image: "/images/halong_junk_cruise.avif",
     info: "Overnight: Traditional junk, Halong Bay · Breakfast, Lunch, Dinner",
     morning: {
       body: "Transfer from Hanoi to Ha Long pier — approximately 3.5 hours by private vehicle — and board your overnight junk in the early afternoon. The first hour on the water is the most important: find a seat on deck, put the phone away, and let the limestone karsts do what they do. There is no adequate description of Halong Bay from the outside. You have to be on the water inside it."
@@ -112,7 +113,7 @@ const DAYS = [
     label: "Day 5",
     place: "Hue: Imperial City & Perfume River",
     tagline: "Citadel exploration & Tu Duc Tomb",
-    image: "/images/hue_perfume_river.png",
+    image: "/images/hue_perfume_river.avif",
     info: "Overnight: Hue · Breakfast, Lunch",
     morning: {
       body: "The Imperial Citadel of Hue — built by the Nguyen dynasty beginning in 1804, modeled loosely on Beijing's Forbidden City, and partially destroyed during the 1968 Tet Offensive — is one of the most complex historical sites in Southeast Asia, and one of the most frequently misread by visitors who only have three hours. Your private guide gives it the morning it deserves, moving through the outer walls, the Palace of Supreme Harmony, the private residences, and the lesser-known ceremonial halls without rushing."
@@ -130,7 +131,7 @@ const DAYS = [
     label: "Day 6",
     place: "Hoi An: The Ancient Town",
     tagline: "Hai Van Pass & Family cooking class",
-    image: "/images/hoi_an_lanterns.png",
+    image: "/images/hoi_an_lanterns.avif",
     info: "Overnight: Hoi An · Breakfast, Lunch",
     morning: {
       body: "Transfer from Hue to Hoi An by private vehicle, crossing the Hai Van Pass — a coastal mountain road with views over Da Nang Bay that justify the slightly longer route over the tunnel. Stop at the top of the pass for a coffee and a look south: on a clear morning, the coast from here is one of the best views in central Vietnam. Arrive in Hoi An by mid-morning and check in to your hotel before walking into the Ancient Town. Hoi An works best without a structured itinerary: the Japanese Covered Bridge, the Chinese Assembly Halls, the merchant houses along Tran Phu Street, and the tailors' workshops and family restaurants of the back lanes are all within ten minutes of each other on foot. Your guide accompanies you through the morning, providing context when it is useful and stepping back when you want to simply walk."
@@ -166,7 +167,7 @@ const DAYS = [
     label: "Day 8",
     place: "The Delta Begins: Ben Tre Backwaters",
     tagline: "Quiet side-canals & Riverside homestay",
-    image: "/images/bentre_waterways.png",
+    image: "/images/bentre_waterways.avif",
     info: "Overnight: Mekong Delta homestay · Breakfast, Lunch",
     morning: {
       body: "Depart Ho Chi Minh City early and head south toward Ben Tre — a quieter entry into the Mekong Delta than the standard My Tho four-islands circuit, and a more honest one. Board a small private boat for a back-canal cruise through narrow palm-lined waterways, passing coconut barges, riverside homes, and small workshops in a landscape that looks like it was painted rather than built."
@@ -184,7 +185,7 @@ const DAYS = [
     label: "Day 9",
     place: "Floating Market · Mekong to Cambodia",
     tagline: "Cai Rang floating market & Border crossing",
-    image: "/images/floating_market_dawn.png",
+    image: "/images/floating_market_dawn.avif",
     info: "Overnight: Phnom Penh · Breakfast, Lunch",
     morning: {
       body: "Wake at 5:00am for the Cai Rang floating market at sunrise — board a small private boat in the dark and arrive at the market before 6:30am, when the trade is at its peak and the light on the water is extraordinary. Breakfast from a vendor boat on the river: noodle soup, coffee, and fruit bought directly from the boats around you."
@@ -238,7 +239,7 @@ const DAYS = [
     label: "Day 12",
     place: "Angkor: The Full Day",
     tagline: "Angkor Thom, Bayon & Ta Prohm",
-    image: "/images/angkor_bayon_face.png",
+    image: "/images/angkor_bayon_face.avif",
     info: "Overnight: Siem Reap · Breakfast, Lunch",
     morning: {
       body: "A full day at the Angkor complex with your private guide — no group tour pace, no mandatory photo stops, no rushed itinerary. The day is organized around the temples that reward time rather than the ones that photograph best. Morning: Angkor Thom — the walled city built by Jayavarman VII in the late twelfth century, whose south gate, the Bayon temple, and the Baphuon represent the high point of Khmer architectural ambition. The Bayon's 54 towers, each carved with enormous four-faced Buddha images, make more sense when your guide explains the political theology behind them. Continue to the Terrace of the Elephants and the Terrace of the Leper King — less visited, more legible as pieces of a working royal city."
@@ -274,7 +275,7 @@ const DAYS = [
     label: "Day 14",
     place: "Luang Prabang: Alms, Crafts & Temples",
     tagline: "Alms ceremony & Kuang Si waterfalls",
-    image: "/images/luang_prabang_alms.png",
+    image: "/images/luang_prabang_alms.avif",
     info: "Overnight: Luang Prabang · Breakfast, Lunch",
     morning: {
       body: "An early start at 5:30am for the alms ceremony — the daily procession of monks through the old town that is one of the most quietly moving things you can witness in Southeast Asia when it is approached respectfully and without crowds. Your guide positions you well before it begins. After breakfast, the morning belongs to the city's craft and temple layers: a walk through the morning market on Kitsalat Road, a visit to Wat Xieng Thong — the finest temple in northern Laos, whose sweeping roof mosaic and gilded lacquer interiors represent the peak of the Luang Prabang style — and a stop at Ban Xang Khong village for a look at the mulberry-paper and silk-weaving workshops that still operate as working households along the Nam Khan River."
@@ -292,7 +293,7 @@ const DAYS = [
     label: "Day 15",
     place: "Mekong Upstream · Golden Triangle · Departure",
     tagline: "Pak Ou Caves & Golden Triangle Finale",
-    image: "/images/upper_mekong_boat.png",
+    image: "/images/upper_mekong_boat.avif",
     info: "Departure day · Breakfast, Lunch",
     morning: {
       body: "The final chapter. Board a private boat at the Luang Prabang pier after breakfast and head upstream on the Mekong — past the river villages, past the limestone ridges, past the morning fishermen checking their nets. Stop at the Pak Ou Caves at the confluence of the Mekong and the Nam Ou: two caverns filled with thousands of Buddha images accumulated over five centuries of offering."
@@ -346,7 +347,7 @@ const ACCOMMODATION_NOTES = [
   { night: "13–14", location: "Luang Prabang", style: "Heritage guesthouse, old town peninsula" }
 ]
 
-export function RiversOfIndochinaClient() {
+export function RiversOfIndochinaClient({ ssrShortAnswer }: { ssrShortAnswer?: ReactNode } = {}) {
   const [activeTab, setActiveTab] = useState("Itinerary")
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeDay, setActiveDay] = useState(0)
@@ -422,9 +423,9 @@ export function RiversOfIndochinaClient() {
   return (
     <div className="min-h-screen bg-[#faf8f5]">
       {/* ── HERO ── */}
-      <section className="relative h-[85vh] w-full flex items-end pb-24 justify-center text-center">
+      <section className="relative min-h-[85vh] w-full flex items-end pb-24 justify-center text-center pt-28 md:pt-32">
         <Image 
-          src="/images/indochina_rivers_hero.png" 
+          src="/images/indochina_rivers_hero.avif" 
           alt="Rivers of Indochina" 
           fill 
           className="object-cover" 
@@ -444,6 +445,7 @@ export function RiversOfIndochinaClient() {
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── STICKY NAV ── */}
       <nav className={`sticky top-16 lg:top-20 z-40 w-full transition-all duration-300 ${isScrolled ? "bg-[#ede9e2]/95 shadow-lg py-4" : "bg-[#ede9e2]/95 py-6"}`}>

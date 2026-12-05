@@ -2,24 +2,24 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import { Bodoni_Moda } from "next/font/google"
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 
-const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
 import Link from "next/link"
 
 const ships = [
   {
     slug: "aqua-mekong",
+    specs: "20 suites · 40 guests",
     name: "Aqua Mekong",
     operator: "Operated by Aqua Expeditions",
     subtitle: "Where the River Meets the Future",
-    description: "The Aqua Mekong is unlike anything else on the water. Floor-to-ceiling glass, Michelin-consulted dining, and an architectural design that brings the river into every suite. Curated by our specialists with private skiff excursions.",
+    description: "The Aqua Mekong is unlike anything else on the water. Floor-to-ceiling glass, menus by consulting master chefs, and an architectural design that brings the river into every suite. Curated by our specialists with private skiff excursions.",
     image: "/images/aqua_mekong_banner.jpg"
   },
   {
     slug: "mekong-jewel",
+    specs: "34 suites · 68 guests",
     name: "Mekong Jewel",
     operator: "Operated by Lotus Cruises",
     subtitle: "Quiet Luxury. No Compromise.",
@@ -28,6 +28,7 @@ const ships = [
   },
   {
     slug: "jayavarman",
+    specs: "27 cabins · 54 guests",
     name: "The Jayavarman",
     operator: "Operated by Heritage Line",
     subtitle: "Built for Those Who Cherish Heritage",
@@ -36,6 +37,7 @@ const ships = [
   },
   {
     slug: "victoria-mekong",
+    specs: "35 cabins · 70 guests",
     name: "Victoria Mekong",
     operator: "Operated by Victoria Mekong Cruises",
     subtitle: "Contemporary Eco-Luxury on the Delta",
@@ -44,10 +46,11 @@ const ships = [
   },
   {
     slug: "the-jahan",
+    specs: "26 suites · 52 guests",
     name: "The Jahan",
     operator: "Operated by Heritage Line",
     subtitle: "The Romantic British-India Era",
-    description: "Heritage Line's flagship vessel on the Mekong. British-Indian colonial grandeur, 26 opulent private balcony suites, dedicated butler service, and daily cultural lectures as you traverse between Vietnam and Cambodia.",
+    description: "Heritage Line's flagship vessel on the Mekong. British-Indian colonial grandeur, 26 private-balcony suites, attentive service, and onboard cultural lectures as you traverse between Vietnam and Cambodia.",
     image: "/images/the_jahan_banner.jpg"
   }
 ]
@@ -64,20 +67,21 @@ export function ExpeditionCruises() {
   }
 
   return (
-    <section className="py-24 lg:py-32 bg-white relative overflow-hidden">
+    <section aria-labelledby="fleet-heading" className="py-24 lg:py-32 bg-ink text-ivory relative overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.05] lux-grain pointer-events-none" />
       <div className="mx-auto max-w-[90rem] px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center mb-16 lg:mb-24">
-          <p className="text-[#8B4A2A] text-[10px] tracking-[0.4em] uppercase font-bold mb-6">Curated Partner Fleet</p>
+          <p className="lux-ornament text-[10px] md:text-[11px] tracking-[0.3em] md:tracking-[0.45em] uppercase mb-6">The Fleet</p>
           <div className="flex items-center justify-center gap-6 mb-8">
-            <div className="h-px bg-[#2B3A36]/30 w-16 md:w-40"></div>
-            <h2 className={`text-4xl md:text-5xl text-[#2B3A36] ${playfair.className}`}>
-              Handpicked Luxury Vessels
+            
+            <h2 id="fleet-heading" className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05]">
+              Handpicked <span className="italic text-gold-light">luxury ships</span>
             </h2>
-            <div className="h-px bg-[#2B3A36]/30 w-16 md:w-40"></div>
+            
           </div>
-          <p className="text-[#555] max-w-3xl mx-auto leading-relaxed text-base md:text-lg font-serif">
+          <p className="text-ivory/60 max-w-3xl mx-auto leading-relaxed text-base">
             As authorized luxury cruise specialists, we handpick and audit the Mekong&apos;s most prestigious vessels. Each voyage is paired with our Best Price Guarantee, verified cabin allocations, and dedicated concierge planning.
           </p>
         </div>
@@ -89,7 +93,7 @@ export function ExpeditionCruises() {
             <button 
               onClick={prevSlide}
               aria-label="Previous ship"
-              className="w-12 h-12 rounded-full border border-navy/20 flex items-center justify-center text-navy hover:bg-navy hover:text-white transition-all bg-white shadow-sm"
+              className="w-12 h-12 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-ink transition-all bg-ink/60 backdrop-blur"
             >
               <ChevronLeft size={20} />
             </button>
@@ -98,27 +102,27 @@ export function ExpeditionCruises() {
             <button 
               onClick={nextSlide}
               aria-label="Next ship"
-              className="w-12 h-12 rounded-full border border-navy/20 flex items-center justify-center text-navy hover:bg-navy hover:text-white transition-all bg-white shadow-sm"
+              className="w-12 h-12 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-ink transition-all bg-ink/60 backdrop-blur"
             >
               <ChevronRight size={20} />
             </button>
           </div>
 
-          <div className="relative h-[750px] md:h-[700px] lg:h-[550px] flex items-center">
+          <div className="relative grid lg:block lg:h-[550px]">
             {ships.map((ship, index) => (
               <div
                 key={index}
-                className={`absolute inset-0 transition-all duration-1000 ease-in-out flex flex-col lg:flex-row items-center lg:items-center ${
+                className={`relative col-start-1 row-start-1 lg:absolute lg:inset-0 transition-all duration-1000 ease-in-out flex flex-col lg:flex-row items-center lg:items-center ${
                   index === currentSlide 
                     ? "opacity-100 translate-x-0 z-10 visible" 
                     : "opacity-0 translate-x-10 -z-10 invisible"
                 }`}
               >
                 {/* Background Image Container (Right aligned on desktop) */}
-                <div className="absolute right-0 top-0 w-full lg:w-3/4 h-[350px] lg:h-full overflow-hidden">
+                <div className="absolute right-0 top-0 w-full lg:w-3/4 h-[300px] md:h-[380px] lg:h-full overflow-hidden">
                   <Image
                     src={ship.image}
-                    alt={ship.name}
+                    alt={`${ship.name} luxury river cruise ship on the Mekong`}
                     fill
                     className={`object-cover ${index === currentSlide ? "animate-[slowZoom_20s_ease-in-out_infinite_alternate]" : ""}`}
                     priority={index === 0}
@@ -128,7 +132,7 @@ export function ExpeditionCruises() {
                 </div>
 
                 {/* Overlapping Text Card (Left aligned) */}
-                <div className="relative z-10 w-[90%] md:w-[80%] lg:w-[45%] mt-[280px] lg:mt-0 mx-auto lg:mx-0 lg:ml-8 bg-white/95 backdrop-blur-sm p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.1)] border-t-4 border-gold">
+                <div className="relative z-10 w-[90%] md:w-[80%] lg:w-[45%] mt-[240px] md:mt-[300px] lg:mt-0 mx-auto lg:mx-0 lg:ml-8 bg-ivory text-ink p-7 md:p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)] outline outline-1 outline-gold/40 outline-offset-[-12px]">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="block text-[#9B7B3B] text-xs tracking-[0.2em] uppercase font-bold">
                       {ship.name}
@@ -137,10 +141,11 @@ export function ExpeditionCruises() {
                       {ship.operator}
                     </span>
                   </div>
-                  <h3 className={`text-3xl md:text-4xl text-navy mb-6 leading-tight ${playfair.className}`}>
+                  <h3 className="text-3xl md:text-4xl text-ink mb-3 leading-tight font-serif">
                     {ship.subtitle}
                   </h3>
-                  <p className="text-[#555] font-serif leading-relaxed mb-8 text-base md:text-lg">
+                  <p className="text-[11px] tracking-[0.3em] uppercase text-lacquer mb-6">{ship.specs}</p>
+                  <p className="text-ink/70 leading-relaxed mb-8 text-base">
                     {ship.description}
                   </p>
                   
@@ -161,7 +166,7 @@ export function ExpeditionCruises() {
             <button 
               onClick={prevSlide}
               aria-label="Previous ship mobile"
-              className="w-12 h-12 rounded-full border border-navy/20 flex items-center justify-center text-navy hover:bg-navy hover:text-white transition-all bg-white"
+              className="w-12 h-12 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-ink transition-all"
             >
               <ChevronLeft size={20} />
             </button>
@@ -169,14 +174,14 @@ export function ExpeditionCruises() {
               {ships.map((_, idx) => (
                 <div 
                   key={idx} 
-                  className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? "w-6 bg-gold" : "w-1.5 bg-navy/20"}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? "w-6 bg-gold" : "w-1.5 bg-ivory/25"}`}
                 />
               ))}
             </div>
             <button 
               onClick={nextSlide}
               aria-label="Next ship mobile"
-              className="w-12 h-12 rounded-full border border-navy/20 flex items-center justify-center text-navy hover:bg-navy hover:text-white transition-all bg-white"
+              className="w-12 h-12 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-ink transition-all"
             >
               <ChevronRight size={20} />
             </button>
@@ -189,7 +194,7 @@ export function ExpeditionCruises() {
                 key={idx}
                 onClick={() => setCurrentSlide(idx)}
                 className={`h-1.5 transition-all duration-500 rounded-full ${
-                  idx === currentSlide ? "w-12 bg-navy" : "w-3 bg-navy/20 hover:bg-navy/40"
+                  idx === currentSlide ? "w-12 bg-gold" : "w-3 bg-ivory/25 hover:bg-ivory/50"
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />

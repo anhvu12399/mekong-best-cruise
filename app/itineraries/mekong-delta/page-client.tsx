@@ -113,7 +113,7 @@ const DAYS = [
   },
 ]
 
-export function MekongDeltaClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
+export function MekongDeltaClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode } = {}) {
   const [activeNav, setActiveNav] = useState("Overview")
   const [activeDay, setActiveDay] = useState(0)
   
@@ -212,6 +212,7 @@ export function MekongDeltaClient({ ssrBriefing }: { ssrBriefing?: ReactNode } =
           </div>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── STICKY NAV ── */}
       <div className="sticky top-16 lg:top-20 z-30 bg-[#ede9e2]/95 backdrop-blur-sm border-b border-[#d6cfc3]">

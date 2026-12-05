@@ -220,7 +220,7 @@ export default function HateCrowdsPage() {
       <section className="relative w-full aspect-[16/7]">
         <Image
           src="/images/exp_astrology.avif"
-          alt="Private moment on a quiet stretch of river"
+          alt="Quiet indoor lounge aboard Aqua Mekong"
           fill
           className="object-cover"
         />

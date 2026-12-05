@@ -2,14 +2,13 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Bodoni_Moda } from "next/font/google"
 import { useRef } from "react"
 
-const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
 const destinations = [
   {
     id: "luang-prabang",
+    coords: "19.89° N · 102.13° E",
     title: "Luang Prabang",
     location: "LAOS",
     subtitle: "SPIRITUAL SANCTUARY",
@@ -18,6 +17,7 @@ const destinations = [
   },
   {
     id: "siem-reap",
+    coords: "13.36° N · 103.86° E",
     title: "Siem Reap",
     location: "CAMBODIA",
     subtitle: "ANCIENT EMPIRE",
@@ -26,6 +26,7 @@ const destinations = [
   },
   {
     id: "phnom-penh",
+    coords: "11.56° N · 104.92° E",
     title: "Phnom Penh",
     location: "CAMBODIA",
     subtitle: "PEARL OF ASIA",
@@ -34,6 +35,7 @@ const destinations = [
   },
   {
     id: "ho-chi-minh-city",
+    coords: "10.82° N · 106.63° E",
     title: "Saigon",
     location: "VIETNAM",
     subtitle: "VIBRANT METROPOLIS",
@@ -42,6 +44,7 @@ const destinations = [
   },
   {
     id: "can-tho",
+    coords: "10.03° N · 105.78° E",
     title: "Can Tho",
     location: "VIETNAM",
     subtitle: "DELTA HEART",
@@ -50,6 +53,7 @@ const destinations = [
   },
   {
     id: "chiang-rai",
+    coords: "19.91° N · 99.83° E",
     title: "Chiang Rai",
     location: "THAILAND",
     subtitle: "NORTHERN FRONTIER",
@@ -75,7 +79,7 @@ export function FeaturedDestinations() {
   }
 
   return (
-    <section className="py-16 lg:py-20 bg-[#faf8f5] border-t border-navy/5 relative overflow-hidden">
+    <section className="py-24 lg:py-32 bg-ivory relative overflow-hidden">
       {/* Scrollbar hide styling */}
       <style dangerouslySetInnerHTML={{__html: `
         .scrollbar-none::-webkit-scrollbar { display: none; }
@@ -85,31 +89,35 @@ export function FeaturedDestinations() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex justify-between items-start mb-12">
+        <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-8 mb-14">
           <div className="max-w-2xl">
-            <h2 className={`text-4xl md:text-5xl lg:text-6xl text-navy mb-4 leading-tight ${playfair.className}`}>
-              Exotic Destinations
+            <p className="text-[10px] md:text-[11px] tracking-[0.3em] md:tracking-[0.45em] uppercase text-lacquer mb-6 flex items-center gap-4">
+              <span className="h-px w-10 bg-lacquer/60" />
+              Ports of Call
+            </p>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-ink leading-[1.05]">
+              Six cities, <span className="italic text-gold-dark">one river</span>
             </h2>
-            <p className="text-navy/70 leading-relaxed text-sm md:text-base font-serif">
-              Discover the world's most desirable destinations through our unique collection.
+            <p className="mt-6 text-ink/65 leading-relaxed">
+              From the royal city of Luang Prabang to the floating markets of Can Tho — the places your voyage
+              will carry you, upstream or down.
             </p>
           </div>
-          
-          {/* Slider Navigation Arrows */}
-          <div className="flex gap-4 items-center select-none pt-2">
-            <button 
+
+          <div className="flex gap-3 items-center select-none">
+            <button
               onClick={() => scroll('left')}
-              className="text-navy/40 hover:text-gold transition-colors text-3xl font-light cursor-pointer outline-none"
-              aria-label="Previous"
+              className="w-12 h-12 rounded-full border border-ink/20 text-ink hover:bg-ink hover:text-ivory transition-colors flex items-center justify-center"
+              aria-label="Previous destinations"
             >
-              &#10216;
+              &#8592;
             </button>
-            <button 
+            <button
               onClick={() => scroll('right')}
-              className="text-navy/40 hover:text-gold transition-colors text-3xl font-light cursor-pointer outline-none"
-              aria-label="Next"
+              className="w-12 h-12 rounded-full border border-ink/20 text-ink hover:bg-ink hover:text-ivory transition-colors flex items-center justify-center"
+              aria-label="Next destinations"
             >
-              &#10217;
+              &#8594;
             </button>
           </div>
         </div>
@@ -123,12 +131,12 @@ export function FeaturedDestinations() {
             <Link 
               key={dest.id} 
               href={dest.href}
-              className="group relative aspect-[3/4] w-[280px] sm:w-[320px] lg:w-[340px] overflow-hidden flex flex-col justify-start p-6 md:p-8 bg-navy flex-shrink-0 snap-start rounded-sm shadow-md transition-shadow duration-500 hover:shadow-xl"
+              className="group relative aspect-[3/4.2] w-[280px] sm:w-[320px] lg:w-[350px] overflow-hidden flex flex-col justify-start p-6 md:p-8 bg-ink flex-shrink-0 snap-start"
             >
               {/* Image */}
               <Image
                 src={dest.image}
-                alt={dest.title}
+                alt={`${dest.title}, ${dest.location.charAt(0) + dest.location.slice(1).toLowerCase()} — Mekong River cruise port of call`}
                 fill
                 className="object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-105"
                 sizes="(max-width: 640px) 280px, (max-width: 1024px) 320px, 340px"
@@ -139,7 +147,7 @@ export function FeaturedDestinations() {
               
               {/* Content (Overlaid at top left like the screenshot) */}
               <div className="relative z-10 text-left">
-                <h3 className={`text-white text-2xl md:text-3xl mb-1 leading-tight tracking-wide transition-all duration-300 font-light ${playfair.className}`}>
+                <h3 className={`text-white text-2xl md:text-3xl mb-1 leading-tight tracking-wide transition-all duration-300 font-light font-serif`}>
                   {dest.title}
                 </h3>
                 <p className="text-white/80 text-[10px] md:text-xs tracking-[0.25em] uppercase font-sans font-semibold">
@@ -151,6 +159,11 @@ export function FeaturedDestinations() {
                   {dest.subtitle}
                 </p>
               </div>
+
+              <div className="absolute inset-3 border border-ivory/0 group-hover:border-gold/50 transition-colors duration-700 pointer-events-none" />
+              <p className="absolute bottom-6 right-6 md:bottom-8 md:right-8 z-10 text-[10px] tracking-[0.2em] text-ivory/70 font-mono">
+                {dest.coords}
+              </p>
 
               {/* Bottom "Explore" Micro-animation */}
               <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8 z-10 opacity-0 transform translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">

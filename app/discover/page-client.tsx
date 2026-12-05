@@ -36,7 +36,7 @@ const highlights = [
   }
 ]
 
-export default function DiscoverClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
+export default function DiscoverClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode } = {}) {
   const containerRef = useRef<HTMLElement>(null)
   const imageRef = useRef<HTMLDivElement>(null)
 
@@ -88,6 +88,7 @@ export default function DiscoverClient({ ssrBriefing }: { ssrBriefing?: ReactNod
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* 2. Strip */}
       <div className="bg-navy py-5 border-b border-white/10 relative z-20">

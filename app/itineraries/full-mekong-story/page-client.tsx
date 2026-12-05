@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Bodoni_Moda } from "next/font/google"
@@ -75,7 +76,7 @@ const DAYS = [
     label: "Day 3",
     place: "Floating Market & Slow Mekong Life",
     tagline: "Sunrise floating market & noodle workshop",
-    image: "/images/floating_market_dawn.png",
+    image: "/images/floating_market_dawn.avif",
     info: "Overnight: Can Tho · Breakfast, Lunch, Dinner",
     morning: {
       body: "Wake at 5:00am. This is not negotiable — the floating market is at its best before 7:00am and gone by 9:00. Board a small private boat in the pre-dawn darkness and head toward Cai Rang, the largest floating market in the Mekong Delta, where boats piled with dragon fruit, watermelon, pineapple, and vegetables have been trading since before most cities woke up. The market is a working commercial hub, not a tourist attraction. Vendor boats sell hot noodle soup and coffee directly from the water — your guide will flag one down and order breakfast. Eat on the boat."
@@ -111,7 +112,7 @@ const DAYS = [
     label: "Day 5",
     place: "The Hidden City",
     tagline: "Alms ceremony & craft villages",
-    image: "/images/luang_prabang_alms.png",
+    image: "/images/luang_prabang_alms.avif",
     info: "Overnight: Luang Prabang · Breakfast",
     morning: {
       body: "An early start gives you Luang Prabang at its best. At 5:30am, your guide positions you quietly along the main road of the old town for the alms ceremony — monks in saffron walking barefoot while local families kneel and offer sticky rice. You observe from a respectful distance, without flash photography. After the ceremony, continue to the morning market on Kitsalat Road — local wet market where families buy fresh produce. Walk through at your own pace, then find breakfast at a small local spot nearby. The morning continues with the old town's two most important temples: Wat Xieng Thong and the former Royal Palace."
@@ -147,7 +148,7 @@ const DAYS = [
     label: "Day 7",
     place: "The River Begins: Mekong Upstream to Pak Ou",
     tagline: "Pak Ou Caves & Pakbeng Sunset",
-    image: "/images/upper_mekong_boat.png",
+    image: "/images/upper_mekong_boat.avif",
     info: "Overnight: Pakbeng · Breakfast, Lunch, Dinner",
     morning: {
       body: "The journey's third chapter begins this morning. After an early breakfast, board a private boat at the Luang Prabang pier and head upstream on the Mekong. The city fades quickly and the river takes over. Mid-morning, the boat pulls into a small landing at the foot of a cliff where two openings mark the entrance to the Pak Ou Caves. Inside, thousands of Buddha images fill every ledge and hollow, accumulated across five centuries of offering."
@@ -183,7 +184,7 @@ const DAYS = [
     label: "Day 9",
     place: "The Golden Triangle",
     tagline: "Frontier meeting point & Hall of Opium",
-    image: "/images/golden_triangle_view.png",
+    image: "/images/golden_triangle_view.avif",
     info: "Overnight: Golden Triangle area or Chiang Rai · Breakfast, Lunch, Dinner",
     morning: {
       body: "The final chapter of the journey. Cross the Mekong by ferry from Houay Xai to Chiang Khong, then transfer toward the Golden Triangle — the point where the Mekong bends and the borders of Laos, Thailand, and Myanmar converge. Your guide leads a conversation at the Mekong confluence about the region's geography and history: trade routes, the opium economy, and the meeting borders."
@@ -253,7 +254,7 @@ const ACCOMMODATION_NOTES = [
   { night: "9", location: "Chiang Rai", style: "Boutique hotel, city centre" }
 ]
 
-export function FullMekongStoryClient() {
+export function FullMekongStoryClient({ ssrShortAnswer }: { ssrShortAnswer?: ReactNode } = {}) {
   const [activeTab, setActiveTab] = useState("Itinerary")
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeDay, setActiveDay] = useState(0)
@@ -329,9 +330,9 @@ export function FullMekongStoryClient() {
   return (
     <div className="min-h-screen bg-[#faf8f5]">
       {/* ── HERO ── */}
-      <section className="relative h-[85vh] w-full flex items-end pb-24 justify-center text-center">
+      <section className="relative min-h-[85vh] w-full flex items-end pb-24 justify-center text-center pt-28 md:pt-32">
         <Image 
-          src="/images/full_mekong_hero.png" 
+          src="/images/full_mekong_hero.avif" 
           alt="The Mekong River" 
           fill 
           className="object-cover" 
@@ -351,6 +352,7 @@ export function FullMekongStoryClient() {
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── STICKY NAV ── */}
       <nav className={`sticky top-16 lg:top-20 z-40 w-full transition-all duration-300 ${isScrolled ? "bg-[#ede9e2]/95 shadow-lg py-4" : "bg-[#ede9e2]/95 py-6"}`}>

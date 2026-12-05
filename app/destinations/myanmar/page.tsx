@@ -3,6 +3,8 @@ import { buildTitle } from "@/lib/seo"
 import MyanmarClient from './page-client'
 import { COUNTRY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
 import { PageGeoBriefing } from '@/components/page-geo-briefing'
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/destinations/myanmar`
@@ -41,7 +43,8 @@ export default function MyanmarPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <MyanmarClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="myanmar-briefing" />} />
+      <MyanmarClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="myanmar-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["myanmar"]} id="myanmar-briefing-short" briefingHref="#myanmar-briefing-heading" />} />
     </>
   )
 }

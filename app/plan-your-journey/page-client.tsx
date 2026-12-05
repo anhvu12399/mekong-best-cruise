@@ -152,9 +152,11 @@ function PlanSearchParamsHydrator({
 export default function PlanYourJourneyClient({
   shipOptions,
   ssrBriefing,
+  ssrShortAnswer,
 }: {
   shipOptions: ShipOption[]
   ssrBriefing?: ReactNode
+  ssrShortAnswer?: ReactNode
 }) {
   const [form, setForm] = useState<FormData>(INITIAL)
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
@@ -305,6 +307,7 @@ export default function PlanYourJourneyClient({
           </p>
         </div>
       </div>
+      {ssrShortAnswer}
 
       <div className="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 lg:grid-cols-3 gap-12">
         <form onSubmit={handleSubmit} className="lg:col-span-2 space-y-6" noValidate>

@@ -35,7 +35,7 @@ const AWARDS = [
   { title: "128+ Verified Reviews", body: "TripAdvisor Rating 4.9★" },
 ]
 
-export function AboutUsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
+export function AboutUsClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode } = {}) {
   const [activeSection, setActiveSection] = useState("story")
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
 
@@ -60,7 +60,7 @@ export function AboutUsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {})
     <main className="min-h-screen bg-[#f7f4ef]">
 
       {/* ── HERO ── */}
-      <section className="relative h-[90vh] flex items-end justify-center text-center pb-20">
+      <section className="relative min-h-[90vh] flex items-end justify-center text-center pb-20 pt-28 md:pt-32">
         <Image src="/images/about_hero.avif" alt="The Mekong at Golden Hour" fill className="object-cover" priority />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
         <div className="relative z-10 max-w-3xl px-6">
@@ -73,6 +73,7 @@ export function AboutUsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {})
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── STICKY SUBNAV ── */}
       <nav className="sticky top-16 lg:top-20 z-30 bg-[#ede9e2]/95 backdrop-blur-sm border-b border-[#e0d9ce]">

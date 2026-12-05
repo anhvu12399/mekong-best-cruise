@@ -3,6 +3,8 @@ import { buildTitle } from "@/lib/seo"
 import VietnamClient from './page-client'
 import { COUNTRY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
 import { PageGeoBriefing } from '@/components/page-geo-briefing'
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/destinations/vietnam`
@@ -47,7 +49,8 @@ export default function VietnamPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <VietnamClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="vietnam-briefing" />} />
+      <VietnamClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="vietnam-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["vietnam"]} id="vietnam-briefing-short" briefingHref="#vietnam-briefing-heading" />} />
     </>
   )
 }

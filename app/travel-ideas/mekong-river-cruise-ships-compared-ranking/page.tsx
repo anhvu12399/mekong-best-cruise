@@ -128,7 +128,7 @@ const faqJsonLd = {
       "name": "Which ship is best for seniors with limited mobility or knee arthritis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Victoria Mekong is the only ship on the entire lower river equipped with a full passenger elevator servicing all 4 decks (accommodations, restaurant, and sun deck). Colonial heritage vessels like Heritage Line's The Jahan and Jayavarman or the Pandaw fleet have zero elevators and feature steep 42-degree wooden companionways that can be hazardous for seniors with mobility concerns."
+        "text": "Victoria Mekong is one of only 7 Mekong ships with a passenger elevator, servicing all 4 decks (accommodations, restaurant, and sun deck); the others are Scenic Spirit, Viking Saigon, Viking Tonle, APT Mekong Serenity, Mekong Jewel and Mekong Navigator. Colonial heritage vessels like Heritage Line's The Jahan and Jayavarman or the Pandaw fleet have zero elevators and feature steep 42-degree wooden companionways that can be hazardous for seniors with mobility concerns."
       }
     },
     {
@@ -227,7 +227,7 @@ export default function MekongShipsComparisonPage() {
                   <strong>For Central Saigon Docking Convenience:</strong> <em>Emerald Harmony</em> ($3,400+) is the only vessel engineered to clear city bridges and dock in downtown Ho Chi Minh City (District 4), saving 2 hours of highway traffic.
                 </p>
                 <p className="text-base text-[#4A5568] leading-relaxed mt-2">
-                  <strong>For Older Adults with Mobility/Joint Issues:</strong> <em>Victoria Mekong</em> ($2,200+) is the <u>only ship with a full 4-deck elevator</u>, eliminating the steep 42° stairs found on Heritage Line and Pandaw.
+                  <strong>For Older Adults with Mobility/Joint Issues:</strong> <em>Victoria Mekong</em> ($2,200+) is one of <u>only 7 Mekong ships with a passenger elevator</u> (serving all 4 decks), eliminating the steep 42° stairs found on Heritage Line and Pandaw.
                 </p>
               </div>
             </div>
@@ -560,7 +560,7 @@ export default function MekongShipsComparisonPage() {
                   <span className="text-sm font-semibold text-emerald-700">From $2,200 / pp</span>
                 </div>
                 <p className="text-sm text-[#4A5568] leading-relaxed mb-3">
-                  <strong>The Good:</strong> Full 4-deck elevator (only ship on the river); eco-friendly solar-propulsion assistance; 100% private step-out balconies; unbeatable value.
+                  <strong>The Good:</strong> Passenger elevator across all decks (one of only 7 elevator-equipped Mekong ships); eco-friendly solar-propulsion assistance; 100% private step-out balconies; unbeatable value.
                 </p>
                 <p className="text-sm text-[#4A5568] leading-relaxed mb-3">
                   <strong>The Catch:</strong> Minimalist Scandinavian-Asian decor lacks the romantic &quot;antique colonial charm&quot; of Heritage Line; standard drink inclusions.

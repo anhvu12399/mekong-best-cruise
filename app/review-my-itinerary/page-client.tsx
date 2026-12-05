@@ -70,7 +70,8 @@ export default function ReviewItineraryClient({
   faqs,
   entity,
   ssrBriefing,
-}: Props & { ssrBriefing?: ReactNode }) {
+  ssrShortAnswer,
+}: Props & { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode }) {
   const [draft, setDraft] = useState("")
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -154,6 +155,7 @@ export default function ReviewItineraryClient({
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* Main Grid */}
       <div className="max-w-6xl mx-auto px-6 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

@@ -127,7 +127,7 @@ const faqJsonLd = {
       "name": "What is the main difference between Aqua Mekong and Heritage Line (The Jayavarman / The Jahan)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The main difference is architectural aesthetic, fleet size, accessibility, and price point. Aqua Mekong is a contemporary boutique minimalist vessel designed by Noor Architects with only 20 panoramic suites (40 guests max), an internal elevator, private motorized aluminum tenders, Michelin-starred consulting chef David Thompson, and an all-inclusive rate starting from $9,800/person. Heritage Line's The Jayavarman (27 cabins) and The Jahan (26 cabins) embrace British-Raj and French-Indochinese colonial nostalgia with dark teak wood, private step-out balconies on every stateroom, French-Indochine fusion dining, no onboard passenger elevator, and promotional rates starting from $2,403 to $3,800+/person."
+        "text": "The main difference is architectural aesthetic, fleet size, accessibility, and price point. Aqua Mekong is a contemporary boutique minimalist vessel designed by Noor Architects with only 20 panoramic suites (40 guests max) across three decks, private motorized aluminum tenders, Michelin-starred consulting chef David Thompson, and an all-inclusive rate starting from $9,800/person. Heritage Line's The Jayavarman (27 cabins) and The Jahan (26 cabins) embrace British-Raj and French-Indochinese colonial nostalgia with dark teak wood, private step-out balconies on every stateroom, French-Indochine fusion dining, no onboard passenger elevator, and promotional rates starting from $2,403 to $3,800+/person."
       }
     },
     {
@@ -135,7 +135,7 @@ const faqJsonLd = {
       "name": "Does Aqua Mekong or Heritage Line have an elevator for senior travelers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aqua Mekong is equipped with an internal passenger elevator connecting its guest accommodation and social decks, making it the preferred choice for US seniors or guests with limited mobility. Neither Heritage Line's The Jayavarman nor The Jahan has an elevator; passenger movement between stateroom decks, dining rooms, and sun decks requires navigating spiral or straight wooden staircases."
+        "text": "No. None of the three ships has a passenger elevator: Aqua Mekong (three decks), The Jayavarman and The Jahan all require stairs between suites, dining rooms and sun decks. Travelers who need an elevator should look at one of the 7 elevator-equipped Mekong ships, such as Victoria Mekong, Mekong Jewel or Mekong Navigator."
       }
     },
     {
@@ -187,7 +187,7 @@ export default function AquaMekongVsHeritageLinePage() {
       <main className="bg-white text-[#222]">
 
         {/* ── HERO ── */}
-        <section className="relative h-[85vh] flex items-end">
+        <section className="relative min-h-[85vh] flex items-end pt-28 md:pt-32">
           <Image
             src="/images/aqua_mekong_banner.jpg"
             alt="Aqua Mekong cruising the Lower Mekong River"
@@ -219,7 +219,7 @@ export default function AquaMekongVsHeritageLinePage() {
             id="aqua-vs-heritage-short-answer"
             eyebrow="Direct Answer · Aqua Mekong vs. Heritage Line"
             heading="Which Luxury Mekong Ship Fits Best: Aqua Mekong, Jayavarman, or The Jahan?"
-            answer="Choose Aqua Mekong (20 suites, max 40 guests, 7N from US$9,800+ all-inclusive) if you want modern design, Michelin-consulted menus, aluminum tender skiffs, and a passenger elevator. Choose Heritage Line’s The Jahan or Jayavarman (26–27 cabins, 7N from US$2,403–$4,800+) for private verandah balconies and colonial teak charm—provided everyone in your party handles multi-deck stairs comfortably."
+            answer="Choose Aqua Mekong (20 suites, max 40 guests, 7N from US$9,800+ all-inclusive) if you want modern design, Michelin-consulted menus, and aluminum tender skiffs. Choose Heritage Line’s The Jahan or Jayavarman (26–27 cabins, 7N from US$2,403–$4,800+) for private verandah balconies and colonial teak charm—provided everyone in your party handles multi-deck stairs comfortably (none of these three ships has an elevator)."
             entityKeys={["mekong", "tonleSap", "angkorWat", "cruiseShip"]}
           />
           <div className="bg-[#FAF8F5] border-2 border-gold/40 p-8 md:p-10 shadow-xl rounded-sm">
@@ -238,7 +238,7 @@ export default function AquaMekongVsHeritageLinePage() {
                 <strong>Heritage Line (The Jayavarman & The Jahan)</strong> represents the gold standard of romantic French-Indochinese and British-Raj nostalgia. Built with dark teak wood, hand-carved mouldings, antique lithographs, and <strong>private balconies on every single stateroom</strong>, both ships deliver authentic colonial romance with 5-star hospitality. They carry 52 to 54 guests and offer exceptional luxury value, with 7-night verified starting rates from <strong>$2,403 to $3,800+ per person</strong> (Jayavarman) and <strong>$3,000 to $4,800+ per person</strong> (The Jahan).
               </p>
               <div className="mt-4 p-4 bg-white border-l-4 border-gold text-xs text-[#555] leading-relaxed">
-                <strong>Key Senior Traveler Takeaway:</strong> If you or your traveling partner require step-free mobility or have knee/hip limitations, <strong>Aqua Mekong is the only ship among these three with a functional passenger elevator</strong>. The Jayavarman and The Jahan require climbing staircases between decks.
+                <strong>Key Senior Traveler Takeaway:</strong> If you or your traveling partner require step-free mobility or have knee/hip limitations, note that <strong>none of these three ships has a passenger elevator</strong>. Aqua Mekong spreads across three decks; The Jayavarman and The Jahan also require climbing staircases. Consider an elevator-equipped ship such as Victoria Mekong or Mekong Jewel instead.
               </div>
               <blockquote className="border-l-4 border-gold pl-5 py-3 my-4 italic text-[#333] text-sm bg-white shadow-xs rounded-sm">
                 &ldquo;The choice between Aqua Mekong and The Jahan comes down to structural philosophy: Aqua Mekong is an open, modern floating resort with floor-to-ceiling glass and aluminum speedboats that explore shallow estuaries; Heritage Line is an artisanal antique masterwork with solid teak decks that makes you feel like an explorer during the Belle Époque.&rdquo;
@@ -475,10 +475,10 @@ export default function AquaMekongVsHeritageLinePage() {
               <div className="bg-green-50/50 border border-green-200 p-6 rounded-sm">
                 <div className="flex items-center gap-2 text-green-800 font-bold text-sm mb-3">
                   <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0" />
-                  Aqua Mekong: Elevator Equipped
+                  Aqua Mekong: Stairs Between 3 Decks
                 </div>
                 <p className="text-xs text-green-950/80 leading-relaxed">
-                  Aqua Mekong features an internal passenger elevator connecting the Main Deck (suites), Upper Deck (suites, restaurant, lounge), and Observation Deck. Guests with walking canes or joint stiffness can move effortlessly throughout the ship.
+                  Aqua Mekong has no passenger elevator (ship specification sheets list three guest decks and no lift). Its small size keeps distances short, and crew assist guests on stairs and when boarding the tenders.
                 </p>
               </div>
 
@@ -488,7 +488,7 @@ export default function AquaMekongVsHeritageLinePage() {
                   Heritage Line: Staircases Only
                 </div>
                 <p className="text-xs text-amber-950/80 leading-relaxed">
-                  Neither The Jayavarman nor The Jahan has an elevator. Movement between cabins, dining salons, lounges, and the sun deck requires climbing stairs. While staff are endlessly helpful with arm assists, travelers who strictly require an elevator should opt for Aqua Mekong.
+                  Neither The Jayavarman nor The Jahan has an elevator. Movement between cabins, dining salons, lounges, and the sun deck requires climbing stairs. While staff are endlessly helpful with arm assists, travelers who strictly require an elevator should choose one of the 7 elevator-equipped Mekong ships (for example Victoria Mekong, Mekong Jewel or Mekong Navigator).
                 </p>
               </div>
             </div>
@@ -559,7 +559,6 @@ export default function AquaMekongVsHeritageLinePage() {
               <h3 className="font-serif text-xl text-navy font-bold">Choose Aqua Mekong if:</h3>
               <ul className="space-y-2 text-sm text-[#444] list-disc pl-5">
                 <li>You demand an intimate, ultra-private boutique experience with no more than 40 passengers.</li>
-                <li>You require an onboard elevator for accessibility or mobility comfort.</li>
                 <li>You are an avid food and wine connoisseur who appreciates David Thompson&apos;s culinary philosophy.</li>
                 <li>You want complete all-inclusive peace of mind (daily laundry, top-shelf spirits, all transfers).</li>
                 <li>You value shallow-draft aluminum skiff exploration into remote wetlands and bird reserves.</li>
@@ -570,7 +569,7 @@ export default function AquaMekongVsHeritageLinePage() {
                 <li>You fall in love with colonial romance, handcrafted teak woodwork, and antique maritime decor.</li>
                 <li>You insist on having your own private step-out open-air balcony in every single room tier.</li>
                 <li>You recognize exceptional luxury value—enjoying 5-star service and gourmet dining at roughly one-third the cost of Aqua.</li>
-                <li>You do not require an elevator and enjoy the leisurely social charm of a mid-sized boutique vessel (52–54 guests).</li>
+                <li>You enjoy the leisurely social charm of a mid-sized boutique vessel (52–54 guests).</li>
               </ul>
             </div>
           </div>

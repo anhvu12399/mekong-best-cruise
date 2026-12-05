@@ -2,10 +2,8 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import { Bodoni_Moda } from "next/font/google"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
-const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
 const TRIPADVISOR_LINK =
   "https://www.tripadvisor.com/Attraction_Review-g293925-d12051706-Reviews-Mekong_River_Cruise-Ho_Chi_Minh_City.html"
@@ -106,7 +104,7 @@ export function TripAdvisorReviews() {
         >
           <Image
             src="/images/reviews-parallax-bg.avif"
-            alt="Mekong River Sunset Parallax Background"
+            alt=""
             fill
             sizes="100vw"
             className="object-cover"
@@ -115,22 +113,22 @@ export function TripAdvisorReviews() {
       </div>
       
       {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 bg-black/55" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/60 to-ink/85" />
 
       {/* Content */}
       <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
         {/* Label */}
-        <p className="text-white/55 text-[10px] tracking-[0.45em] uppercase font-bold mb-4">
-          Traveler Stories
+        <p className="lux-ornament text-[10px] md:text-[11px] tracking-[0.3em] md:tracking-[0.45em] uppercase mb-6">
+          Traveller Stories
         </p>
 
         {/* Heading */}
-        <h2 className={`text-white text-4xl md:text-5xl mb-12 leading-tight ${playfair.className}`}>
-          What our guests are saying
+        <h2 className={`text-white text-4xl md:text-5xl mb-12 leading-tight font-serif`}>
+          In our guests&apos; words
         </h2>
 
         {/* Review Card — glassmorphism */}
-        <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-8 md:p-10 border border-white/15 text-left shadow-2xl transition-all duration-500">
+        <div className="relative bg-ink/40 backdrop-blur-md p-8 md:p-12 border border-gold/25 text-left shadow-2xl transition-all duration-500">
           
           <div className="relative z-10">
             {/* Quote icon + stars */}

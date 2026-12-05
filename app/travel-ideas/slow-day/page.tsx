@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description: "Embrace the slow pace of the Mekong Delta. A complete timeline of a mindful travel day: morning phin coffee, midday mango tree nap, and evening fireflies on the Cổ Chiên River.",
     type: "article",
     url: "https://www.mekongrivercruise.com/travel-ideas/slow-day",
-    images: [{ url: "https://www.mekongrivercruise.com/images/slow_hero.avif", width: 1200, height: 630, alt: "Peaceful morning with coffee on the Mekong" }],
+    images: [{ url: "https://www.mekongrivercruise.com/images/slow_hero.avif", width: 1200, height: 630, alt: "Morning life on the Mekong" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -121,7 +121,7 @@ export default function SlowDayPage() {
       <section className="relative h-screen flex items-end">
         <Image
           src="/images/slow_hero.avif"
-          alt="Peaceful morning with coffee on the Mekong"
+          alt="Morning life on the Mekong"
           fill
           className="object-cover"
           priority
@@ -269,10 +269,10 @@ export default function SlowDayPage() {
             <Image src="/images/slow_hammock.avif" alt="Relaxing in hammock" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
-            <Image src="/images/slow_lanterns.avif" alt="Sunset lanterns" fill className="object-cover" />
+            <Image src="/images/slow_lanterns.avif" alt="Horizon Bar aboard the Mekong Saga" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
-            <Image src="/images/slow_reading.avif" alt="Reading on deck" fill className="object-cover" />
+            <Image src="/images/slow_reading.avif" alt="Sundeck loungers aboard Gecko Eyes" fill className="object-cover" />
           </div>
         </div>
         <p className="text-center text-[#999] text-xs mt-4 tracking-wider">

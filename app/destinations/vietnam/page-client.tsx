@@ -43,7 +43,7 @@ const experiences = [
     label: "Hidden Waterways",
     title: "The Canals Nobody Talks About",
     body: "Every guidebook sends you to the same three waterways. We go somewhere else. On a three-plank sampan so narrow your knees almost touch the banks, your guide poles you into channels shaded completely by water coconut palms — a tunnel of green that filters the light into something quiet and cathedral-like. A farmhouse appears through the leaves. Someone waves from a hammock. Ducks scatter as you pass. There's no commentary, no schedule, no other boats. Just the sound of the pole entering the water and withdrawing, and the particular silence of a place where tourism hasn't quite arrived yet.",
-    image: "/images/bentre_waterways.png",
+    image: "/images/bentre_waterways.avif",
     tag: "10:00am · Ben Tre waterways",
   },
   {
@@ -123,7 +123,7 @@ const itineraries = [
     duration: "10 Days / 9 Nights",
     route: "Ho Chi Minh City — Golden Triangle",
     desc: "A grand 10-day private journey tracing the Mekong from the flat green delta of Vietnam to the mountainous borderlands of Laos and the Golden Triangle.",
-    image: "/images/full_mekong_hero.png",
+    image: "/images/full_mekong_hero.avif",
     highlights: ["Mekong Delta backwaters", "Luang Prabang alms dawn", "Golden Triangle confluence"],
   },
   {
@@ -133,7 +133,7 @@ const itineraries = [
     duration: "15 Days / 14 Nights",
     route: "Hanoi — Saigon — Phnom Penh — Siem Reap — Luang Prabang",
     desc: "A magnificent 15-day grand cross-border private pilgrimage tracing the Red River, the Perfume River, the Thu Bon, and the Mekong through Vietnam, Cambodia, and Laos.",
-    image: "/images/indochina_rivers_hero.png",
+    image: "/images/indochina_rivers_hero.avif",
     highlights: ["Halong Bay overnight junk", "Angkor Wat 2-day pass", "Mekong cross-border speedboat"],
   }
 ]
@@ -229,7 +229,7 @@ const featuredShips = [
   },
 ]
 
-export default function VietnamClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
+export default function VietnamClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode } = {}) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
 
   return (
@@ -248,7 +248,7 @@ export default function VietnamClient({ ssrBriefing }: { ssrBriefing?: ReactNode
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/75" />
 
         {/* Issue line */}
-        <div className="absolute top-0 left-0 right-0 z-10 flex justify-between items-center px-8 lg:px-16 py-8 border-b border-white/10">
+        <div className="absolute top-16 lg:top-20 left-0 right-0 z-10 flex justify-between items-center gap-4 px-6 lg:px-16 py-4 lg:py-6 border-b border-white/10">
           <span className="text-white/60 text-[10px] tracking-[0.3em] uppercase font-bold">Destinations</span>
           <span className="text-white/60 text-[10px] tracking-[0.3em] uppercase font-bold">Issue No. 01 · Vietnam</span>
         </div>
@@ -272,6 +272,7 @@ export default function VietnamClient({ ssrBriefing }: { ssrBriefing?: ReactNode
           </div>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── OPENING DISPATCH ── */}
       <section className="max-w-3xl mx-auto px-6 lg:px-8 py-24 md:py-32">

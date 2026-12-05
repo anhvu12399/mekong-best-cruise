@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { Menu, X, ChevronRight, ChevronLeft, Phone } from "lucide-react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 const navLinks = [
   { label: "Journeys", href: "/itineraries/vietnam-cambodia" },
@@ -49,6 +50,8 @@ const navLinks = [
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
+  const isHomeTop = pathname === "/" && !isScrolled
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [activeView, setActiveView] = useState<'main' | 'destinations' | 'about' | 'travel-ideas' | 'itineraries'>('main')
 
@@ -85,9 +88,11 @@ export function Header() {
     <>
       {/* Main Header */}
       <header
-        className={`fixed top-0 left-0 right-0 z-40 bg-navy transition-all duration-300 ${
-          isScrolled ? "shadow-lg" : ""
-        }`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+          isHomeTop
+            ? "bg-gradient-to-b from-black/55 to-transparent"
+            : "bg-navy"
+        } ${isScrolled ? "shadow-lg" : ""}`}
       >
         <div className="w-full px-6 lg:px-10 relative">
           <div className="flex h-16 lg:h-20 items-center justify-between">

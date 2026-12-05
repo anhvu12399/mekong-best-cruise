@@ -4,6 +4,8 @@ import { PrivateCharterClient } from './page-client'
 import { Header } from "@/components/header"
 import { ITINERARY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
 import { PageGeoBriefing } from '@/components/page-geo-briefing'
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/itineraries/private-charter`
@@ -34,7 +36,7 @@ export default function PrivateCharterItinerary() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main>
-        <PrivateCharterClient />
+        <PrivateCharterClient ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["private-charter"]} id="private-charter-short" briefingHref="#itinerary-charter-briefing-heading" />} />
         <PageGeoBriefing config={geoCfg} sectionId="itinerary-charter-briefing" />
       </main>
     </>

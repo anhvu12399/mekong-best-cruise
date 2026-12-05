@@ -320,7 +320,7 @@ export const WIKI_ENTITIES: Record<string, GroundedEntity> = {
     key: "worldHeritage",
     type: "Thing",
     name: "UNESCO World Heritage Site",
-    wikipedia: "https://en.wikipedia.org/wiki/UNESCO_World_Heritage_Site",
+    wikipedia: "https://en.wikipedia.org/wiki/World_Heritage_Site",
     wikidata: "https://www.wikidata.org/wiki/Q9259",
     qid: "Q9259",
   },

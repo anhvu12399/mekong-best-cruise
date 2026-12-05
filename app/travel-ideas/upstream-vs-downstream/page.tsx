@@ -138,10 +138,10 @@ export default function UpstreamVsDownstreamPage() {
       <main className="bg-white text-[#222]">
 
         {/* ── HERO ── */}
-        <section className="relative h-[85vh] flex items-end">
+        <section className="relative min-h-[85vh] flex items-end pt-28 md:pt-32">
           <Image
             src="/images/hero-3.avif"
-            alt="Mekong River Cruise sailing at golden hour"
+            alt="Royal Palace on the Phnom Penh riverfront, Cambodia"
             fill
             className="object-cover"
             priority

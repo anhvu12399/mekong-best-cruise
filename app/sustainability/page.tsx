@@ -3,6 +3,8 @@ import { buildTitle } from "@/lib/seo"
 import Image from "next/image";
 import { TRUST_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo";
 import { PageGeoBriefing } from "@/components/page-geo-briefing";
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 export const metadata: Metadata = {
   title: buildTitle("Sustainability"),
@@ -20,7 +22,7 @@ export default function SustainabilityPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="bg-white text-[#222]">
       {/* ── HERO ── */}
-      <section className="relative h-[70vh] flex items-end">
+      <section className="relative min-h-[70vh] flex items-end pt-28 md:pt-32">
         <Image
           src="/images/about_responsible.avif"
           alt="Community engagement along the Mekong"
@@ -38,6 +40,7 @@ export default function SustainabilityPage() {
           </h1>
         </div>
       </section>
+      <ShortAnswer {...SHORT_ANSWERS.sustainability} id="sustainability-short" briefingHref="#sustainability-briefing-heading" />
 
       {/* ── INTRO ── */}
       <section className="max-w-[720px] mx-auto px-6 py-24 lg:py-32">

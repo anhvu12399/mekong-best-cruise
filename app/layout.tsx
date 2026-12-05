@@ -244,22 +244,15 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" className={`scroll-smooth ${playfair.variable} ${inter.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`scroll-smooth ${playfair.variable} ${inter.variable}`}>
       <head>
         {/* AI Agent Discovery */}
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
         {/* Preconnect to speed up Google Fonts */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Preload LCP hero banner image */}
-        <link 
-          rel="preload" 
-          as="image" 
-          href="/images/enhanced_hero_1_sharp_optimized.avif" 
-          fetchPriority="high" 
-        />
-        {/* Preload logo AVIF */}
-        <link rel="preload" as="image" href="/logo.avif" />
+        {/* LCP images are preloaded by next/image (priority) with the optimized URL;
+            a raw-path preload here downloaded the hero and logo twice on every page. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -10,6 +10,8 @@ import {
   WikimediaFigure,
   AuthoritativeSourcesBox,
 } from '@/components/geo-blocks'
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 
@@ -156,7 +158,10 @@ export default function CruisesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <CruisesClient ssrBriefing={ssrBriefing} />
+      <CruisesClient
+        ssrBriefing={ssrBriefing}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS.cruises} id="cruises-short" briefingHref="#cruises-direct-answer-heading" />}
+      />
     </>
   )
 }

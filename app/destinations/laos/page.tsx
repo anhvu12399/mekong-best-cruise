@@ -3,6 +3,8 @@ import { buildTitle } from "@/lib/seo"
 import LaosClient from './page-client'
 import { COUNTRY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
 import { PageGeoBriefing } from '@/components/page-geo-briefing'
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/destinations/laos`
@@ -44,7 +46,8 @@ export default function LaosPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <LaosClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="laos-briefing" />} />
+      <LaosClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="laos-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["laos"]} id="laos-briefing-short" briefingHref="#laos-briefing-heading" />} />
     </>
   )
 }

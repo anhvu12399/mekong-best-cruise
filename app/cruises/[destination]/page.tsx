@@ -4,6 +4,7 @@ import { SHIPS_BY_DESTINATION } from '@/lib/ships-data'
 import { VERIFIED_SHIP_MAP } from '@/lib/mekong-catalog'
 import ShipsClient from './page-client'
 import { buildTitle } from '@/lib/seo'
+import { ShortAnswer } from '@/components/short-answer'
 import { buildEntityList, VERIFIED_AUTHORITY_SOURCES } from '@/lib/entity-grounding'
 import {
   DirectAnswerBox,
@@ -149,8 +150,22 @@ export default async function DestinationCruisesPage({ params }: Props) {
     ],
   }
 
+  // Short answer: every figure computed from the same ship list the table uses
+  const guestCounts = data.ships.map((s) => Number(s.guests)).filter((n) => n > 0)
+  const verified = data.ships.map((s) => VERIFIED_SHIP_MAP[s.id]).filter(Boolean)
+  const fares7 = verified.map((v) => v!.pricing.sevenNight.from).filter((n) => n > 0)
+  const liftCount = verified.filter((v) => v!.hasElevator).length
+  const shortAnswerText = [
+    `${data.ships.length} ships sail in ${label}, carrying ${Math.min(...guestCounts)} to ${Math.max(...guestCounts)} guests each.`,
+    cfg.routeSummary,
+    fares7.length ? `Seven-night fares start at about US$${Math.min(...fares7).toLocaleString('en-US')} per person, twin share.` : '',
+    liftCount > 0 ? `${liftCount} of them have a passenger elevator.` : 'None of them has a passenger elevator.',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   const ssrBriefing = (
-    <section aria-labelledby="dest-cruises-briefing" className="bg-[#FAF8F4] py-16 md:py-20 px-6 border-t border-navy/10">
+    <section key="dest-cruises-briefing" aria-labelledby="dest-cruises-briefing" className="bg-[#FAF8F4] py-16 md:py-20 px-6 border-t border-navy/10">
       <div className="max-w-6xl mx-auto space-y-8">
         <DirectAnswerBox
           id="dest-cruises-direct"
@@ -184,6 +199,14 @@ export default async function DestinationCruisesPage({ params }: Props) {
         description={data.description}
         label={label}
         ssrBriefing={ssrBriefing}
+        ssrShortAnswer={
+          <ShortAnswer
+            question={`Which Mekong cruise ships sail in ${label}?`}
+            answer={shortAnswerText}
+            id="dest-cruises-short"
+            briefingHref="#dest-cruises-direct-heading"
+          />
+        }
       />
     </>
   )

@@ -166,7 +166,7 @@ export default function InsiderSecretsPage() {
       <main className="bg-white text-[#222]">
 
         {/* ── HERO ── */}
-        <section className="relative h-[80vh] flex items-end">
+        <section className="relative min-h-[80vh] flex items-end pt-28 md:pt-32">
           <Image
             src="/images/dest_vietnam.avif"
             alt="Mekong delta river life and narrow tributaries"

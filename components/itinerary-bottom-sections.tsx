@@ -39,7 +39,7 @@ const ITINERARIES_LIST = [
     duration: "15 Days / 14 Nights",
     route: "Hanoi → Halong Bay → Hue → Hoi An → Ho Chi Minh City → Mekong Delta → Phnom Penh → Siem Reap → Luang Prabang → Golden Triangle",
     desc: "Fifteen days tracking the organizing force behind everything worth seeing in Indochina: the great rivers.",
-    image: "/images/indochina_rivers_hero.png"
+    image: "/images/indochina_rivers_hero.avif"
   },
   {
     slug: "vietnam-cambodia",
@@ -95,7 +95,7 @@ const ITINERARIES_LIST = [
     duration: "10 Days",
     route: "Saigon — Can Tho — Vĩnh Long — Sadec — Chau Doc — Phnom Penh — Luang Prabang — Golden Triangle",
     desc: "A comprehensive journey tracking the Mekong River from the flat green delta in Vietnam to the mountainous borderlands of Laos.",
-    image: "/images/full_mekong_hero.png"
+    image: "/images/full_mekong_hero.avif"
   }
 ]
 

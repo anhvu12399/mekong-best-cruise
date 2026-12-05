@@ -68,7 +68,7 @@ const TIMELINE = [
   }
 ]
 
-export function TwoDaysClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
+export function TwoDaysClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode } = {}) {
   const [activeTab, setActiveTab] = useState("Overview")
   const [activeSegment, setActiveSegment] = useState(0)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -116,7 +116,7 @@ export function TwoDaysClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {})
   return (
     <main className="min-h-screen bg-[#f7f4ef]">
       {/* ── HERO ── */}
-      <section className="relative h-[85vh] w-full flex items-end pb-24 justify-center text-center">
+      <section className="relative min-h-[85vh] w-full flex items-end pb-24 justify-center text-center pt-28 md:pt-32">
         <Image 
           src="/images/pulse_delta.avif" 
           alt="River Pulse" 
@@ -136,6 +136,7 @@ export function TwoDaysClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {})
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── STICKY NAV ── */}
       <nav className={`sticky top-16 lg:top-20 z-50 w-full transition-all duration-300 ${isScrolled ? "bg-[#ede9e2]/95 shadow-lg py-4" : "bg-[#ede9e2]/95 py-6"}`}>

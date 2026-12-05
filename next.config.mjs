@@ -1,10 +1,22 @@
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url))
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Pin the workspace root: a stray lockfile in a parent folder otherwise makes
+  // Turbopack treat the whole home directory as the project and hang.
+  turbopack: {
+    root: projectRoot,
+  },
+  outputFileTracingRoot: projectRoot,
   typescript: {
     ignoreBuildErrors: true,
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    qualities: [75, 85, 90],
     minimumCacheTTL: 31536000,
     deviceSizes: [390, 768, 1024, 1280, 1440, 1920],
     imageSizes: [64, 128, 256, 384, 640],

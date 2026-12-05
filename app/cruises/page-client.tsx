@@ -210,12 +210,12 @@ function AnimatedWord() {
 
 // ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
 
-export default function CruisesClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
+export default function CruisesClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode } = {}) {
   return (
     <main className="min-h-screen bg-[#faf9f6] -mt-20">
 
       {/* ── HERO ── */}
-      <section className="relative min-h-screen flex items-end overflow-hidden">
+      <section className="relative min-h-screen flex items-end overflow-hidden pt-40 md:pt-44">
         <div className="absolute inset-0">
           <Image
             src="/images/enhanced_hero_1_sharp_optimized.avif"
@@ -275,6 +275,7 @@ export default function CruisesClient({ ssrBriefing }: { ssrBriefing?: ReactNode
           </div>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── WHY CRUISE THE MEKONG ── */}
       <section className="py-24 lg:py-36 bg-white">
@@ -474,7 +475,7 @@ export default function CruisesClient({ ssrBriefing }: { ssrBriefing?: ReactNode
         <div className="absolute inset-0">
           <Image
             src="/images/enhanced_hero_2_sharp_optimized.avif"
-            alt="Mekong at golden hour"
+            alt="Cai Rang floating market, Can Tho"
             fill
             className="object-cover"
           />

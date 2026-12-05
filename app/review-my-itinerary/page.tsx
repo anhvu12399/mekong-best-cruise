@@ -5,6 +5,8 @@ import { buildTitle } from "@/lib/seo"
 import { TRUST_GEO_CONFIG } from "@/lib/country-itinerary-geo"
 import { PageGeoBriefing } from "@/components/page-geo-briefing"
 import { buildEntityList, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding"
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 export const metadata: Metadata = {
   title: buildTitle("Free Mekong Ship Match & Itinerary Check"),
@@ -106,6 +108,7 @@ export default function ReviewMyItineraryPage() {
         faqs={FAQS}
         entity={ENTITY_FACTS}
         ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="review-itinerary-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["review-my-itinerary"]} id="review-itinerary-briefing-short" briefingHref="#review-itinerary-briefing-heading" />}
       />
     </>
   )

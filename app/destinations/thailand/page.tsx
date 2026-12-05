@@ -3,6 +3,8 @@ import { buildTitle } from "@/lib/seo"
 import ThailandClient from './page-client'
 import { COUNTRY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
 import { PageGeoBriefing } from '@/components/page-geo-briefing'
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/destinations/thailand`
@@ -41,7 +43,8 @@ export default function ThailandPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ThailandClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="thailand-briefing" />} />
+      <ThailandClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="thailand-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["thailand"]} id="thailand-briefing-short" briefingHref="#thailand-briefing-heading" />} />
     </>
   )
 }

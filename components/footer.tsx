@@ -334,7 +334,7 @@ export function Footer() {
             </Link>
             <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-sm">
               Curating extraordinary river journeys through Southeast Asia&apos;s 
-              most captivating landscapes with 15+ years of dedicated travel expertise.
+              most captivating landscapes with Mekong-based specialists and a VNAT-licensed team (since 2017).
             </p>
             <Link
               href="/"
@@ -439,7 +439,7 @@ export function Footer() {
                 Authorized Luxury River Cruise Agency &amp; Inbound Specialist · Tours operated under Vietnam International Tour Operator License No. <strong className="text-white/60 font-semibold">79-0743/2017/CDLQGVN-GP LHQT</strong> (issued by VNAT) · Registered Office: 139 Nguyen Cu Trinh St, District 1, Ho Chi Minh City, Vietnam.
               </p>
             </div>
-            <div className="flex items-center gap-6 shrink-0 text-white/60">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 shrink-0 text-white/60">
               <Link href="/terms-conditions" className="hover:text-gold transition-colors">Terms &amp; Conditions</Link>
               <Link href="/privacy-policy" className="hover:text-gold transition-colors">Privacy Policy</Link>
               <Link href="/booking-terms" className="hover:text-gold transition-colors">Booking &amp; Refunds</Link>

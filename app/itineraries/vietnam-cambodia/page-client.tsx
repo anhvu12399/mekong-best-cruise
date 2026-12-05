@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { 
@@ -282,7 +283,7 @@ const FAQ_LIST = [
   },
 ]
 
-export function VietnamCambodiaClient() {
+export function VietnamCambodiaClient({ ssrShortAnswer }: { ssrShortAnswer?: ReactNode } = {}) {
   const [activeTab, setActiveTab] = useState("Itinerary")
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeDay, setActiveDay] = useState(0)
@@ -376,7 +377,7 @@ export function VietnamCambodiaClient() {
   return (
     <div className="min-h-screen bg-[#faf8f5]">
       {/* ── HERO ── */}
-      <section className="relative h-[85vh] w-full flex items-end pb-24 justify-center text-center">
+      <section className="relative min-h-[85vh] w-full flex items-end pb-24 justify-center text-center pt-28 md:pt-32">
         <Image 
           src="/images/vc_hero.avif" 
           alt="Vietnam to Cambodia Mekong River Cruise Pilgrimage" 
@@ -399,6 +400,7 @@ export function VietnamCambodiaClient() {
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── STICKY NAV ── */}
       <nav className={`sticky top-16 lg:top-20 z-50 w-full transition-all duration-300 ${isScrolled ? "bg-[#ede9e2]/95 shadow-lg py-4" : "bg-[#ede9e2]/95 py-6"}`}>

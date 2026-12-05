@@ -126,7 +126,7 @@ const faqJsonLd = {
       "name": "Which Mekong river cruise ship is best for seniors with limited mobility?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For travelers requiring elevator access, Victoria Mekong is the only mainstream vessel equipped with a passenger elevator servicing all accommodation and dining decks. Aqua Mekong features motorized chair-lift assistance and level thresholds on its Main Deck suites. Conversely, colonial-style vessels like Heritage Line's The Jahan and Jayavarman, as well as Pandaw ships, rely exclusively on steep wooden staircases with no elevators."
+        "text": "For travelers requiring elevator access, Victoria Mekong is one of only 7 Mekong ships with a passenger elevator servicing accommodation and dining decks (the others are Scenic Spirit, Viking Saigon, Viking Tonle, APT Mekong Serenity, Mekong Jewel and Mekong Navigator). Aqua Mekong has no passenger elevator across its three decks. Conversely, colonial-style vessels like Heritage Line's The Jahan and Jayavarman, as well as Pandaw ships, rely exclusively on steep wooden staircases with no elevators."
       }
     },
     {
@@ -218,7 +218,7 @@ export default function SeniorCruisingPage() {
               <div>
                 <h2 className="text-xl font-bold text-[#1A2B49] mb-2">Direct Answer for Senior Travelers</h2>
                 <p className="text-base text-[#4A5568] leading-relaxed">
-                  <strong>The Single Best Ship for Mobility:</strong> <em>Victoria Mekong</em> is the only vessel on the lower river equipped with a full passenger elevator servicing staterooms, dining rooms, and sundecks. For ultra-luxury travelers, <em>Aqua Mekong</em> offers single-level floor thresholds and private high-powered tender craft that eliminate unstable wooden sampan transfers.
+                  <strong>The Single Best Ship for Mobility:</strong> <em>Victoria Mekong</em> is one of only 7 Mekong ships with a passenger elevator, servicing staterooms, dining rooms, and sundecks at an accessible price point. For ultra-luxury travelers, <em>Aqua Mekong</em> offers single-level floor thresholds and private high-powered tender craft that eliminate unstable wooden sampan transfers.
                 </p>
                 <p className="text-base text-[#4A5568] leading-relaxed mt-2">
                   <strong>The Critical Warning:</strong> Boutique colonial ships—including Heritage Line&apos;s <em>The Jahan</em> and <em>The Jayavarman</em>, as well as the entire <em>Pandaw</em> fleet—feature <strong>zero elevators</strong>. Passengers must climb steep, polished hardwood stairs with 8-inch risers several times daily unless they specifically secure a Main Deck cabin.

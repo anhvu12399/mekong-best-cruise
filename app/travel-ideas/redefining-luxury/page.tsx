@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description: "Discover a new definition of luxury on the Mekong River. Learn about traditional sao wood construction, Tân Châu weavers, and wild forest honey.",
     type: "article",
     url: "https://www.mekongrivercruise.com/travel-ideas/redefining-luxury",
-    images: [{ url: "https://www.mekongrivercruise.com/images/redefine_hero.avif", width: 1200, height: 630, alt: "Minimalist fruit plate on a teak deck at sunrise" }],
+    images: [{ url: "https://www.mekongrivercruise.com/images/redefine_hero.avif", width: 1200, height: 630, alt: "Dining room aboard the Mekong Symphony" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -121,7 +121,7 @@ export default function RedefiningLuxuryPage() {
       <section className="relative h-screen flex items-end">
         <Image
           src="/images/redefine_hero.avif"
-          alt="Minimalist fruit plate on a teak deck at sunrise"
+          alt="Dining room aboard the Mekong Symphony"
           fill
           className="object-cover"
           priority
@@ -215,7 +215,7 @@ export default function RedefiningLuxuryPage() {
       <section className="relative w-full aspect-[16/7]">
         <Image
           src="/images/fine-dining-deck.avif"
-          alt="Fine dining under the stars on a river cruise"
+          alt="Dining room aboard the Mekong Saga river ship"
           fill
           className="object-cover"
         />
@@ -313,7 +313,7 @@ export default function RedefiningLuxuryPage() {
           >
             <div className="relative w-full sm:w-[35%] min-h-[200px] sm:min-h-full overflow-hidden bg-navy/5 shrink-0">
               <Image
-                src="/images/full_mekong_hero.png"
+                src="/images/full_mekong_hero.avif"
                 alt="Private Charter Expedition"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"

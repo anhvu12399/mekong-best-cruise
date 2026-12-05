@@ -177,10 +177,10 @@ export default function MekongCruiseCostPage() {
       <main className="bg-white text-[#222]">
 
         {/* ── HERO ── */}
-        <section className="relative h-[80vh] flex items-end">
+        <section className="relative min-h-[80vh] flex items-end pt-28 md:pt-32">
           <Image
             src="/images/hero-1.avif"
-            alt="Luxury Mekong river cruise cabin balcony overlooking the delta"
+            alt="Wooden river boats on the Mekong under an evening sky"
             fill
             className="object-cover"
             priority

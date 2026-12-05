@@ -11,6 +11,8 @@ import {
   WikimediaFigure,
   AuthoritativeSourcesBox,
 } from "@/components/geo-blocks"
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/best-time-to-travel`
@@ -94,7 +96,7 @@ export default function BestTimeToTravelPage() {
       />
       <Header />
       <main>
-        <BestTimeToTravelClient />
+        <BestTimeToTravelClient ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["best-time-to-travel"]} id="best-time-to-travel-short" briefingHref="#best-time-direct-answer-heading" />} />
 
         <section
           aria-labelledby="hydrology-briefing-heading"
@@ -109,7 +111,7 @@ export default function BestTimeToTravelPage() {
               id="best-time-direct-answer"
               eyebrow="Direct Answer · MRC Hydrology & Navigation Rules"
               heading="When Should You Book a Mekong Cruise for Cool Weather vs. 100% Water Navigation?"
-              answer="November through February gives the driest, coolest cruising climate (22°C–30°C / 72°F–86°F). Because Tonlé Sap Lake depth shifts up to 10 meters vertically between monsoon high water (August–November) and dry-season low water (March–July), vessels requiring >1.2m draft can sail all the way to Siem Reap's lake pier only from August through mid-January; during March–July, operators dock at Kampong Cham or Phnom Penh and run 4.5–5.5 hour private coaches."
+              answer="November through February gives the driest, coolest cruising climate (22°C–30°C / 72°F–86°F). Because Tonlé Sap Lake depth shifts up to 10 meters vertically between monsoon high water (August–November) and dry-season low water (mid-February–July), vessels requiring >1.2m draft can sail all the way to Siem Reap's lake pier only from August through mid-January; through the low-water months (roughly February–July), operators dock at Kampong Cham or Phnom Penh and run 4.5–5.5 hour private coaches."
               entityKeys={["mekong", "tonleSap", "mekongDelta", "mrc"]}
               metrics={[
                 { value: "Nov – Feb", label: "Peak Cool Weather", sub: "22°C–30°C, low humidity" },

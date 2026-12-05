@@ -2,6 +2,8 @@ import { Metadata } from "next"
 import { AboutUsClient } from "./page-client"
 import { TRUST_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo"
 import { PageGeoBriefing } from "@/components/page-geo-briefing"
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -26,7 +28,8 @@ export default function AboutUsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <AboutUsClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="aboutus-briefing" />} />
+      <AboutUsClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="aboutus-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["about-us"]} id="aboutus-briefing-short" briefingHref="#aboutus-briefing-heading" />} />
     </>
   )
 }

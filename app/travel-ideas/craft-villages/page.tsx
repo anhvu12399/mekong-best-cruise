@@ -218,10 +218,10 @@ export default function CraftVillagesPage() {
       <section className="max-w-[1400px] mx-auto px-6 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="relative aspect-[3/4]">
-            <Image src="/images/cultural-encounters-new.avif" alt="Local artisan at work" fill className="object-cover" />
+            <Image src="/images/cultural-encounters-new.avif" alt="Making coconut candy by hand on Phung Island, Ben Tre" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
-            <Image src="/images/heritage_philanthropy.avif" alt="Village cycling" fill className="object-cover" />
+            <Image src="/images/heritage_philanthropy.avif" alt="Craftsmen weaving bamboo baskets in Laos" fill className="object-cover" />
           </div>
           <div className="relative aspect-[3/4]">
             <Image src="/images/highlights_journey.avif" alt="Delta landscape" fill className="object-cover" />
@@ -256,7 +256,7 @@ export default function CraftVillagesPage() {
       {/* ── SPLIT: NIGHT ADVENTURES ── */}
       <section className="max-w-[1200px] mx-auto px-6 py-24 lg:py-32 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
         <div className="relative aspect-[4/5]">
-          <Image src="/images/exp_silent_drift.avif" alt="Night on the delta" fill className="object-cover" />
+          <Image src="/images/exp_silent_drift.avif" alt="Fisherman rowing a pirogue on the Mekong" fill className="object-cover" />
         </div>
         <div>
           <p className="text-[11px] tracking-[0.3em] uppercase text-[#999] font-bold mb-6">After Dark</p>

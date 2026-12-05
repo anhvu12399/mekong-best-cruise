@@ -5,6 +5,8 @@ import { Header } from "@/components/header"
 import { ITINERARY_GEO_CONFIG } from "@/lib/country-itinerary-geo"
 import { PageGeoBriefing } from "@/components/page-geo-briefing"
 import { buildEntityList, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding"
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/itineraries/vietnam-cambodia`
@@ -197,7 +199,7 @@ export default function VietnamCambodiaItineraryPage() {
       />
       <Header />
       <main>
-        <VietnamCambodiaClient />
+        <VietnamCambodiaClient ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["vietnam-cambodia"]} id="vietnam-cambodia-short" briefingHref="#itinerary-vc-briefing-heading" />} />
         <PageGeoBriefing config={ITINERARY_GEO_CONFIG['vietnam-cambodia']} sectionId="itinerary-vc-briefing" />
       </main>
     </>

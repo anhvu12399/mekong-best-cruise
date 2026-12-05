@@ -33,20 +33,17 @@ export function ExploreMekong() {
   }, [])
 
   return (
-    <section className="bg-cream py-16 lg:py-20">
+    <section className="bg-bone py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
         {/* Header */}
-        <div className="text-center mb-14 lg:mb-16">
-          <span className="text-navy/50 text-xs tracking-[0.3em] uppercase font-medium block mb-6">
-            Mekong River Cruise
-          </span>
-          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-navy tracking-[0.1em] sm:tracking-[0.16em] lg:tracking-[0.2em] uppercase mb-8">
-            Explore the Mekong
+        <div className="text-center max-w-2xl mx-auto mb-14 lg:mb-16">
+          <p className="lux-ornament text-[10px] md:text-[11px] tracking-[0.3em] md:tracking-[0.45em] uppercase mb-6">The Route</p>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-ink leading-[1.05]">
+            Explore the <span className="italic text-lacquer">Mekong</span>
           </h2>
-          <div className="w-20 h-0.5 bg-gold mx-auto mb-8" />
-          <p className="max-w-2xl mx-auto text-navy/65 text-base md:text-lg leading-relaxed">
-            Discover the ancient waterways of Southeast Asia, revealed by people who know every bend of the river.
+          <p className="mt-6 text-ink/65 text-base md:text-lg leading-relaxed">
+            Four countries, one waterway — revealed by people who know every bend of the river.
           </p>
         </div>
 

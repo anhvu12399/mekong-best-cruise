@@ -4,6 +4,8 @@ import { MekongDeltaClient } from './page-client'
 import { ITINERARY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
 import { PageGeoBriefing } from '@/components/page-geo-briefing'
 import { buildEntityList, VERIFIED_AUTHORITY_SOURCES } from '@/lib/entity-grounding'
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/itineraries/mekong-delta`
@@ -80,7 +82,8 @@ export default function MekongDeltaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <MekongDeltaClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="itinerary-delta-briefing" />} />
+      <MekongDeltaClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="itinerary-delta-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["mekong-delta"]} id="itinerary-delta-briefing-short" briefingHref="#itinerary-delta-briefing-heading" />} />
     </>
   )
 }

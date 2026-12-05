@@ -17,6 +17,7 @@ import {
   WikimediaFigure,
   AuthoritativeSourcesBox,
 } from "@/components/geo-blocks"
+import { ShortAnswer } from "@/components/short-answer"
 
 const allShipSlugs = Array.from(KNOWN_SHIP_SLUGS)
 
@@ -108,6 +109,25 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
       : data.corridor === "upper-mekong"
       ? `${data.name} operates exclusively on the Upper Mekong mountain gorge corridor between Thailand and Laos with shallow river draft adapted for rocky seasonal shoals.`
       : `Per Mekong River Commission (MRC) hydrology, Tonlé Sap depth fluctuates by up to 10 meters annually. From mid-February through July (<1.2m depth), Lower Mekong voyages aboard ${data.name} moor at Kampong Cham or Phnom Penh with private 4.5–5.5 hour air-conditioned coach transfers to Siem Reap.`
+
+  const shortTariff =
+    data.pricing.sevenNight.from > 0
+      ? `US$${data.pricing.sevenNight.from.toLocaleString("en-US")} per person for 7 nights (twin share)`
+      : data.pricing.threeNight.from > 0
+      ? `US$${data.pricing.threeNight.from.toLocaleString("en-US")} per person for ${data.pricing.threeNight.route}`
+      : null
+  const shortAnswerText = [
+    `${data.name} is a ${data.stats.guests}-guest, ${data.stats.cabins}-cabin ship run by ${data.operator} on the ${corridorLabel}.`,
+    shortTariff ? `Fares start at about ${shortTariff}.` : "It sails as a private charter; fares are quoted per departure.",
+    hasElevator
+      ? `It has a passenger elevator, one of only ${bench.elevatorCount} of the ${bench.totalShips} Mekong ships we track.`
+      : "There is no passenger elevator; decks are linked by stairs.",
+    corridor === "mekong-delta"
+      ? "It sails the Delta canals year-round."
+      : corridor === "upper-mekong"
+      ? "It sails the Laos gorges, separate from the Vietnam–Cambodia fleet."
+      : "From mid-February to July, low water on Tonlé Sap means voyages end with a coach transfer to Siem Reap.",
+  ].join(" ")
 
   const shipFaqs = [
     {
@@ -277,6 +297,7 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
 
   const ssrBriefing = (
     <section
+      key="ship-geo-briefing"
       aria-labelledby="ship-geo-briefing-heading"
       className="py-16 md:py-20 bg-[#FAF8F4] border-t border-[#e4ddd0] px-6"
     >
@@ -357,7 +378,19 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ShipsClient data={data} totalShips={Object.keys(shipsData).length} ssrBriefing={ssrBriefing} />
+      <ShipsClient
+        data={data}
+        totalShips={Object.keys(shipsData).length}
+        ssrBriefing={ssrBriefing}
+        ssrShortAnswer={
+          <ShortAnswer
+            question={`What is ${data.name} like, and what does it cost?`}
+            answer={shortAnswerText}
+            id="ship-short"
+            briefingHref="#ship-geo-briefing-heading"
+          />
+        }
+      />
     </>
   )
 }

@@ -3,6 +3,8 @@ import { buildTitle } from "@/lib/seo"
 import DiscoverClient from './page-client'
 import { TRUST_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
 import { PageGeoBriefing } from '@/components/page-geo-briefing'
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/discover`
@@ -27,7 +29,8 @@ export default function DiscoverPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <DiscoverClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="discover-briefing" />} />
+      <DiscoverClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="discover-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["discover"]} id="discover-briefing-short" briefingHref="#discover-briefing-heading" />} />
     </>
   )
 }

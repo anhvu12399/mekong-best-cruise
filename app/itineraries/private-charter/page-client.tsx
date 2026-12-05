@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Bodoni_Moda } from "next/font/google"
@@ -151,7 +152,7 @@ const COMPARISON = [
   { feature: "Who it suits", charter: "Couples, families, close groups", group: "Solo travelers, open itinerary" }
 ]
 
-export function PrivateCharterClient() {
+export function PrivateCharterClient({ ssrShortAnswer }: { ssrShortAnswer?: ReactNode } = {}) {
   const [activeTab, setActiveTab] = useState("Itinerary")
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeDay, setActiveDay] = useState(0)
@@ -232,7 +233,7 @@ export function PrivateCharterClient() {
   return (
     <div className="min-h-screen bg-[#faf8f5]">
       {/* ── HERO ── */}
-      <section className="relative h-[85vh] w-full flex items-end pb-24 justify-center text-center">
+      <section className="relative min-h-[85vh] w-full flex items-end pb-24 justify-center text-center pt-28 md:pt-32">
         <Image 
           src="/images/banner_3.avif" 
           alt="Private Mekong Cruise Charter" 
@@ -254,6 +255,7 @@ export function PrivateCharterClient() {
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── STICKY NAV ── */}
       <nav className={`sticky top-16 lg:top-20 z-40 w-full transition-all duration-300 ${isScrolled ? "bg-[#ede9e2]/95 shadow-lg py-4" : "bg-[#ede9e2]/95 py-6"}`}>

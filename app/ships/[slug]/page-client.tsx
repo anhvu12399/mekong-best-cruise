@@ -10,10 +10,12 @@ export default function ShipsClient({
   data,
   totalShips = 52,
   ssrBriefing,
+  ssrShortAnswer,
 }: {
   data: ShipData
   totalShips?: number
   ssrBriefing?: ReactNode
+  ssrShortAnswer?: ReactNode
 }) {
   const [activeSection, setActiveSection] = useState("overview")
 
@@ -217,6 +219,7 @@ export default function ShipsClient({
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── STICKY SUB-NAV ── */}
       <div className="sticky top-16 lg:top-20 z-30 w-full bg-[#2a2a2a] border-b border-white/10 shadow-md">

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef } from "react"
+import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Bodoni_Moda } from "next/font/google"
@@ -34,7 +35,7 @@ const MONTHS_DATA = [
     name: "January",
     temp: "22°C - 30°C",
     season: "Cool & Dry Season",
-    image: "/images/floating_market_dawn.png",
+    image: "/images/floating_market_dawn.avif",
     highlight: "Cai Rang trading peak & clear blue skies",
     description: "January is one of the peak months to travel. Clear blue skies, pleasant temperatures, and low humidity make exploring cities like Phnom Penh and the rural temples of Siem Reap incredibly comfortable. Canals flow smoothly and the morning markets are vibrant.",
     recommendedItinerary: {
@@ -46,7 +47,7 @@ const MONTHS_DATA = [
     name: "February",
     temp: "24°C - 32°C",
     season: "Cool & Dry Season",
-    image: "/images/hoi_an_lanterns.png",
+    image: "/images/hoi_an_lanterns.avif",
     highlight: "Tet Holiday festivities & lantern-lit streets",
     description: "February brings festive energy with Lunar New Year celebrations throughout Vietnam. The weather is dry and sunny, perfect for cycling through Ben Tre villages or walking the lantern-lit streets of Hoi An. Cruise conditions are excellent.",
     recommendedItinerary: {
@@ -70,7 +71,7 @@ const MONTHS_DATA = [
     name: "April",
     temp: "28°C - 36°C",
     season: "Cool & Dry Season",
-    image: "/images/luang_prabang_alms.png",
+    image: "/images/luang_prabang_alms.avif",
     highlight: "Lao New Year (Pi Mai) water celebrations",
     description: "April is the warmest month of the year. It hosts the traditional New Year water festivals in Cambodia and Laos, turning Luang Prabang and Siem Reap into joyous, interactive celebrations. A cruise is the perfect way to cool off.",
     recommendedItinerary: {
@@ -106,7 +107,7 @@ const MONTHS_DATA = [
     name: "July",
     temp: "25°C - 32°C",
     season: "Green Season",
-    image: "/images/bentre_waterways.png",
+    image: "/images/bentre_waterways.avif",
     highlight: "High water levels & lush delta canals",
     description: "July sees rising water levels as the Mekong swells. Exploring the side-canals of Ben Tre by private boat is incredible, with the water reaching deep into the palm groves. The afternoon downpours create mist-covered river scenes.",
     recommendedItinerary: {
@@ -142,7 +143,7 @@ const MONTHS_DATA = [
     name: "October",
     temp: "24°C - 30°C",
     season: "High Water Season",
-    image: "/images/halong_junk_cruise.png",
+    image: "/images/halong_junk_cruise.avif",
     highlight: "Cooler breezes & crystal clear waters",
     description: "In October, the rains begin to taper off, leaving behind clean air, full rivers, and lush landscapes. Temperatures cool down, making it an excellent time to combine a Mekong cruise with a northern Halong Bay overnight junk trip.",
     recommendedItinerary: {
@@ -154,7 +155,7 @@ const MONTHS_DATA = [
     name: "November",
     temp: "23°C - 30°C",
     season: "High Water Season",
-    image: "/images/angkor_bayon_face.png",
+    image: "/images/angkor_bayon_face.avif",
     highlight: "Water Festival (Bon Om Touk) in Phnom Penh",
     description: "November is the ideal crossover month, combining high water levels with cool, dry weather. Phnom Penh hosts the spectacular Water Festival boat races. The temples of Angkor are framed by water-filled moats reflecting the ancient towers.",
     recommendedItinerary: {
@@ -166,7 +167,7 @@ const MONTHS_DATA = [
     name: "December",
     temp: "22°C - 29°C",
     season: "Cool & Dry Season",
-    image: "/images/hue_perfume_river.png",
+    image: "/images/hue_perfume_river.avif",
     highlight: "Perfect winter escape & cool river breezes",
     description: "December offers the best weather of the year with mild temperatures and low humidity. River breezes are cool, the skies are bright blue, and local cities are alive with winter travelers. This is the ultimate peak season cruise month.",
     recommendedItinerary: {
@@ -182,14 +183,14 @@ const ITINERARIES = [
     title: "15-Day Rivers of Indochina",
     route: "Hanoi — Halong Bay — Hue — Hoi An — Saigon — Phnom Penh — Siem Reap — Luang Prabang",
     desc: "A magnificent 15-day cross-border pilgrimage connecting the Red River, the Perfume River, the Thu Bon, and the Mekong.",
-    image: "/images/indochina_rivers_hero.png",
+    image: "/images/indochina_rivers_hero.avif",
   },
   {
     slug: "full-mekong-story",
     title: "10-Day The Full Mekong Story",
     route: "Saigon — Mekong Delta — Luang Prabang — Golden Triangle",
     desc: "Trace the Mekong from the flat green delta of Vietnam to the mountainous gorges of Laos and the Golden Triangle.",
-    image: "/images/full_mekong_hero.png",
+    image: "/images/full_mekong_hero.avif",
   },
   {
     slug: "vietnam-cambodia",
@@ -235,7 +236,7 @@ const ITINERARIES = [
   }
 ]
 
-export function BestTimeToTravelClient() {
+export function BestTimeToTravelClient({ ssrShortAnswer }: { ssrShortAnswer?: ReactNode } = {}) {
   const [selectedSeason, setSelectedSeason] = useState<string | null>(null)
   const monthsRef = useRef<HTMLDivElement>(null)
 
@@ -253,7 +254,7 @@ export function BestTimeToTravelClient() {
   return (
     <div className="bg-[#faf8f5] min-h-screen">
       {/* ── HERO BANNER ── */}
-      <section className="relative h-[65vh] w-full flex items-end pb-20 justify-center text-center">
+      <section className="relative min-h-[65vh] w-full flex items-end pb-20 justify-center text-center pt-28 md:pt-32">
         <Image 
           src="/images/enhanced_hero_1_sharp_optimized.avif" 
           alt="Mekong Seasonal Sunset" 
@@ -275,6 +276,7 @@ export function BestTimeToTravelClient() {
           </p>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── SEASONS OVERVIEW ── */}
       <section className="py-20 max-w-7xl mx-auto px-6 lg:px-8">

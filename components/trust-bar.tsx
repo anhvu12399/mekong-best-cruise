@@ -1,82 +1,71 @@
-"use client"
+import { Star, ShieldCheck, Anchor, Landmark } from "lucide-react"
 
-import Link from "next/link"
-import { Star, ShieldCheck, Anchor } from "lucide-react"
+const TRIPADVISOR_URL =
+  "https://www.tripadvisor.com/Attraction_Review-g293925-d12051706-Reviews-Mekong_River_Cruise-Ho_Chi_Minh_City.html"
 
-const TRUST_ITEMS = [
-  {
-    icon: Star,
-    label: "4.9 / 5",
-    sub: "Tripadvisor Rating",
-    href: "https://www.tripadvisor.com/Attraction_Review-g293925-d12051706-Reviews-Mekong_River_Cruise-Ho_Chi_Minh_City.html",
-    external: true,
-  },
-  {
-    icon: ShieldCheck,
-    label: "Best Price Guarantee",
-    sub: "No booking fees, ever",
-    href: null,
-    external: false,
-  },
-  {
-    icon: Anchor,
-    label: "Local Mekong Specialists",
-    sub: "10+ years on the river",
-    href: null,
-    external: false,
-  },
-]
+/**
+ * Every claim here is checkable: the Tripadvisor score links to the listing,
+ * the licence number matches the TravelAgency JSON-LD in app/layout.tsx, and
+ * the fleet count is computed from lib/mekong-catalog.ts.
+ */
+export function TrustBar({ totalShips }: { totalShips: number }) {
+  const items = [
+    {
+      icon: Star,
+      label: "4.9 / 5 on Tripadvisor",
+      sub: "Verified guest reviews",
+      href: TRIPADVISOR_URL,
+    },
+    {
+      icon: Landmark,
+      label: "Licensed tour operator",
+      sub: "VNAT 79-0743/2017",
+      href: "/about-us",
+    },
+    {
+      icon: Anchor,
+      label: `${totalShips} Mekong ships audited`,
+      sub: "Cabins, decks & tariffs checked",
+      href: "/cruises",
+    },
+    {
+      icon: ShieldCheck,
+      label: "Best price guarantee",
+      sub: "No booking fees",
+      href: "/booking-terms",
+    },
+  ]
 
-export function TrustBar() {
   return (
-    <section className="relative bg-[#0e2b3d] border-b border-[#c9a962]/20 overflow-hidden">
-      {/* Subtle decorative line */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c9a962]/60 to-transparent" />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#c9a962]/15">
-          {TRUST_ITEMS.map((item, i) => {
-            const Icon = item.icon
-            const inner = (
-              <div className="group flex items-center gap-5 py-5 sm:px-8 lg:px-12 hover:bg-white/[0.03] transition-colors duration-300 w-full">
-                {/* Icon badge */}
-                <div className="shrink-0 w-10 h-10 rounded-full bg-[#c9a962]/15 border border-[#c9a962]/30 flex items-center justify-center group-hover:bg-[#c9a962]/25 transition-colors duration-300">
-                  <Icon size={18} className="text-[#c9a962]" strokeWidth={1.5} />
-                </div>
-                {/* Text */}
-                <div>
-                  <p className="text-white font-semibold text-[13px] sm:text-[14px] tracking-wide leading-tight">
-                    {item.label}
-                  </p>
-                  <p className="text-white/45 text-[11px] tracking-widest uppercase mt-0.5">
-                    {item.sub}
-                  </p>
-                </div>
-              </div>
-            )
-
-            if (item.href && item.external) {
-              return (
-                <a
-                  key={i}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block cursor-pointer"
-                >
-                  {inner}
-                </a>
-              )
-            }
-
-            return <div key={i}>{inner}</div>
-          })}
-        </div>
-      </div>
-
-      {/* Bottom subtle glow */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c9a962]/20 to-transparent" />
+    <section aria-label="Credentials" className="relative bg-ink border-y border-gold/15">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+      <ul className="mx-auto max-w-7xl px-6 lg:px-12 grid grid-cols-2 lg:grid-cols-4">
+        {items.map(({ icon: Icon, label, sub, href }, i) => {
+          const external = href.startsWith("http")
+          return (
+            <li
+              key={label}
+              className={`border-gold/10 ${i % 2 === 1 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${
+                i === 2 ? "lg:border-l" : ""
+              }`}
+            >
+              <a
+                href={href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="group flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4 py-5 sm:py-6 px-2 sm:px-6 lg:justify-center hover:bg-ivory/[0.03] transition-colors duration-500"
+              >
+                <span className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 rotate-45 border border-gold/35 flex items-center justify-center group-hover:bg-gold/15 transition-colors duration-500">
+                  <Icon size={16} strokeWidth={1.5} className="-rotate-45 text-gold" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-ivory text-[12px] sm:text-[13px] font-medium leading-tight">{label}</span>
+                  <span className="block text-ivory/50 text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.25em] uppercase mt-1">{sub}</span>
+                </span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }
-

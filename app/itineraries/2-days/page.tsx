@@ -2,6 +2,8 @@ import { Metadata } from "next"
 import { TwoDaysClient } from "./page-client"
 import { ITINERARY_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo"
 import { PageGeoBriefing } from "@/components/page-geo-briefing"
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 export const metadata: Metadata = {
   title: "2-Day Mekong River Pulse Cruise",
@@ -27,7 +29,8 @@ export default function TwoDaysPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <TwoDaysClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="itinerary-2days-briefing" />} />
+      <TwoDaysClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="itinerary-2days-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["2-days"]} id="itinerary-2days-briefing-short" briefingHref="#itinerary-2days-briefing-heading" />} />
     </>
   )
 }

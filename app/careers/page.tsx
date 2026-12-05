@@ -39,7 +39,7 @@ export default function CareersPage() {
         <div className="max-w-2xl mx-auto px-6">
           <h2 className="font-serif text-2xl mb-4">Interested?</h2>
           <p className="text-[#666] text-[15px] font-light mb-8">Send your CV to:</p>
-          <a href="mailto:careers@mekongrivercruise.com" className="inline-block bg-[#0f1a2b] text-white px-10 py-4 text-[11px] tracking-[0.2em] uppercase font-bold hover:bg-[#1a2a40] transition-colors">
+          <a href="mailto:careers@mekongrivercruise.com" className="inline-block max-w-full text-center bg-[#0f1a2b] text-white px-6 sm:px-10 py-4 text-[11px] tracking-[0.15em] sm:tracking-[0.2em] uppercase font-bold break-words hover:bg-[#1a2a40] transition-colors">
             careers@mekongrivercruise.com
           </a>
         </div>

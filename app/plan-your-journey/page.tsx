@@ -4,6 +4,8 @@ import { SITE_URL, VERIFIED_SHIPS } from "@/lib/mekong-catalog"
 import { buildTitle } from "@/lib/seo"
 import { TRUST_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo"
 import { PageGeoBriefing } from "@/components/page-geo-briefing"
+import { ShortAnswer } from "@/components/short-answer"
+import { SHORT_ANSWERS } from "@/lib/short-answers"
 
 export const metadata: Metadata = {
   title: buildTitle("Plan Your Mekong River Cruise — Free Verified Quote"),
@@ -61,6 +63,7 @@ export default function PlanYourJourneyPage() {
       <PlanYourJourneyClient
         shipOptions={shipOptions}
         ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="plan-journey-briefing" />}
+        ssrShortAnswer={<ShortAnswer {...SHORT_ANSWERS["plan-your-journey"]} id="plan-journey-briefing-short" briefingHref="#plan-journey-briefing-heading" />}
       />
     </>
   )

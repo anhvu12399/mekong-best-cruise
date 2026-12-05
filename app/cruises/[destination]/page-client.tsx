@@ -15,6 +15,7 @@ type Props = {
   description: string
   label: string // e.g. "Vietnam"
   ssrBriefing?: ReactNode
+  ssrShortAnswer?: ReactNode
 }
 
 // ── SHIP CARD ─────────────────────────────────────────────────────────────────
@@ -147,7 +148,7 @@ function ShipCard({ ship, index }: { ship: Ship; index: number }) {
 
 // ── MAIN ───────────────────────────────────────────────────────────────────────
 
-export default function ShipsClient({ destination, ships, heroImage, description, label, ssrBriefing }: Props) {
+export default function ShipsClient({ destination, ships, heroImage, description, label, ssrBriefing, ssrShortAnswer }: Props) {
   const [page, setPage] = useState(0)
   const totalPages = Math.ceil(ships.length / SHIPS_PER_PAGE)
   const paginated = ships.slice(page * SHIPS_PER_PAGE, (page + 1) * SHIPS_PER_PAGE)
@@ -165,7 +166,7 @@ export default function ShipsClient({ destination, ships, heroImage, description
     <main className="min-h-screen bg-[#faf9f6] -mt-20">
 
       {/* ── HERO ── */}
-      <section className="relative h-[70vh] flex items-end overflow-hidden">
+      <section className="relative min-h-[70vh] flex items-end overflow-hidden pt-40 md:pt-44">
         <div className="absolute inset-0">
           <Image src={heroImage} alt={`${label} Mekong Cruise`} fill className="object-cover" priority fetchPriority="high" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent" />
@@ -202,6 +203,7 @@ export default function ShipsClient({ destination, ships, heroImage, description
           </div>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── COUNTER BAR ── */}
       <div className="bg-navy border-b border-white/10">

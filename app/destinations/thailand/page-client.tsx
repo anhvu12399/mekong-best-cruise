@@ -32,7 +32,7 @@ const experiences = [
     label: "The Golden Triangle",
     title: "Where Three Countries Meet",
     body: "The boat anchors in the channel and the current does nothing — it simply holds you there, at the point where Thailand ends and Laos begins to the north and Myanmar to the west. Three countries. Three flags visible simultaneously. A Lao casino boat moored on the opposite bank. The Mekong, not particularly wide here, running brown and purposeful. Your guide points to the exact spot of the confluence and says nothing, because there's nothing to add. You sit on the deck with a cold Chang and look at the geography of a continent converging in one place. It's quieter than you expected.",
-    image: "/images/golden_triangle_view.png",
+    image: "/images/golden_triangle_view.avif",
     tag: "Golden Triangle, Chiang Rai",
   },
   {
@@ -69,7 +69,7 @@ const itineraries = [
     duration: "10 Days / 9 Nights",
     route: "Ho Chi Minh City — Golden Triangle",
     desc: "A grand 10-day private journey tracing the Mekong from the flat green delta of Vietnam to the mountainous borderlands of Laos and the Golden Triangle.",
-    image: "/images/full_mekong_hero.png",
+    image: "/images/full_mekong_hero.avif",
     highlights: ["Mekong Delta backwaters", "Luang Prabang alms dawn", "Golden Triangle confluence"],
   },
   {
@@ -79,7 +79,7 @@ const itineraries = [
     duration: "15 Days / 14 Nights",
     route: "Hanoi — Saigon — Phnom Penh — Siem Reap — Luang Prabang",
     desc: "A magnificent 15-day grand cross-border private pilgrimage tracing the Red River, the Perfume River, the Thu Bon, and the Mekong through Vietnam, Cambodia, and Laos.",
-    image: "/images/indochina_rivers_hero.png",
+    image: "/images/indochina_rivers_hero.avif",
     highlights: ["Halong Bay overnight junk", "Angkor Wat 2-day pass", "Mekong cross-border speedboat"],
   },
   {
@@ -174,7 +174,7 @@ const featuredShips = [
   },
 ]
 
-export default function ThailandClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
+export default function ThailandClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode } = {}) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
 
   return (
@@ -184,7 +184,7 @@ export default function ThailandClient({ ssrBriefing }: { ssrBriefing?: ReactNod
       <section className="relative w-full h-screen overflow-hidden">
         <Image
           src="/images/dest_thailand_hero.avif"
-          alt="Mekong River market, Thailand"
+          alt="The Mekong at Chiang Khong, Thailand"
           fill
           priority
           className="object-cover"
@@ -193,7 +193,7 @@ export default function ThailandClient({ ssrBriefing }: { ssrBriefing?: ReactNod
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/25 to-black/80" />
 
         {/* Issue line */}
-        <div className="absolute top-0 left-0 right-0 z-10 flex justify-between items-center px-8 lg:px-16 py-8 border-b border-white/10">
+        <div className="absolute top-16 lg:top-20 left-0 right-0 z-10 flex justify-between items-center gap-4 px-6 lg:px-16 py-4 lg:py-6 border-b border-white/10">
           <span className="text-white/60 text-[10px] tracking-[0.3em] uppercase font-bold">Destinations</span>
           <span className="text-white/60 text-[10px] tracking-[0.3em] uppercase font-bold">Issue No. 05 · Thailand</span>
         </div>
@@ -217,6 +217,7 @@ export default function ThailandClient({ ssrBriefing }: { ssrBriefing?: ReactNod
           </div>
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── OPENING DISPATCH ── */}
       <section className="max-w-3xl mx-auto px-6 lg:px-8 py-24 md:py-32">

@@ -80,7 +80,7 @@ const PHILOSOPHY_PANELS = [
   },
 ]
 
-export function SpecialistsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
+export function SpecialistsClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: ReactNode; ssrShortAnswer?: ReactNode } = {}) {
   const [activeSpecialist, setActiveSpecialist] = useState(SPECIALISTS[0])
   const [galleryIdx, setGalleryIdx] = useState(0)
 
@@ -121,6 +121,7 @@ export function SpecialistsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } =
           <div className="w-px h-10 bg-gradient-to-b from-white/0 to-white/50 animate-pulse" />
         </div>
       </section>
+      {ssrShortAnswer}
 
       {/* ── INTRO ── */}
       <section className="py-16 bg-white border-b border-[#e0d9ce]">

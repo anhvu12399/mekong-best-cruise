@@ -275,11 +275,12 @@ export function AuthoritativeSourcesBox({
   entityKeys?: string[]
   title?: string
 }) {
+  // De-duplicate by id (pages sometimes pass the same source in sourceIds and extraSources)
   const sources = [
     ...sourceIds.map((id) => VERIFIED_AUTHORITY_SOURCES[id]).filter(Boolean),
     ...extraSources,
-  ]
-  const entities = entityKeys.map((k) => WIKI_ENTITIES[k]).filter(Boolean)
+  ].filter((src, i, all) => all.findIndex((o) => o.id === src.id) === i)
+  const entities = [...new Set(entityKeys)].map((k) => WIKI_ENTITIES[k]).filter(Boolean)
 
   return (
     <aside

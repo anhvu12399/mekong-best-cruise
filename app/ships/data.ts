@@ -5210,8 +5210,7 @@ export const shipsData: Record<string, ShipData> = {
       "/images/riviera_alba_bistro.jpg",
       "/images/riviera_alba_vista_suite.jpg",
       "/images/riviera_alba_upper_vista.jpg",
-      "/images/riviera_alba_prestige_lounge.jpg",
-      "/images/riviera_alba_evening.jpg"
+      "/images/riviera_alba_prestige_lounge.jpg"
     ],
   },
 

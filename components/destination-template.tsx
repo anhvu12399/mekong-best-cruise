@@ -46,7 +46,7 @@ export function DestinationTemplate(props: DestinationProps) {
   return (
     <main className="min-h-screen bg-[#fbfaf8]">
       {/* 1. HERO IMAGE LỚN */}
-      <section className="relative h-[80vh] flex flex-col justify-end pb-24 overflow-hidden">
+      <section className="relative min-h-[80vh] flex flex-col justify-end pb-24 overflow-hidden pt-28 md:pt-32">
         <Image
           src={props.heroImage}
           alt={props.name}
