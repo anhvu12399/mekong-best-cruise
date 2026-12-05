@@ -42,12 +42,12 @@ export function HomeOverture({ totalShips }: { totalShips: number }) {
           {/* Named curator — E-E-A-T */}
           <div className="mt-10 flex items-center gap-4">
             <div className="relative w-14 h-14 rounded-full overflow-hidden ring-1 ring-gold/60 ring-offset-4 ring-offset-ivory">
-              <Image src="/images/specialist_emily.png" alt="Emily Nguyen, Lead Mekong Delta Specialist" fill sizes="56px" className="object-cover" />
+              <Image src="/images/staff_emily.avif" alt="Emily, Indochina Specialist at My Way Travel" fill sizes="56px" className="object-cover object-top" />
             </div>
             <div>
-              <p className="font-serif italic text-xl text-ink">Emily Nguyen</p>
+              <p className="font-serif italic text-xl text-ink">Emily</p>
               <p className="text-[11px] tracking-[0.2em] uppercase text-ink/55">
-                Lead Mekong Delta Specialist · 11 years on the river
+                Indochina Specialist · 10+ years
               </p>
             </div>
           </div>

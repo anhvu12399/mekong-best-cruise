@@ -64,7 +64,7 @@ const jsonLd = {
         VERIFIED_AUTHORITY_SOURCES.mrcGeography.href,
         VERIFIED_AUTHORITY_SOURCES.unescoAngkor.href,
       ],
-      author: { "@type": "Person", name: "Mai Sophea", url: `${BASE_URL}/our-specialists` },
+      author: { "@type": "Person", name: "John Hoang", url: `${BASE_URL}/our-specialists` },
       publisher: { "@id": `${BASE_URL}/#organization` },
       datePublished: "2026-11-15",
       dateModified: "2026-12-05",

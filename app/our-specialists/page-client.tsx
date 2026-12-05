@@ -3,79 +3,79 @@
 import { useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, MapPin, Star, ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowRight, MapPin, ChevronLeft, ChevronRight } from "lucide-react"
 
 const SPECIALISTS = [
   {
     id: "emily",
-    name: "Emily Nguyen",
-    role: "Mekong Delta Specialist",
-    location: "Can Tho, Vietnam",
-    years: 11,
-    img: "/images/specialist_emily.png",
-    highlight: "Born on the delta, returned to share it.",
-    bio: "Emily grew up in Ben Tre, where the river was her backyard. After studying tourism in Ho Chi Minh City, she spent three years working on local fishing boats before joining our team. She knows which canal to take at 6am, which garden café serves the best ca phe sua da, and which family will invite you to lunch like you've known each other for years.",
-    quote: "The Mekong isn't a destination — it's a rhythm. Once you feel it, you don't want to leave.",
-    tags: ["Mekong Delta", "Vietnam", "Cultural Immersion", "Food & Markets"],
+    name: "Emily",
+    role: "Indochina Specialist",
+    location: "Vietnam",
+    years: 10 as number | undefined,
+    img: "/images/staff_emily.avif",
+    highlight: "Ten years of private journeys across Indochina.",
+    bio: "Emily has spent more than ten years planning private journeys across Vietnam, Cambodia and Laos for My Way Travel, the parent company of Mekong River Cruise. She matches each guest to the right ship, cabin, season and direction of travel on the Mekong.",
+    quote: "Travel is about genuine human connection — sharing tea with an artisan in Hoi An or taking an early morning private boat along the Mekong.",
+    tags: ["Vietnam", "Cambodia", "Laos", "Mekong Delta"],
   },
   {
     id: "tom",
-    name: "Tom Harley",
-    role: "Cambodia & Angkor Specialist",
-    location: "Siem Reap, Cambodia",
-    years: 9,
-    img: "/images/specialist_tom.avif",
-    highlight: "Lived in Siem Reap for 9 years. Never stopped discovering.",
-    bio: "Tom arrived in Cambodia 'for six months' and never left. A former archaeologist, he has spent hundreds of hours inside the Angkor complex, understanding every gallery, every bas-relief, and the stories they tell. He designs temple experiences for guests who want more than a photo at sunrise — he wants you to feel the weight of 900 years of civilization.",
-    quote: "I've walked every corridor of Angkor. I still find something new. That's what I want to share.",
-    tags: ["Cambodia", "Angkor", "Heritage", "River Expeditions"],
+    name: "Pannha",
+    role: "Cambodia Tour Leader",
+    location: "Cambodia",
+    years: 11 as number | undefined,
+    img: "/images/staff_pannha.avif",
+    highlight: "Cambodia is home. Angkor is the backyard.",
+    bio: "Pannha leads private journeys across Cambodia, home for life, from sunrise at Angkor Wat to the floating villages of the Tonlé Sap, and plans the Cambodian shore days on our Lower Mekong cruises.",
+    quote: "I can't wait to share the beauty, history and warm spirit of the country I proudly call home — from sunrise over Angkor Wat to the floating villages of the Tonlé Sap.",
+    tags: ["Cambodia", "Angkor", "Tonlé Sap", "Phnom Penh"],
   },
   {
     id: "mai",
-    name: "Mai Sophea",
-    role: "Floating Market & Tonle Sap Specialist",
-    location: "Phnom Penh, Cambodia",
-    years: 7,
-    img: "/images/specialist_mai.avif",
-    highlight: "She grew up trading at dawn — now she shows you how.",
-    bio: "Mai was raised on the Tonle Sap Lake, where floating villages aren't tourist attractions — they're simply home. She brings guests into the rhythms of market life before the tour buses arrive, negotiating for fresh dragonfruit and rambutan while sharing stories about the lake's seasonal floods that define life here.",
-    quote: "Everyone photographs the market from a distance. I take you inside it.",
-    tags: ["Cambodia", "Floating Markets", "Tonle Sap", "Local Life"],
+    name: "John Hoang",
+    role: "Director of Global Operations",
+    location: "Vietnam & New York",
+    years: 15 as number | undefined,
+    img: "/images/staff_john_hoang.avif",
+    highlight: "From tour guide to running operations on two continents.",
+    bio: "John Hoang, MBA (UEH), has more than 15 years in travel and hospitality. A former professional tour guide across Vietnam and Southeast Asia, John now runs My Way Travel's operations between New York and Vietnam.",
+    quote: "Every itinerary should be as unique as the traveller.",
+    tags: ["Operations", "Vietnam", "Southeast Asia", "Guest Support"],
   },
   {
     id: "sokha",
-    name: "Sokha Deth",
-    role: "Khmer History & Temple Specialist",
-    location: "Siem Reap, Cambodia",
-    years: 15,
-    img: "/images/specialist_sokha.avif",
-    highlight: "15 years guiding at Angkor. A walking encyclopedia.",
-    bio: "Sokha has dedicated his life to the ancient Khmer empire. A certified guide for 15 years, he has guided UNESCO researchers and royal guests alike through the temple complex. He speaks Khmer, English, French, and some Japanese — and he reads the old Sanskrit inscriptions on the walls like newspaper headlines.",
-    quote: "These stones were carved by hands like ours. When I read them, I feel the builders speak.",
-    tags: ["Khmer History", "Temple Complexes", "Multi-lingual", "Heritage"],
+    name: "Mayasone Sitthai",
+    role: "Tour Guide, Luang Prabang",
+    location: "Luang Prabang, Laos",
+    years: undefined as number | undefined,
+    img: "/images/staff_mayasone.avif",
+    highlight: "Sharing the temples, rituals and rivers of Laos.",
+    bio: "Mayasone guides travellers through Laos: the Buddhist temples and morning alms round of Luang Prabang, quiet Mekong riverways and the sacred waterfalls in the hills around the city.",
+    quote: "Living my dream by sharing the beauty, culture and adventure of Laos.",
+    tags: ["Laos", "Luang Prabang", "Upper Mekong", "Buddhist Culture"],
   },
 ]
 
 const PHILOSOPHY_PANELS = [
   {
     title: "Our travels shape yours.",
-    quote: "It starts with a conversation to understand what you want. I've lived along this river for over a decade, so when you ask 'What should we do?' — I already have ideas that are uniquely suited to you.",
-    attr: "— Emily, Mekong Delta Specialist",
-    img: "/images/specialist_emily.png",
+    quote: "Travel is about genuine human connection — sharing tea with an artisan in Hoi An or taking an early morning private boat along the Mekong.",
+    attr: "— Emily, Indochina Specialist",
+    img: "/images/staff_emily.avif",
     imgLeft: false,
   },
   {
     title: "The passion that drives us.",
-    quote: "I've walked every inch of Angkor. And I pass that passion into every trip I design. When guests tell me they can't wait to go back, I feel it because I know I've managed to share my love for this land.",
-    attr: "— Tom, Cambodia & Angkor Specialist",
-    img: "/images/specialist_tom.avif",
+    quote: "I can't wait to share the beauty, history and warm spirit of the country I proudly call home — from sunrise over Angkor Wat to the floating villages of the Tonlé Sap.",
+    attr: "— Pannha, Cambodia Tour Leader",
+    img: "/images/staff_pannha.avif",
     imgLeft: true,
   },
   {
     title: "Meticulously crafted, for you.",
-    quote: "I plan every aspect of your trip thoughtfully. Not only do I pick the right routes and the right moments — I take care of all the little details, like the best table at sunset and which market stall to visit first, to make your entire trip effortless.",
-    attr: "— Mai, Floating Market Specialist",
-    img: "/images/specialist_mai.avif",
+    quote: "Every itinerary should be as unique as the traveller.",
+    attr: "— John Hoang, Director of Global Operations",
+    img: "/images/staff_john_hoang.avif",
     imgLeft: false,
   },
 ]
@@ -85,10 +85,10 @@ export function SpecialistsClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing
   const [galleryIdx, setGalleryIdx] = useState(0)
 
   const galleryImages = [
-    { src: "/images/specialist_emily.png", caption: "Emily on the Mekong canals, Ben Tre" },
-    { src: "/images/specialist_tom.avif", caption: "Tom at Angkor Wat, dawn reconnaissance" },
-    { src: "/images/specialist_mai.avif", caption: "Mai at the Tonle Sap floating market" },
-    { src: "/images/specialist_sokha.avif", caption: "Sokha at Preah Khan Temple, Siem Reap" },
+    { src: "/images/staff_emily.avif", caption: "Emily, Indochina Specialist" },
+    { src: "/images/staff_pannha.avif", caption: "Pannha, Cambodia Tour Leader" },
+    { src: "/images/staff_john_hoang.avif", caption: "John Hoang, Director of Global Operations" },
+    { src: "/images/staff_mayasone.avif", caption: "Mayasone Sitthai, tour guide in Luang Prabang" },
   ]
 
   return (
@@ -197,7 +197,7 @@ export function SpecialistsClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing
             <div className="lg:col-span-3 pt-2">
               <p className="text-[#8B4A2A] text-[10px] tracking-[0.3em] uppercase font-bold mb-2">{activeSpecialist.role}</p>
               <h3 className="font-serif text-4xl md:text-5xl text-navy mb-2">{activeSpecialist.name}</h3>
-              <p className="text-navy/40 text-sm mb-8">{activeSpecialist.years} years on the Mekong</p>
+              <p className="text-navy/40 text-sm mb-8">{activeSpecialist.years ? `${activeSpecialist.years}+ years in travel` : activeSpecialist.location}</p>
 
               <p className="font-serif text-xl text-navy italic leading-relaxed mb-6 pl-5 border-l-2 border-[#c9a962]">
                 &ldquo;{activeSpecialist.quote}&rdquo;
@@ -231,7 +231,7 @@ export function SpecialistsClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing
                   <Image src={s.img} alt={s.name} fill className="object-cover object-top" />
                 </div>
                 <p className="font-serif text-navy text-lg text-center">{s.name.split(" ")[0]}</p>
-                <p className="text-[10px] tracking-wider uppercase text-navy/50 text-center mt-1">{s.role.split(" ")[0]} Specialist</p>
+                <p className="text-[10px] tracking-wider uppercase text-navy/50 text-center mt-1">{s.role}</p>
               </button>
             ))}
           </div>
@@ -288,29 +288,6 @@ export function SpecialistsClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing
                 <ChevronRight size={18} />
               </button>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── REVIEWS ── */}
-      <section className="py-20 bg-white border-t border-[#e0d9ce]">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <p className="text-[#8B4A2A] text-[11px] tracking-[0.3em] uppercase font-bold mb-4">What Guests Say</p>
-          <h2 className="font-serif text-4xl text-navy mb-12">Words about our specialists.</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { text: "Emily showed us canals we never would have found on Google. We felt like we were discovering the Mekong for the first time.", author: "James & Claire, Australia" },
-              { text: "Tom spent three hours explaining Angkor to us. By the end, we understood it. Not just photographed it — understood it.", author: "Helena, Germany" },
-              { text: "Mai had us at the floating market before sunrise. The colours, the noise, the smells — it was the most alive I've felt on any trip.", author: "Michael T., United States" },
-            ].map((r, i) => (
-              <div key={i} className="bg-[#f7f4ef] border border-[#e0d9ce] p-8">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, j) => <Star key={j} className="w-3 h-3 fill-[#c9a962] text-[#c9a962]" />)}
-                </div>
-                <p className="font-serif text-navy text-base italic leading-relaxed mb-5">&ldquo;{r.text}&rdquo;</p>
-                <p className="text-[10px] tracking-widest uppercase text-navy/50 font-bold">{r.author}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>

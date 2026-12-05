@@ -139,13 +139,13 @@ export function AboutUsClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: R
           <div className="grid lg:grid-cols-2 min-h-[600px]">
             {/* Image side */}
             <div className="relative min-h-[400px] lg:min-h-0">
-              <Image src="/images/specialist_emily.png" alt="Our Mekong Specialist" fill className="object-cover" />
+              <Image src="/images/staff_emily.avif" alt="Emily, Indochina Specialist at My Way Travel" fill className="object-cover object-top" />
               {/* Floating quote card */}
               <div className="absolute bottom-8 left-8 right-8 md:right-auto md:max-w-xs bg-[#1a3a4a]/90 backdrop-blur-sm p-6 text-white">
                 <p className="font-serif text-sm italic leading-relaxed mb-4">
-                  &ldquo;What I love most is the moment a client sends me a photo from a canal I recommended — somewhere they never would have found on their own. That&apos;s when I know we got it right.&rdquo;
+                  &ldquo;Travel is about genuine human connection — sharing tea with an artisan in Hoi An or taking an early morning private boat along the Mekong.&rdquo;
                 </p>
-                <p className="text-[10px] tracking-widest uppercase text-[#c9a962] font-bold">— Emily, Mekong Delta Specialist</p>
+                <p className="text-[10px] tracking-widest uppercase text-[#c9a962] font-bold">— Emily, Indochina Specialist</p>
                 <a href="/our-specialists" className="mt-4 text-[10px] tracking-[0.2em] uppercase font-bold border border-white/50 px-4 py-2 hover:bg-white hover:text-navy transition-colors inline-block">
                   Meet Our Team
                 </a>
@@ -186,7 +186,7 @@ export function AboutUsClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: R
       <section id="philosophy" ref={(el) => { sectionRefs.current.philosophy = el }} className="scroll-mt-[120px] lg:scroll-mt-[136px] relative">
         {/* Full-bleed image with overlay */}
         <div className="relative h-[60vh] flex items-end">
-          <Image src="/images/ceo_john.png" alt="John, Founder & CEO" fill className="object-cover object-[center_30%]" />
+          <Image src="/images/staff_john_hoang.avif" alt="John Hoang, Director of Global Operations at My Way Travel" fill className="object-cover object-[center_30%]" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
           <div className="relative z-10 max-w-lg p-10 lg:p-16">
             <p className="text-[#c9a962] text-[10px] tracking-[0.3em] uppercase font-bold mb-4">Our Philosophy</p>
@@ -196,7 +196,7 @@ export function AboutUsClient({ ssrBriefing, ssrShortAnswer }: { ssrBriefing?: R
             <p className="text-white/75 font-serif text-base leading-relaxed">
               &ldquo;Rather than just focus on the highlights, we make sure you get a true taste of your destination. We want to create experiences that give you a deeper perspective.&rdquo;
             </p>
-            <p className="text-[#c9a962] text-[10px] tracking-widest uppercase font-bold mt-4">— John, Founder & CEO</p>
+            <p className="text-[#c9a962] text-[10px] tracking-widest uppercase font-bold mt-4">— The My Way Travel team</p>
           </div>
         </div>
 

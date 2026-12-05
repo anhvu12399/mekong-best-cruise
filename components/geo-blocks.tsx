@@ -195,7 +195,7 @@ export function SpecialistVerdictQuote({
               {s.name}
             </Link>
             <p className="text-xs text-navy/70">
-              {s.role} ({s.years} yrs experience) · {s.location}
+              {s.role}{s.years ? ` (${s.years} yrs experience)` : ""} · {s.location}
             </p>
           </div>
         </div>

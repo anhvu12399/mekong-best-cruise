@@ -88,7 +88,7 @@ const articleJsonLd = {
   ],
   "author": {
     "@type": "Person",
-    "name": "Emily - Mekong Delta Specialist",
+    "name": "Emily",
     "jobTitle": "Lead Cruise Specialist",
     "worksFor": {
       "@type": "TravelAgency",

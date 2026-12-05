@@ -106,7 +106,7 @@ export const SHORT_ANSWERS: Record<string, ShortAnswerEntry> = {
   "our-specialists": {
     question: "Who will plan my Mekong cruise?",
     answer:
-      "One of four specialists who live on the river: Emily Nguyen (Can Tho & Saigon, 11 years), Tom Harley (Siem Reap, 9 years), Mai Sophea (Phnom Penh & Tonlé Sap, 7 years) or Sokha Deth (Khmer historian, 15 years). No call centre.",
+      "The My Way Travel team: Emily (Indochina Specialist, 10+ years), Pannha (Cambodia Tour Leader, 11+ years), John Hoang (Director of Global Operations, 15+ years) and Mayasone Sitthai (guide in Luang Prabang). No call centre.",
   },
   sustainability: {
     question: "How sustainable is a Mekong River cruise?",

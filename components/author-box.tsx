@@ -8,7 +8,7 @@ interface SpecialistProfile {
   name: string
   role: string
   location: string
-  years: number
+  years?: number
   img: string
   bio: string
   focus: string
@@ -16,40 +16,39 @@ interface SpecialistProfile {
 
 const SPECIALISTS: Record<SpecialistId, SpecialistProfile> = {
   emily: {
-    name: "Emily Nguyen",
-    role: "Lead Mekong Delta Specialist",
-    location: "Can Tho & Saigon, Vietnam",
-    years: 11,
-    img: "/images/specialist_emily.png",
-    bio: "Born on the Delta in Ben Tre, Emily studied international tourism in Saigon before spending over a decade navigating Mekong channels, inspecting luxury vessels, and verifying seasonal river conditions.",
-    focus: "Delta Navigation, Vessel Inspections & Floating Markets"
+    name: "Emily",
+    role: "Indochina Specialist",
+    location: "Vietnam",
+    years: 10,
+    img: "/images/staff_emily.avif",
+    bio: "Emily has spent more than ten years planning private journeys across Vietnam, Cambodia and Laos for My Way Travel, the parent company of Mekong River Cruise. She matches each guest to the right ship, cabin, season and direction of travel on the Mekong.",
+    focus: "Vietnam, Cambodia, Laos & the Mekong Delta"
   },
   tom: {
-    name: "Tom Harley",
-    role: "Senior Cambodia & Angkor Specialist",
-    location: "Siem Reap, Cambodia",
-    years: 9,
-    img: "/images/specialist_tom.avif",
-    bio: "Former archaeologist who has lived in Siem Reap for 9 years. Tom designs seamless trans-border itineraries connecting Lower Mekong cruise moorings with private temple explorations.",
-    focus: "Khmer Heritage, Tonle Sap Waterways & Cross-Border Logistics"
+    name: "Pannha",
+    role: "Cambodia Tour Leader",
+    location: "Cambodia",
+    years: 11,
+    img: "/images/staff_pannha.avif",
+    bio: "Pannha leads private journeys across Cambodia, home for life, from sunrise at Angkor Wat to the floating villages of the Tonlé Sap, and plans the Cambodian shore days on our Lower Mekong cruises.",
+    focus: "Angkor, the Tonlé Sap & Cambodian shore days"
   },
   mai: {
-    name: "Mai Sophea",
-    role: "Tonle Sap & Rural Waterways Specialist",
-    location: "Phnom Penh, Cambodia",
-    years: 7,
-    img: "/images/specialist_mai.avif",
-    bio: "Raised along the Tonle Sap Lake, Mai provides rare insider insight into seasonal water movements, floating community culture, and low-water season coach transfers.",
-    focus: "Floating Villages, Seasonal Hydrology & Silk Communities"
+    name: "John Hoang",
+    role: "Director of Global Operations",
+    location: "Vietnam & New York",
+    years: 15,
+    img: "/images/staff_john_hoang.avif",
+    bio: "John Hoang, MBA (UEH), has more than 15 years in travel and hospitality. A former professional tour guide across Vietnam and Southeast Asia, John now runs My Way Travel's operations between New York and Vietnam.",
+    focus: "Operations, cross-border logistics & guest support"
   },
   sokha: {
-    name: "Sokha Deth",
-    role: "Khmer History & Cultural Specialist",
-    location: "Siem Reap, Cambodia",
-    years: 15,
-    img: "/images/specialist_sokha.avif",
-    bio: "A certified guide for 15 years, Sokha has guided UNESCO delegations and royal guests through Cambodia's temple complexes, bringing deep historic context to our river journeys.",
-    focus: "Sanskrit Epigraphy, Buddhist Monasteries & Royal History"
+    name: "Mayasone Sitthai",
+    role: "Tour Guide, Luang Prabang",
+    location: "Luang Prabang, Laos",
+    img: "/images/staff_mayasone.avif",
+    bio: "Mayasone guides travellers through Laos: the Buddhist temples and morning alms round of Luang Prabang, quiet Mekong riverways and the sacred waterfalls in the hills around the city.",
+    focus: "Luang Prabang, the Upper Mekong & Lao Buddhist life"
   }
 }
 
@@ -75,7 +74,7 @@ export function AuthorByline({
 }) {
   const author = SPECIALISTS[specialistId]
   const displayName = authorName ?? author.name
-  const displayRole = authorRole ?? `${author.role} (${author.years} yrs experience)`
+  const displayRole = authorRole ?? (author.years ? `${author.role} (${author.years} yrs experience)` : author.role)
   const displayDate = publishedDate ?? updatedDate
   const displayRead = readTime ?? readingTime
 
@@ -124,7 +123,7 @@ export function AuthorCard({
 }) {
   const author = SPECIALISTS[specialistId]
   const displayName = name ?? author.name
-  const displayRole = role ?? `${author.role} · ${author.years}+ Years Mekong Expertise`
+  const displayRole = role ?? (author.years ? `${author.role} · ${author.years}+ Years Experience` : author.role)
   const displayBio = bio ?? author.bio
 
   return (

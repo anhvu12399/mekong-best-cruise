@@ -72,8 +72,8 @@ const articleJsonLd = {
   ],
   "author": {
     "@type": "Person",
-    "name": "Emily Nguyen",
-    "jobTitle": "Lead Mekong Delta Specialist",
+    "name": "Emily",
+    "jobTitle": "Indochina Specialist",
     "url": "https://www.mekongrivercruise.com/our-specialists",
     "worksFor": {
       "@type": "TravelAgency",

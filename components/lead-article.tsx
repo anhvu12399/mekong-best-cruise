@@ -39,10 +39,10 @@ export interface LeadArticleData {
 }
 
 const SPECIALIST_SCHEMA_NAME: Record<SpecialistId, string> = {
-  emily: "Emily Nguyen",
-  tom: "Tom Harley",
-  mai: "Mai Sophea",
-  sokha: "Sokha Deth",
+  emily: "Emily",
+  tom: "Pannha",
+  mai: "John Hoang",
+  sokha: "Mayasone Sitthai",
 }
 
 const SPECIALIST_WIKI_ASSET: Record<SpecialistId, string> = {

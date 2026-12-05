@@ -63,7 +63,7 @@ export function ConciergeCta() {
                   <div className="absolute bottom-0 inset-x-0 p-3 md:p-4">
                     <p className="font-serif text-base md:text-lg leading-tight">{s.name}</p>
                     <p className="text-[9px] md:text-[10px] tracking-[0.15em] md:tracking-[0.2em] uppercase text-gold/90 mt-1 truncate">
-                      {s.years} yrs · {s.location.split(/[,&]/)[0].trim()}
+                      {s.years ? `${s.years} yrs · ` : ""}{s.location.split(/[,&]/)[0].trim()}
                     </p>
                   </div>
                 </div>

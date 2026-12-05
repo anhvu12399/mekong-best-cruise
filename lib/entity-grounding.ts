@@ -45,7 +45,7 @@ export interface SpecialistQuoteData {
   name: string
   role: string
   location: string
-  years: number
+  years?: number
   img: string
   quote: string
   workTitle: string
@@ -640,44 +640,43 @@ export const VERIFIED_AUTHORITY_SOURCES: Record<string, AuthoritySource> = {
 export const SPECIALIST_QUOTES: Record<"emily" | "tom" | "mai" | "sokha", SpecialistQuoteData> = {
   emily: {
     id: "emily",
-    name: "Emily Nguyen",
-    role: "Lead Mekong Delta Specialist",
-    location: "Can Tho & Ho Chi Minh City, Vietnam",
-    years: 11,
-    img: "/images/specialist_emily.png",
+    name: "Emily",
+    role: "Indochina Specialist",
+    location: "Vietnam",
+    years: 10,
+    img: "/images/staff_emily.avif",
     quote:
       "Of all 34 Lower Mekong cruise ships, only one vessel — Emerald Harmony — clears bridges into central District 1 Saigon. The remaining 33 transfer guests roughly 2 hours by highway coach to My Tho or Cai Be, so verifying embarkation logistics before paying deposits saves every traveler unpleasant surprises.",
     workTitle: "Mekong River Cruise 52-Vessel Field Audit",
   },
   tom: {
     id: "tom",
-    name: "Tom Harley",
-    role: "Senior Cambodia & Angkor Specialist",
-    location: "Siem Reap, Cambodia",
-    years: 9,
-    img: "/images/specialist_tom.avif",
+    name: "Pannha",
+    role: "Cambodia Tour Leader",
+    location: "Cambodia",
+    years: 11,
+    img: "/images/staff_pannha.avif",
     quote:
       "Selecting Upstream (Saigon to Siem Reap) leaves active seniors measurably fresher for multi-mile stone temple walks across Angkor Wat’s 400 km² UNESCO archaeological park after seven restorative nights on the water.",
     workTitle: "Lower Mekong Corridor Physical Pacing Brief",
   },
   mai: {
     id: "mai",
-    name: "Mai Sophea",
-    role: "Tonlé Sap & Rural Waterways Specialist",
-    location: "Phnom Penh, Cambodia",
-    years: 7,
-    img: "/images/specialist_mai.avif",
+    name: "John Hoang",
+    role: "Director of Global Operations",
+    location: "Vietnam & New York",
+    years: 15,
+    img: "/images/staff_john_hoang.avif",
     quote:
       "Tonlé Sap Lake swings up to 10 meters in vertical depth between monsoon peak and late dry season. Between mid-February and July, every ship with draft over 1.2 meters switches from full-lake crossing to private motorcoach transfers via Kampong Cham.",
     workTitle: "Tonlé Sap Seasonal Hydrology & Navigation Notice",
   },
   sokha: {
     id: "sokha",
-    name: "Sokha Deth",
-    role: "Khmer History & Cultural Specialist",
-    location: "Siem Reap, Cambodia",
-    years: 15,
-    img: "/images/specialist_sokha.avif",
+    name: "Mayasone Sitthai",
+    role: "Tour Guide, Luang Prabang",
+    location: "Luang Prabang, Laos",
+    img: "/images/staff_mayasone.avif",
     quote:
       "Cruises connecting Cambodia and Laos preserve sacred continuities spanning Vat Phou’s 5th-century pre-Angkorian origins to Luang Prabang’s living Buddhist monastery alms traditions — depth only shallow-draft boutique vessels can deliver.",
     workTitle: "UNESCO World Heritage River Corridor Dossier",
