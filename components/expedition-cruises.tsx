@@ -129,11 +129,11 @@ export function ExpeditionCruises() {
 
                 {/* Overlapping Text Card (Left aligned) */}
                 <div className="relative z-10 w-[90%] md:w-[80%] lg:w-[45%] mt-[280px] lg:mt-0 mx-auto lg:mx-0 lg:ml-8 bg-white/95 backdrop-blur-sm p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.1)] border-t-4 border-gold">
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="block text-[#9B7B3B] text-xs tracking-[0.2em] uppercase font-bold">
                       {ship.name}
                     </span>
-                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-navy/5 text-navy/70 rounded font-sans">
+                    <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 bg-navy/5 text-navy/70 rounded font-sans whitespace-nowrap">
                       {ship.operator}
                     </span>
                   </div>

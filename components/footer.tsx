@@ -204,7 +204,7 @@ export function Footer() {
                     placeholder="Your email address"
                     required
                     disabled={status === "loading"}
-                    className="flex-1 h-14 px-4 bg-white border border-navy/20 text-navy placeholder:text-navy/40 focus:outline-none focus:border-gold transition-colors duration-200 disabled:opacity-60"
+                    className="w-full sm:w-auto sm:flex-1 h-14 min-h-14 shrink-0 px-4 bg-white border border-navy/20 text-navy placeholder:text-navy/40 focus:outline-none focus:border-gold transition-colors duration-200 disabled:opacity-60"
                   />
                   <button
                     type="submit"
@@ -343,7 +343,7 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 pt-8 pb-24 md:py-10 md:pr-24">
+        <div className="mx-auto max-w-7xl pl-6 pr-6 lg:pl-8 lg:pr-24 pt-8 pb-24 md:py-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-white/50">
             <div className="space-y-1.5 max-w-3xl">
               <p className="font-medium text-white/80">
