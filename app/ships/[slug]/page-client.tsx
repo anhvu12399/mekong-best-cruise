@@ -1,18 +1,18 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronDown, ChevronLeft, ChevronRight, Check, User, Grid, Link2, Droplets, Wind, Coffee, Lock, Speaker, Scissors, Bed, Bath, ArrowRight, Sparkles, Maximize2, X, Camera } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Wind, Grid, Droplets, Lock, Coffee, Scissors, ArrowRight, Maximize2, X, Camera } from "lucide-react"
 import { ShipData } from "../data"
 
 export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData; totalShips?: number }) {
   const [activeSection, setActiveSection] = useState("overview")
-  const [isScrolled, setIsScrolled] = useState(false)
 
   const isUpperMekong = data.corridor === "upper-mekong"
   const isDelta = data.corridor === "mekong-delta"
-  const cabinPhotos = (data.cabins || []).map((c) => c.image).filter(Boolean)
+  const cabinsList = data.cabins ?? []
+  const cabinPhotos = cabinsList.map((c) => c.image).filter(Boolean)
   const uniquePhotos = Array.from(
     new Set([
       data.suites.image,
@@ -39,12 +39,24 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
 
   const upperDeckCountText =
     data.decks && data.decks.length > 0
-      ? data.decks.length === 2
-        ? "two decks"
-        : data.decks.length === 3
-          ? "three decks"
-          : `${data.decks.length} decks`
+      ? data.decks.length === 1
+        ? "a single main deck"
+        : data.decks.length === 2
+          ? "two decks"
+          : data.decks.length === 3
+            ? "three decks"
+            : `${data.decks.length} decks`
       : "multiple decks"
+
+  const corridorLabel = isDelta
+    ? "Mekong Delta (1–3N)"
+    : isUpperMekong
+      ? "Laos & Upper Mekong"
+      : "Vietnam & Cambodia"
+
+  const defaultBookingNights = isDelta ? 1 : data.slug === "mekong-dawn" ? 3 : 7
+
+  const allLightboxImages = Array.from(new Set([...suiteImages, ...galleryPool])).filter(Boolean)
 
   const amenityItems = (data.suites?.amenities || []).length > 0
     ? [
@@ -84,8 +96,34 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
   const [activeSuiteIdx, setActiveSuiteIdx] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [lightboxImg, setLightboxImg] = useState("")
+  const lightboxRef = useRef<HTMLDialogElement>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
 
   const currentShowcaseImg = suiteImages[activeSuiteIdx] || suiteImages[0]
+
+  const openLightbox = (img: string) => {
+    openerRef.current = document.activeElement as HTMLElement | null
+    setLightboxImg(img)
+    setLightboxOpen(true)
+  }
+
+  useEffect(() => {
+    const dlg = lightboxRef.current
+    if (!dlg) return
+    if (lightboxOpen && !dlg.open) {
+      dlg.showModal()
+    } else if (!lightboxOpen && dlg.open) {
+      dlg.close()
+    }
+  }, [lightboxOpen])
+
+  const stepLightbox = (dir: -1 | 1) => {
+    if (!allLightboxImages.length) return
+    const cur = allLightboxImages.indexOf(lightboxImg)
+    const idx = cur === -1 ? 0 : cur
+    const nextIdx = (idx + dir + allLightboxImages.length) % allLightboxImages.length
+    setLightboxImg(allLightboxImages[nextIdx])
+  }
 
   const getImageCaption = (imgSrc: string, index: number) => {
     const matchedCabin = data.cabins?.find((c) => c.image === imgSrc)
@@ -97,88 +135,97 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
     return `${data.name} — Vessel Photograph ${index + 1}`
   }
 
-  // Handle scroll spy and sticky nav
+  // Handle scroll spy
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY
-      // Sub-nav becomes sticky after scrolling past hero
-      setIsScrolled(scrollY > window.innerHeight - 50)
-
-      const sections = ["overview", "suites", "deck-plan", "cuisine", "gallery"]
+      const sections = ["overview", "suites", "cuisine", "gallery", "deck-plan", "itineraries"]
       for (const section of sections) {
         const el = document.getElementById(section)
-        if (el && scrollY >= el.offsetTop - 200) {
+        if (el && scrollY >= el.offsetTop - 220) {
           setActiveSection(section)
         }
       }
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id)
     if (el) {
-      window.scrollTo({
-        top: el.offsetTop - 50,
-        behavior: "smooth"
-      })
+      el.scrollIntoView({ behavior: "smooth", block: "start" })
     }
   }
 
   const navItems = [
     { id: "overview", label: "Overview" },
     { id: "suites", label: "Suites" },
-    { id: "deck-plan", label: "Deck Plan & Amenities" },
+    { id: "deck-plan", label: "Deck Plan" },
     { id: "cuisine", label: "Cuisine" },
-    { id: "gallery", label: "Gallery" }
+    { id: "gallery", label: "Gallery" },
+    { id: "itineraries", label: "Tariffs" },
   ]
 
   return (
-    <main className="min-h-screen bg-[#f5f5f5] -mt-20">
+    <main className="min-h-screen bg-[#f5f5f5] pt-16 lg:pt-20">
       {/* ── HERO ── */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-[calc(100svh-196px)] lg:h-[calc(100svh-216px)] min-h-[450px] max-h-[720px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src={data.heroImage}
             alt={data.name}
             fill
+            sizes="100vw"
             className="object-cover"
             priority
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/75" />
         </div>
 
-        <div className="relative z-10 text-center px-6 mt-20 flex flex-col items-center">
-          <span className="font-script text-white text-3xl md:text-5xl mb-4 opacity-90 block" style={{ fontFamily: 'var(--font-playfair), serif', fontStyle: 'italic' }}>
+        <div className="relative z-10 text-center px-5 sm:px-8 flex flex-col items-center max-w-5xl mx-auto">
+          <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6">
+            <ol className="inline-flex flex-wrap items-center justify-center gap-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/85 bg-black/35 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/15">
+              <li><Link href="/" className="hover:text-gold transition-colors">Home</Link></li>
+              <li aria-hidden="true" className="text-white/40">/</li>
+              <li><Link href="/cruises" className="hover:text-gold transition-colors">Fleet</Link></li>
+              <li aria-hidden="true" className="text-white/40">/</li>
+              <li className="hidden sm:inline"><span className="text-white/75">{corridorLabel}</span></li>
+              <li aria-hidden="true" className="hidden sm:inline text-white/40">/</li>
+              <li className="text-gold font-semibold">{data.name}</li>
+            </ol>
+          </nav>
+
+          <span className="font-script text-white text-2xl sm:text-4xl md:text-5xl mb-2 sm:mb-3 opacity-95 block drop-shadow-sm" style={{ fontFamily: 'var(--font-playfair), serif', fontStyle: 'italic' }}>
             Discover
           </span>
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-[100px] text-white mb-6 tracking-widest uppercase">
+          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[88px] text-white mb-4 sm:mb-5 tracking-[0.06em] sm:tracking-widest uppercase leading-[1.06] drop-shadow-md">
             {data.name}
           </h1>
-          <p className="text-white text-sm md:text-base font-sans tracking-[0.1em] max-w-2xl mx-auto uppercase">
+          <p className="text-white/95 text-xs sm:text-sm md:text-base font-sans tracking-[0.08em] sm:tracking-[0.12em] max-w-2xl mx-auto uppercase leading-relaxed drop-shadow-sm">
             {data.tagline}
           </p>
         </div>
       </section>
 
       {/* ── STICKY SUB-NAV ── */}
-      <div className={`z-50 w-full transition-all duration-300 ${isScrolled ? 'fixed top-[80px] bg-[#2a2a2a]' : 'bg-[#2a2a2a]'}`}>
-        <div className="max-w-[1600px] mx-auto px-6 h-14 flex items-center justify-between">
-          <div className="text-white text-xs tracking-[0.2em] uppercase font-bold hidden md:block">
+      <div className="sticky top-16 lg:top-20 z-30 w-full bg-[#2a2a2a] border-b border-white/10 shadow-md">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 h-12 sm:h-14 flex items-center justify-between gap-4">
+          <div className="text-white text-xs tracking-[0.2em] uppercase font-bold hidden md:block shrink-0">
             {data.name}
           </div>
-          <div className="flex gap-6 overflow-x-auto no-scrollbar w-full md:w-auto">
+          <div className="flex items-center justify-start sm:justify-center md:justify-end gap-4 sm:gap-7 overflow-x-auto no-scrollbar w-full md:w-auto [mask-image:linear-gradient(to_right,black_calc(100%-20px),transparent)] sm:[mask-image:none]">
             {navItems.map((item) => (
               <button
+                type="button"
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`text-[10px] md:text-[11px] tracking-[0.15em] uppercase whitespace-nowrap transition-colors duration-300 py-4 border-b-2 ${
+                className={`text-[10px] md:text-[11px] tracking-[0.14em] uppercase whitespace-nowrap transition-colors duration-300 py-3.5 sm:py-4 border-b-2 shrink-0 ${
                   activeSection === item.id
-                    ? "text-white border-white"
-                    : "text-white/60 border-transparent hover:text-white"
+                    ? "text-white border-white font-semibold"
+                    : "text-white/65 border-transparent hover:text-white"
                 }`}
               >
                 {item.label}
@@ -211,7 +258,7 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
 
 
       {/* ── OVERVIEW ── */}
-      <section id="overview" className="bg-white py-20 lg:py-32">
+      <section id="overview" className="scroll-mt-32 lg:scroll-mt-36 bg-white py-20 lg:py-32">
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="text-center mb-12">
             <span className="text-[#333] text-[13px] font-serif block mb-2">Overview</span>
@@ -222,26 +269,79 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
           
           {/* Collage Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            <div className="relative aspect-[4/3] md:aspect-auto md:h-full w-full bg-gray-100">
-              <Image src={galleryPool[0] || data.design.image} alt={`${data.name} exterior overview`} fill className="object-cover" />
-            </div>
+            <button
+              type="button"
+              onClick={() => openLightbox(galleryPool[0] || data.design.image)}
+              className="relative aspect-[4/3] md:aspect-auto md:h-full w-full bg-gray-100 overflow-hidden group cursor-pointer"
+              aria-label={`View ${data.name} exterior overview fullscreen`}
+            >
+              <Image
+                src={galleryPool[0] || data.design.image}
+                alt={`${data.name} exterior overview`}
+                fill
+                sizes="(max-width: 768px) 100vw, 600px"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </button>
             <div className="grid grid-cols-2 gap-4">
-              <div className="relative aspect-square bg-gray-100">
-                <Image src={galleryPool[1 % galleryPool.length] || data.dining.image} alt={`${data.name} interior salon`} fill className="object-cover" />
-              </div>
-              <div className="relative aspect-square bg-gray-100">
-                <Image src={galleryPool[2 % galleryPool.length] || data.suites.image} alt={`${data.name} suites & dining`} fill className="object-cover" />
-              </div>
-              <div className="relative aspect-square bg-gray-100">
-                <Image src={galleryPool[3 % galleryPool.length] || data.design.image} alt={`${data.name} onboard lifestyle`} fill className="object-cover" />
-              </div>
-              <div
-                onClick={() => scrollToSection('gallery')}
-                className="relative aspect-square bg-gray-100 flex items-center justify-center p-6 text-center group cursor-pointer overflow-hidden"
+              <button
+                type="button"
+                onClick={() => openLightbox(galleryPool[1 % galleryPool.length] || data.dining.image)}
+                className="relative aspect-square bg-gray-100 overflow-hidden group cursor-pointer"
+                aria-label={`View ${data.name} interior salon fullscreen`}
               >
-                <Image src={galleryPool[4 % galleryPool.length] || data.dining.image} alt={`${data.name} full gallery`} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors" />
-                <button type="button" className="relative z-10 bg-white text-[#222] px-6 py-3 text-[10px] tracking-widest font-bold uppercase group-hover:bg-gold group-hover:text-navy transition-colors">See all photos</button>
+                <Image
+                  src={galleryPool[1 % galleryPool.length] || data.dining.image}
+                  alt={`${data.name} interior salon`}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 300px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={() => openLightbox(galleryPool[2 % galleryPool.length] || data.suites.image)}
+                className="relative aspect-square bg-gray-100 overflow-hidden group cursor-pointer"
+                aria-label={`View ${data.name} suites and dining fullscreen`}
+              >
+                <Image
+                  src={galleryPool[2 % galleryPool.length] || data.suites.image}
+                  alt={`${data.name} suites & dining`}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 300px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={() => openLightbox(galleryPool[3 % galleryPool.length] || data.design.image)}
+                className="relative aspect-square bg-gray-100 overflow-hidden group cursor-pointer"
+                aria-label={`View ${data.name} onboard lifestyle fullscreen`}
+              >
+                <Image
+                  src={galleryPool[3 % galleryPool.length] || data.design.image}
+                  alt={`${data.name} onboard lifestyle`}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 300px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </button>
+              <div className="relative aspect-square bg-gray-100 flex items-center justify-center p-4 sm:p-6 text-center group overflow-hidden">
+                <Image
+                  src={galleryPool[4 % galleryPool.length] || data.dining.image}
+                  alt={`${data.name} full gallery`}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 300px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-black/45 group-hover:bg-black/55 transition-colors" />
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('gallery')}
+                  className="relative z-10 bg-white text-[#222] px-4 sm:px-6 py-2.5 sm:py-3 text-[10px] tracking-widest font-bold uppercase hover:bg-gold hover:text-navy transition-colors"
+                >
+                  See all photos
+                </button>
               </div>
             </div>
           </div>
@@ -275,7 +375,7 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
       </section>
 
       {/* ── SUITES ── */}
-      <section id="suites" className="py-20 lg:py-32 bg-[#f5f5f5]">
+      <section id="suites" className="scroll-mt-32 lg:scroll-mt-36 py-20 lg:py-32 bg-[#f5f5f5]">
         <div className="max-w-[1300px] mx-auto px-6">
           <div className="text-center mb-12">
             <span className="text-gold text-[11px] tracking-[0.3em] uppercase font-bold block mb-2">
@@ -290,61 +390,61 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
           </div>
 
           {/* Hero Suite Showcase */}
-          <div className="relative aspect-[21/9] w-full bg-gray-900 group overflow-hidden shadow-xl mb-3 rounded-sm">
-            {/* The Active Main Image */}
-            <Image
-              key={currentShowcaseImg}
-              src={currentShowcaseImg}
-              alt={getImageCaption(currentShowcaseImg, activeSuiteIdx)}
-              fill
-              className="object-cover transition-all duration-500 group-hover:scale-102"
-              sizes="(max-width: 1200px) 100vw, 1200px"
-              priority
-            />
-            
-            {/* Top Bar with photo counter and fullscreen button */}
-            <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-black/75 via-black/20 to-transparent flex items-start justify-between p-4 md:p-6 z-20 pointer-events-none">
-              <div className="pointer-events-auto flex items-center gap-2">
-                <span className="bg-navy/85 backdrop-blur-md text-gold text-[10px] tracking-widest font-bold uppercase px-3 py-1.5 rounded-sm border border-gold/30 flex items-center gap-1.5 shadow-sm">
-                  <Camera size={12} className="text-gold" />
-                  <span>Photo {activeSuiteIdx + 1} of {suiteImages.length}</span>
-                </span>
+          <div className="bg-[#18181b] shadow-xl mb-3 rounded-sm overflow-hidden">
+            <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] w-full bg-gray-900 group overflow-hidden">
+              {/* The Active Main Image */}
+              <Image
+                key={currentShowcaseImg}
+                src={currentShowcaseImg}
+                alt={getImageCaption(currentShowcaseImg, activeSuiteIdx)}
+                fill
+                className="object-cover transition-all duration-500 group-hover:scale-102"
+                sizes="(max-width: 1200px) 100vw, 1200px"
+                priority
+              />
+
+              {/* Top Bar with photo counter and fullscreen button */}
+              <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-black/75 via-black/25 to-transparent flex items-start justify-between p-4 md:p-6 z-10 pointer-events-none">
+                <div className="pointer-events-auto flex items-center gap-2">
+                  <span className="bg-navy/90 backdrop-blur-md text-gold text-[10px] tracking-widest font-bold uppercase px-3 py-1.5 rounded-sm border border-gold/30 flex items-center gap-1.5 shadow-sm">
+                    <Camera size={12} className="text-gold" />
+                    <span>Photo {activeSuiteIdx + 1} of {suiteImages.length}</span>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openLightbox(currentShowcaseImg)}
+                  className="pointer-events-auto bg-black/65 hover:bg-gold hover:text-navy text-white text-xs px-3.5 py-1.5 rounded-sm backdrop-blur-sm transition-all duration-200 flex items-center gap-1.5 font-sans shadow-md border border-white/20"
+                  title="Expand fullscreen view"
+                  aria-label="Expand fullscreen view"
+                >
+                  <Maximize2 size={13} />
+                  <span className="hidden sm:inline text-[11px] uppercase tracking-wider font-bold">Fullscreen</span>
+                </button>
               </div>
+
+              {/* Left / Right Arrow Navigation Buttons */}
               <button
                 type="button"
-                onClick={() => {
-                  setLightboxImg(currentShowcaseImg)
-                  setLightboxOpen(true)
-                }}
-                className="pointer-events-auto bg-black/60 hover:bg-gold hover:text-navy text-white text-xs px-3.5 py-1.5 rounded-sm backdrop-blur-sm transition-all duration-200 flex items-center gap-1.5 font-sans shadow-md border border-white/20"
-                title="Expand fullscreen view"
+                aria-label="Previous photograph"
+                onClick={() => setActiveSuiteIdx((prev) => (prev === 0 ? suiteImages.length - 1 : prev - 1))}
+                className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/65 hover:bg-gold hover:text-navy text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md z-10 shadow-lg border border-white/15"
               >
-                <Maximize2 size={13} />
-                <span className="hidden sm:inline text-[11px] uppercase tracking-wider font-bold">Fullscreen</span>
+                <ChevronLeft size={22} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next photograph"
+                onClick={() => setActiveSuiteIdx((prev) => (prev === suiteImages.length - 1 ? 0 : prev + 1))}
+                className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/65 hover:bg-gold hover:text-navy text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md z-10 shadow-lg border border-white/15"
+              >
+                <ChevronRight size={22} />
               </button>
             </div>
 
-            {/* Left / Right Arrow Navigation Buttons */}
-            <button
-              type="button"
-              aria-label="Previous photograph"
-              onClick={() => setActiveSuiteIdx((prev) => (prev === 0 ? suiteImages.length - 1 : prev - 1))}
-              className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/60 hover:bg-gold hover:text-navy text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md z-20 shadow-lg border border-white/10"
-            >
-              <ChevronLeft size={22} />
-            </button>
-            <button
-              type="button"
-              aria-label="Next photograph"
-              onClick={() => setActiveSuiteIdx((prev) => (prev === suiteImages.length - 1 ? 0 : prev + 1))}
-              className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/60 hover:bg-gold hover:text-navy text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md z-20 shadow-lg border border-white/10"
-            >
-              <ChevronRight size={22} />
-            </button>
-
-            {/* Bottom Info Bar with dynamic caption */}
-            <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex items-end justify-between p-6 md:p-8 z-20">
-              <div className="max-w-xl">
+            {/* Clean Attached Caption & CTA Bar (prevents mobile arrow/badge collisions) */}
+            <div className="bg-[#18181b] px-5 py-4 md:px-8 md:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+              <div className="min-w-0">
                 <span className="text-gold text-[10px] tracking-[0.2em] uppercase font-bold block mb-1">
                   Signature Living
                 </span>
@@ -353,8 +453,8 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
                 </span>
               </div>
               <Link
-                href={`/plan-your-journey?vessel=${data.slug}`}
-                className="bg-gold text-navy px-6 py-2.5 text-[10px] font-bold tracking-widest uppercase hover:bg-white transition-colors shrink-0 ml-4 shadow-sm"
+                href={`/plan-your-journey?ship=${data.slug}&nights=${defaultBookingNights}`}
+                className="bg-gold text-navy px-6 py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-white transition-colors shrink-0 text-center shadow-sm"
               >
                 Reserve This Suite
               </Link>
@@ -398,7 +498,7 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
           </div>
 
           {/* ── DETAILED CABIN CATEGORIES BREAKDOWN ── */}
-          {data.cabins && data.cabins.length > 0 && (
+          {cabinsList.length > 0 && (
             <div className="mb-20">
               <div className="border-b border-gray-300 pb-4 mb-10 flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -410,26 +510,32 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
                   </h3>
                 </div>
                 <span className="text-xs text-[#777] font-sans">
-                  {data.cabins.length} Verified {data.cabins.length === 1 ? 'Category' : 'Categories'} Available
+                  {cabinsList.length} Verified {cabinsList.length === 1 ? 'Category' : 'Categories'} Available
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {data.cabins.map((cabin) => (
-                  <div
+              <div className={`grid gap-8 ${cabinsList.length === 1 ? "grid-cols-1 max-w-4xl mx-auto" : "grid-cols-1 lg:grid-cols-2"}`}>
+                {cabinsList.map((cabin, cIdx) => {
+                  const isWideFeature =
+                    cabinsList.length === 1 ||
+                    (cabinsList.length > 1 && cabinsList.length % 2 === 1 && cIdx === cabinsList.length - 1)
+                  return (
+                  <article
                     key={cabin.id}
-                    className="group bg-white border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
+                    className={`group bg-white border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden ${
+                      isWideFeature ? "lg:col-span-2 grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
+                    }`}
                   >
                     {/* Cabin Photo with SEO Alt Tag */}
-                    <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
+                    <div className={`relative overflow-hidden bg-gray-100 ${isWideFeature ? "lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[360px]" : "aspect-[16/10]"}`}>
                       <Image
                         src={cabin.image}
                         alt={cabin.imageAlt || `${data.name} ${cabin.name}`}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
-                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        sizes={isWideFeature ? "(max-width: 1024px) 100vw, 620px" : "(max-width: 1024px) 100vw, 50vw"}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
                       
                       <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                         <span className="bg-navy/90 backdrop-blur-sm text-white text-[10px] font-bold tracking-wider uppercase px-3 py-1">
@@ -439,14 +545,10 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
                           {cabin.size}
                         </span>
                       </div>
-
-                      <div className="absolute bottom-3 left-4 right-4 text-white/90 text-xs font-serif italic truncate">
-                        {cabin.imageAlt}
-                      </div>
                     </div>
 
                     {/* Cabin Details */}
-                    <div className="p-6 md:p-8 flex flex-col flex-1">
+                    <div className={`p-6 md:p-8 flex flex-col flex-1 ${isWideFeature ? "lg:col-span-6" : ""}`}>
                       <h4 className="font-serif text-2xl text-navy mb-3 group-hover:text-gold transition-colors">
                         {cabin.name}
                       </h4>
@@ -498,20 +600,21 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
                       )}
 
                       {/* Action CTA */}
-                      <div className="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
+                      <div className="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between gap-4">
                         <span className="text-xs text-[#888]">
                           Best Price Guaranteed
                         </span>
                         <Link
-                          href={`/plan-your-journey?vessel=${data.slug}&cabin=${encodeURIComponent(cabin.name)}`}
-                          className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase bg-navy text-white px-5 py-3 hover:bg-gold hover:text-navy transition-all duration-300"
+                          href={`/plan-your-journey?ship=${data.slug}&cabin=${encodeURIComponent(cabin.name)}&nights=${defaultBookingNights}`}
+                          className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase bg-navy text-white px-5 py-3 hover:bg-gold hover:text-navy transition-all duration-300 shrink-0"
                         >
                           Enquire Cabin <ArrowRight size={12} />
                         </Link>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  </article>
+                  )
+                })}
               </div>
             </div>
           )}
@@ -582,7 +685,7 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
       </section>
 
       {/* ── CUISINE ── */}
-      <section id="cuisine" className="py-20 lg:py-32 bg-[#f5f5f5]">
+      <section id="cuisine" className="scroll-mt-32 lg:scroll-mt-36 py-20 lg:py-32 bg-[#f5f5f5]">
         <div className="max-w-[1200px] mx-auto px-6">
           <span className="text-[#333] text-[13px] font-serif block mb-2">Cuisine</span>
           <h2 className="font-serif text-3xl md:text-5xl text-[#222] mb-12 max-w-3xl">
@@ -590,20 +693,51 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-12">
-            <div className="md:col-span-8 relative aspect-[4/3] md:aspect-auto md:h-[600px] bg-gray-100">
-              <Image src={data.dining.image} alt={data.dining.title} fill className="object-cover" />
-            </div>
+            <button
+              type="button"
+              onClick={() => openLightbox(data.dining.image)}
+              className="md:col-span-8 relative aspect-[4/3] md:aspect-auto md:h-[600px] bg-gray-100 overflow-hidden group cursor-pointer"
+              aria-label={`View ${data.dining.title} fullscreen`}
+            >
+              <Image
+                src={data.dining.image}
+                alt={data.dining.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 800px"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </button>
             <div className="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-4">
-               <div className="relative aspect-square md:aspect-[4/3] bg-gray-100">
-                  <Image src={galleryPool[1 % galleryPool.length] || data.dining.image} alt={`${data.name} Culinary Lounge`} fill className="object-cover" />
-               </div>
-               <div
-                  onClick={() => scrollToSection('gallery')}
-                  className="relative aspect-square md:aspect-[4/3] bg-gray-100 flex flex-col items-center justify-center p-6 text-center cursor-pointer group overflow-hidden"
+               <button
+                 type="button"
+                 onClick={() => openLightbox(galleryPool[1 % galleryPool.length] || data.dining.image)}
+                 className="relative aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden group cursor-pointer"
+                 aria-label={`View ${data.name} Culinary Lounge fullscreen`}
                >
-                  <Image src={galleryPool[2 % galleryPool.length] || data.dining.image} alt={`${data.name} Gallery Preview`} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors" />
-                  <button type="button" className="relative z-10 bg-white text-[#222] px-6 py-3 text-[10px] tracking-widest font-bold uppercase mt-auto mb-4 group-hover:bg-gold group-hover:text-navy transition-colors">See all photos</button>
+                  <Image
+                    src={galleryPool[1 % galleryPool.length] || data.dining.image}
+                    alt={`${data.name} Culinary Lounge`}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 400px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+               </button>
+               <div className="relative aspect-square md:aspect-[4/3] bg-gray-100 flex flex-col items-center justify-center p-4 sm:p-6 text-center group overflow-hidden">
+                  <Image
+                    src={galleryPool[2 % galleryPool.length] || data.dining.image}
+                    alt={`${data.name} Gallery Preview`}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 400px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-black/45 group-hover:bg-black/55 transition-colors" />
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('gallery')}
+                    className="relative z-10 bg-white text-[#222] px-4 sm:px-6 py-2.5 sm:py-3 text-[10px] tracking-widest font-bold uppercase mt-auto mb-3 sm:mb-4 hover:bg-gold hover:text-navy transition-colors"
+                  >
+                    See all photos
+                  </button>
                </div>
             </div>
           </div>
@@ -619,38 +753,131 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
               We believe in creating exceptional culinary experiences which cater to every guest's unique needs. With cuisine being an integral part of our expeditions, we do our best to accommodate special dietary requirements and preferences. Our talented chefs are well-versed in a variety of preparations.
             </p>
 
-            <div className="flex gap-12 border-t border-gray-200 pt-8">
-              <div className="flex items-center gap-3 text-[#555] text-sm font-light"><Droplets className="w-4 h-4 text-[#888]" /> Vegetarian options</div>
-              <div className="flex items-center gap-3 text-[#555] text-sm font-light"><Check className="w-4 h-4 text-[#888]" /> Gluten-free</div>
-              <div className="flex items-center gap-3 text-[#555] text-sm font-light"><Droplets className="w-4 h-4 text-[#888]" /> Low sodium</div>
+            <div className="flex flex-wrap gap-x-8 gap-y-3 sm:gap-12 border-t border-gray-200 pt-8">
+              <div className="flex items-center gap-3 text-[#555] text-sm font-light"><Droplets className="w-4 h-4 text-[#888] shrink-0" /> Vegetarian options</div>
+              <div className="flex items-center gap-3 text-[#555] text-sm font-light"><Check className="w-4 h-4 text-[#888] shrink-0" /> Gluten-free</div>
+              <div className="flex items-center gap-3 text-[#555] text-sm font-light"><Droplets className="w-4 h-4 text-[#888] shrink-0" /> Low sodium</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── GALLERY ── */}
-      <section id="gallery" className="py-20 lg:py-32 bg-[#f5f5f5]">
+      <section id="gallery" className="scroll-mt-32 lg:scroll-mt-36 py-20 lg:py-32 bg-[#f5f5f5]">
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="font-serif text-3xl md:text-5xl text-[#222] mb-16 text-center">Life on Board</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {data.gallery.map((img, i) => (
-              <div key={i} className={`relative aspect-square ${i === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}>
-                <Image src={img} alt={`${data.name} gallery image ${i + 1}`} fill className="object-cover" />
+          <h2 className="font-serif text-3xl md:text-5xl text-[#222] mb-12 md:mb-16 text-center">Life on Board</h2>
+          {data.gallery.length === 4 ? (
+            <div className="space-y-6">
+              <button
+                type="button"
+                onClick={() => openLightbox(data.gallery[0])}
+                className="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden bg-gray-100 group cursor-pointer block"
+                aria-label={`View ${data.name} featured gallery photo fullscreen`}
+              >
+                <Image src={data.gallery[0]} alt={`${data.name} gallery image 1`} fill sizes="(max-width: 1200px) 100vw, 1152px" className="object-cover group-hover:scale-105 transition-transform duration-700" />
+              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {data.gallery.slice(1).map((img, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => openLightbox(img)}
+                    className="relative aspect-square overflow-hidden bg-gray-100 group cursor-pointer block"
+                    aria-label={`View ${data.name} gallery photo ${i + 2} fullscreen`}
+                  >
+                    <Image src={img} alt={`${data.name} gallery image ${i + 2}`} fill sizes="(max-width: 640px) 100vw, 384px" className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                  </button>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ) : data.gallery.length === 7 ? (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {data.gallery.slice(0, 3).map((img, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => openLightbox(img)}
+                    className={`relative aspect-square overflow-hidden bg-gray-100 group cursor-pointer block ${i === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
+                    aria-label={`View ${data.name} gallery photo ${i + 1} fullscreen`}
+                  >
+                    <Image src={img} alt={`${data.name} gallery image ${i + 1}`} fill sizes={i === 0 ? "(max-width: 768px) 100vw, 768px" : "(max-width: 768px) 100vw, 384px"} className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                  </button>
+                ))}
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                {data.gallery.slice(3).map((img, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => openLightbox(img)}
+                    className="relative aspect-square overflow-hidden bg-gray-100 group cursor-pointer block"
+                    aria-label={`View ${data.name} gallery photo ${i + 4} fullscreen`}
+                  >
+                    <Image src={img} alt={`${data.name} gallery image ${i + 4}`} fill sizes="(max-width: 768px) 50vw, 288px" className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : data.gallery.length === 10 ? (
+            <div className="space-y-6">
+              <button
+                type="button"
+                onClick={() => openLightbox(data.gallery[0])}
+                className="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden bg-gray-100 group cursor-pointer block"
+                aria-label={`View ${data.name} featured gallery photo fullscreen`}
+              >
+                <Image src={data.gallery[0]} alt={`${data.name} gallery image 1`} fill sizes="(max-width: 1200px) 100vw, 1152px" className="object-cover group-hover:scale-105 transition-transform duration-700" />
+              </button>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+                {data.gallery.slice(1).map((img, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => openLightbox(img)}
+                    className={`relative aspect-square overflow-hidden bg-gray-100 group cursor-pointer block ${i === 8 ? 'col-span-2 aspect-[21/9] md:col-span-1 md:aspect-square' : ''}`}
+                    aria-label={`View ${data.name} gallery photo ${i + 2} fullscreen`}
+                  >
+                    <Image src={img} alt={`${data.name} gallery image ${i + 2}`} fill sizes="(max-width: 768px) 50vw, 384px" className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {data.gallery.map((img, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => openLightbox(img)}
+                  className={`relative aspect-square overflow-hidden bg-gray-100 group cursor-pointer block ${i === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
+                  aria-label={`View ${data.name} gallery photo ${i + 1} fullscreen`}
+                >
+                  <Image src={img} alt={`${data.name} gallery image ${i + 1}`} fill sizes={i === 0 ? "(max-width: 768px) 100vw, 768px" : "(max-width: 768px) 100vw, 384px"} className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       {/* ── DECK PLAN ── */}
-      <section id="deck-plan" className="py-20 lg:py-32 bg-white border-t border-gray-200">
+      <section id="deck-plan" className="scroll-mt-32 lg:scroll-mt-36 py-20 lg:py-32 bg-white border-t border-gray-200">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
           <span className="text-[#333] text-[13px] font-serif block mb-2">Deck Plan</span>
           <h2 className="font-serif text-3xl md:text-5xl text-[#222] mb-16 max-w-3xl mx-auto">
             Across {upperDeckCountText}, {data.name} showcases masterful design and use of space.
           </h2>
           
-          <div className={`grid grid-cols-1 ${deckList.length === 2 ? "md:grid-cols-2 max-w-4xl mx-auto" : "md:grid-cols-3"} gap-8 text-left`}>
+          <div className={`grid grid-cols-1 gap-8 text-left ${
+            deckList.length === 1
+              ? "max-w-2xl mx-auto"
+              : deckList.length === 2
+                ? "md:grid-cols-2 max-w-4xl mx-auto"
+                : deckList.length === 4
+                  ? "md:grid-cols-2 max-w-5xl mx-auto"
+                  : "md:grid-cols-3"
+          }`}>
             {deckList.map((deck, idx) => (
               <div key={idx} className="p-8 bg-[#f5f5f5] hover:bg-[#eaeaea] transition-colors">
                 <h3 className="font-serif text-2xl text-[#222] mb-4">{deck.name}</h3>
@@ -670,17 +897,17 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
 
       {/* ── EARLY BIRD BONUS ── */}
       <section 
-        className="relative py-32 flex items-center justify-center bg-center bg-cover"
+        className="relative py-28 md:py-32 flex items-center justify-center bg-center bg-cover"
         style={{ backgroundImage: `url(${data.heroImage})` }}
       >
-         <div className="absolute inset-0 bg-black/60" />
+         <div className="absolute inset-0 bg-black/65" />
          <div className="relative z-10 text-center px-6">
             <h2 className="font-serif text-4xl md:text-5xl text-white mb-6">Early Bird Bonus</h2>
-            <p className="text-white/80 font-sans font-light text-[15px] mb-10 max-w-xl mx-auto">
-               Reserve early for seasonal savings, preferred upper-deck cabins, and Best Price Guarantee on 2026–2028 departures aboard {data.name}.
+            <p className="text-white/85 font-sans font-light text-[15px] mb-10 max-w-xl mx-auto">
+               Reserve early for seasonal savings, {isDelta || deckList.length === 1 ? "preferred private cabins" : "preferred upper-deck cabins"}, and Best Price Guarantee on 2026–2028 departures aboard {data.name}.
             </p>
             <Link
-              href={`/plan-your-journey?ship=${data.slug}`}
+              href={`/plan-your-journey?ship=${data.slug}&nights=${defaultBookingNights}`}
               className="inline-block bg-white text-[#222] px-8 py-4 text-[11px] font-bold tracking-widest uppercase hover:bg-gray-100 transition-colors"
             >
                Request Early Bird Availability
@@ -689,7 +916,7 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
       </section>
 
       {/* ── CHOOSE YOUR ITINERARY ── */}
-      <section id="itineraries" className="py-20 lg:py-32 bg-[#f5f5f5]">
+      <section id="itineraries" className="scroll-mt-32 lg:scroll-mt-36 py-20 lg:py-32 bg-[#f5f5f5]">
         <div className="max-w-[1400px] mx-auto px-6 text-center">
           <h2 className="font-serif text-3xl md:text-5xl text-[#222] mb-6">Verified Itineraries &amp; Tariff</h2>
           <p className="text-[#555] text-[15px] font-light max-w-2xl mx-auto mb-16">
@@ -708,103 +935,100 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
              {/* Itinerary Card 1 */}
-             <div className="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between">
-                <div>
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                     <Image
-                       src={isUpperMekong ? "/images/dest_laos.avif" : "/images/dest_vietnam.avif"}
-                       alt={isUpperMekong ? "Upper Mekong Laos Itinerary" : "Vietnam Mekong Itinerary"}
-                       fill
-                       className="object-cover group-hover:scale-105 transition-transform duration-700"
-                     />
-                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">
-                       {data.pricingLabels?.[0] || (isDelta ? "1 Night (2D/1N)" : "3-Night Short Voyage")}
-                     </div>
-                  </div>
-                  <div className="p-8 flex flex-col items-center text-center">
-                     <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Discovery</h3>
-                     <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.threeNight?.route || (isUpperMekong ? "Huay Xai ↔ Luang Prabang" : "Ho Chi Minh City ↔ Phnom Penh")}</p>
+             <article className="bg-white group shadow-sm hover:shadow-xl transition-shadow flex flex-col">
+                <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
+                   <Image
+                     src={isUpperMekong ? "/images/dest_laos.avif" : isDelta ? data.heroImage : "/images/dest_vietnam.avif"}
+                     alt={isUpperMekong ? "Upper Mekong Laos Itinerary" : isDelta ? `${data.name} Delta Short Itinerary` : "Vietnam Mekong Itinerary"}
+                     fill
+                     sizes="(max-width: 768px) 100vw, 440px"
+                     className="object-cover group-hover:scale-105 transition-transform duration-700"
+                   />
+                   <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1 font-bold">
+                     {data.pricingLabels?.[0] || (isDelta ? "1 Night (2D/1N)" : "3-Night Short Voyage")}
+                   </div>
+                </div>
+                <div className="p-7 lg:p-8 flex flex-col flex-1 items-center text-center">
+                   <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Discovery</h3>
+                   <p className="text-[#777] text-sm font-light mb-5 min-h-[2.75rem] flex items-center justify-center">{data.pricing?.threeNight?.route || (isUpperMekong ? "Huay Xai ↔ Luang Prabang" : "Ho Chi Minh City ↔ Phnom Penh")}</p>
+                   <div className="mt-auto w-full">
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
                        {(data.pricing?.threeNight?.from ?? 0) > 0 ? `From $${data.pricing.threeNight.from.toLocaleString()}` : "Quote on Request"}
                      </p>
-                     <p className="text-[#999] text-[11px] mb-8">{(data.pricing?.threeNight?.from ?? 0) > 0 ? "per person (twin-share)" : "bespoke sailing window"}</p>
-                  </div>
+                     <p className="text-[#777] text-[11px] mb-6">{(data.pricing?.threeNight?.from ?? 0) > 0 ? "per person (twin-share)" : "bespoke sailing window"}</p>
+                     <Link
+                       href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.threeNight?.route || (isUpperMekong ? "Huay Xai ↔ Luang Prabang" : "Ho Chi Minh City ↔ Phnom Penh"))}&nights=${isDelta ? 1 : 3}`}
+                       className="w-full bg-[#505a5f] text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#3d4549] transition-colors block text-center"
+                     >
+                        Inquire Availability
+                     </Link>
+                   </div>
                 </div>
-                <div className="px-8 pb-8">
-                  <Link
-                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.threeNight?.route || (isUpperMekong ? "Huay Xai ↔ Luang Prabang" : "Ho Chi Minh City ↔ Phnom Penh"))}&nights=${isDelta ? 1 : 3}`}
-                    className="w-full bg-[#505a5f] text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#3d4549] transition-colors block text-center"
-                  >
-                     Inquire Availability
-                  </Link>
-                </div>
-             </div>
+             </article>
 
              {/* Itinerary Card 2 */}
-             <div className="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between">
-                <div>
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                     <Image
-                       src={isUpperMekong ? "/images/dest_thailand.avif" : isDelta ? "/images/floating-markets-v2.avif" : "/images/dest_cambodia.avif"}
-                       alt={isUpperMekong ? "Golden Triangle & Laos Itinerary" : isDelta ? "Mekong Delta Floating Market Itinerary" : "Cambodia Mekong Itinerary"}
-                       fill
-                       className="object-cover group-hover:scale-105 transition-transform duration-700"
-                     />
-                     <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1">
-                       {data.pricingLabels?.[1] || (isDelta ? "2 Nights (3D/2N)" : "4-Night Mid Voyage")}
-                     </div>
-                  </div>
-                  <div className="p-8 flex flex-col items-center text-center">
-                     <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Explorer</h3>
-                     <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.fourNight?.route || (isUpperMekong ? "Luang Prabang ↔ Vientiane" : "Phnom Penh ↔ Siem Reap")}</p>
+             <article className="bg-white group shadow-sm hover:shadow-xl transition-shadow flex flex-col">
+                <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
+                   <Image
+                     src={isUpperMekong ? "/images/dest_thailand.avif" : isDelta ? "/images/floating-markets-v2.avif" : "/images/dest_cambodia.avif"}
+                     alt={isUpperMekong ? "Golden Triangle & Laos Itinerary" : isDelta ? "Mekong Delta Floating Market Itinerary" : "Cambodia Mekong Itinerary"}
+                     fill
+                     sizes="(max-width: 768px) 100vw, 440px"
+                     className="object-cover group-hover:scale-105 transition-transform duration-700"
+                   />
+                   <div className="absolute top-4 left-4 bg-[#222] text-white text-[10px] tracking-widest uppercase px-3 py-1 font-bold">
+                     {data.pricingLabels?.[1] || (isDelta ? "2 Nights (3D/2N)" : "4-Night Mid Voyage")}
+                   </div>
+                </div>
+                <div className="p-7 lg:p-8 flex flex-col flex-1 items-center text-center">
+                   <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Explorer</h3>
+                   <p className="text-[#777] text-sm font-light mb-5 min-h-[2.75rem] flex items-center justify-center">{data.pricing?.fourNight?.route || (isUpperMekong ? "Luang Prabang ↔ Vientiane" : "Phnom Penh ↔ Siem Reap")}</p>
+                   <div className="mt-auto w-full">
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
                        {(data.pricing?.fourNight?.from ?? 0) > 0 ? `From $${data.pricing.fourNight.from.toLocaleString()}` : "Quote on Request"}
                      </p>
-                     <p className="text-[#999] text-[11px] mb-8">{(data.pricing?.fourNight?.from ?? 0) > 0 ? "per person (twin-share)" : "bespoke sailing window"}</p>
-                  </div>
+                     <p className="text-[#777] text-[11px] mb-6">{(data.pricing?.fourNight?.from ?? 0) > 0 ? "per person (twin-share)" : "bespoke sailing window"}</p>
+                     <Link
+                       href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.fourNight?.route || (isUpperMekong ? "Luang Prabang ↔ Vientiane" : "Phnom Penh ↔ Siem Reap"))}&nights=${isDelta ? 2 : 4}`}
+                       className="w-full bg-[#505a5f] text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#3d4549] transition-colors block text-center"
+                     >
+                        Inquire Availability
+                     </Link>
+                   </div>
                 </div>
-                <div className="px-8 pb-8">
-                  <Link
-                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.fourNight?.route || (isUpperMekong ? "Luang Prabang ↔ Vientiane" : "Phnom Penh ↔ Siem Reap"))}&nights=${isDelta ? 2 : 4}`}
-                    className="w-full bg-[#505a5f] text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#3d4549] transition-colors block text-center"
-                  >
-                     Inquire Availability
-                  </Link>
-                </div>
-             </div>
+             </article>
 
              {/* Itinerary Card 3 */}
-             <div className="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between border-2 border-gold/40">
-                <div>
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                     <Image
-                       src={isUpperMekong ? "/images/dest_laos_hero.avif" : "/images/hero-3.avif"}
-                       alt={isUpperMekong ? "Full Upper Mekong Expedition" : "Full Lower Mekong Itinerary"}
-                       fill
-                       className="object-cover group-hover:scale-105 transition-transform duration-700"
-                     />
-                     <div className="absolute top-4 left-4 bg-gold text-white text-[10px] tracking-widest uppercase px-3 py-1 font-bold">
-                       {data.pricingLabels?.[2] || (isDelta ? "Private Charter" : "7-Night Classic Route")}
-                     </div>
-                  </div>
-                  <div className="p-8 flex flex-col items-center text-center">
-                     <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Expedition</h3>
-                     <p className="text-[#777] text-sm font-light mb-4">{data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap")}</p>
+             <article className="bg-white group shadow-sm hover:shadow-xl transition-shadow flex flex-col border-2 border-gold/40">
+                <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
+                   <Image
+                     src={isUpperMekong ? "/images/dest_laos_hero.avif" : isDelta ? (data.gallery?.[1] || data.heroImage) : "/images/hero-3.avif"}
+                     alt={isUpperMekong ? "Full Upper Mekong Expedition" : isDelta ? `${data.name} Private Delta Charter` : "Full Lower Mekong Itinerary"}
+                     fill
+                     sizes="(max-width: 768px) 100vw, 440px"
+                     className="object-cover group-hover:scale-105 transition-transform duration-700"
+                   />
+                   <div className="absolute top-4 left-4 bg-gold text-navy text-[10px] tracking-widest uppercase px-3 py-1 font-bold shadow-sm">
+                     {data.pricingLabels?.[2] || (isDelta ? "Private Charter" : "7-Night Classic Route")}
+                   </div>
+                </div>
+                <div className="p-7 lg:p-8 flex flex-col flex-1 items-center text-center">
+                   <h3 className="font-serif text-xl text-[#222] mb-2">{data.name} Expedition</h3>
+                   <p className="text-[#777] text-sm font-light mb-5 min-h-[2.75rem] flex items-center justify-center">{data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap")}</p>
+                   <div className="mt-auto w-full">
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
                        {(data.pricing?.sevenNight?.from ?? 0) > 0 ? `From $${data.pricing.sevenNight.from.toLocaleString()}` : "Bespoke Charter Quote"}
                      </p>
-                     <p className="text-[#999] text-[11px] mb-8">{(data.pricing?.sevenNight?.from ?? 0) > 0 ? "per person (twin-share)" : "full-vessel exclusive dates"}</p>
-                  </div>
+                     <p className="text-[#777] text-[11px] mb-6">{(data.pricing?.sevenNight?.from ?? 0) > 0 ? "per person (twin-share)" : "full-vessel exclusive dates"}</p>
+                     <Link
+                       href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap"))}&nights=${(data.pricing?.sevenNight?.from ?? 0) > 0 && !isDelta && data.slug !== "mekong-dawn" ? 7 : isDelta ? 1 : 3}`}
+                       className="w-full bg-navy text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-gold hover:text-navy transition-colors block text-center"
+                     >
+                        Book With Best Price Guarantee
+                     </Link>
+                   </div>
                 </div>
-                <div className="px-8 pb-8">
-                  <Link
-                    href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap"))}&nights=${(data.pricing?.sevenNight?.from ?? 0) > 0 && !isDelta ? 7 : 2}`}
-                    className="w-full bg-navy text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-gold transition-colors block text-center"
-                  >
-                     Book With Best Price Guarantee
-                  </Link>
-                </div>
-             </div>
+             </article>
           </div>
           
           {/* Price Transparency & Inclusions Box */}
@@ -907,7 +1131,7 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
             Contact our specialists to check availability and start planning your Mekong journey on the {data.name}. Enjoy special offers on select departure dates.
           </p>
           <Link
-            href={`/plan-your-journey?ship=${data.slug}&nights=7`}
+            href={`/plan-your-journey?ship=${data.slug}&nights=${defaultBookingNights}`}
             className="inline-block px-10 py-4 bg-white text-[#505a5f] text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-gray-100 transition-colors duration-300"
           >
             Enquire Now
@@ -915,40 +1139,76 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
         </div>
       </section>
 
-      {/* ── FULLSCREEN LIGHTBOX MODAL ── */}
-      {lightboxOpen && lightboxImg && (
-        <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 md:p-8"
+      {/* ── NATIVE TOP-LAYER LIGHTBOX DIALOG ── */}
+      <dialog
+        ref={lightboxRef}
+        aria-label={`${data.name} fullscreen photograph viewer`}
+        onClose={() => {
+          setLightboxOpen(false)
+          openerRef.current?.focus()
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") stepLightbox(-1)
+          else if (e.key === "ArrowRight") stepLightbox(1)
+        }}
+        onClick={(e) => {
+          if (e.target === lightboxRef.current) setLightboxOpen(false)
+        }}
+        className="fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none bg-black/95 backdrop-blur-md px-14 py-6 sm:px-20 md:p-12 border-0 open:flex flex-col items-center justify-center text-white"
+      >
+        <button
+          type="button"
+          autoFocus
           onClick={() => setLightboxOpen(false)}
+          className="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/85 hover:text-navy p-2.5 rounded-full bg-white/15 hover:bg-gold transition-all duration-200 z-10"
+          aria-label="Close fullscreen view"
         >
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(false)}
-            className="absolute top-6 right-6 text-white/80 hover:text-white p-2.5 rounded-full bg-white/10 hover:bg-gold hover:text-navy transition-all duration-200 z-50"
-            aria-label="Close fullscreen view"
-          >
-            <X size={24} />
-          </button>
-          
-          <div
-            className="relative w-full max-w-5xl h-[70vh] md:h-[80vh] flex items-center justify-center"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <X size={24} />
+        </button>
+
+        {allLightboxImages.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => stepLightbox(-1)}
+              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-gold hover:text-navy text-white flex items-center justify-center transition-colors z-10"
+              aria-label="Previous fullscreen photograph"
+            >
+              <ChevronLeft size={24} />
+            </button>
+            <button
+              type="button"
+              onClick={() => stepLightbox(1)}
+              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-gold hover:text-navy text-white flex items-center justify-center transition-colors z-10"
+              aria-label="Next fullscreen photograph"
+            >
+              <ChevronRight size={24} />
+            </button>
+          </>
+        )}
+
+        <div className="relative w-full max-w-5xl h-[65vh] md:h-[78vh] flex items-center justify-center pointer-events-none">
+          {lightboxImg && (
             <Image
               src={lightboxImg}
-              alt={`${data.name} full view`}
+              alt={getImageCaption(lightboxImg, Math.max(0, allLightboxImages.indexOf(lightboxImg)))}
               fill
               className="object-contain"
               sizes="100vw"
               priority
             />
-          </div>
-          
-          <div className="text-white/90 text-sm md:text-base mt-4 font-serif text-center px-4">
-            {getImageCaption(lightboxImg, activeSuiteIdx)}
-          </div>
+          )}
         </div>
-      )}
+
+        <div className="text-white/90 text-sm md:text-base mt-4 font-serif text-center px-4">
+          {lightboxImg ? getImageCaption(lightboxImg, Math.max(0, allLightboxImages.indexOf(lightboxImg))) : ""}
+          {allLightboxImages.length > 1 && lightboxImg && (
+            <span className="block text-[11px] font-sans uppercase tracking-widest text-white/55 mt-1">
+              {Math.max(1, allLightboxImages.indexOf(lightboxImg) + 1)} of {allLightboxImages.length}
+            </span>
+          )}
+        </div>
+      </dialog>
 
     </main>
   )

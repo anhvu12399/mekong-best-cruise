@@ -74,6 +74,11 @@ export function Header() {
       const timer = setTimeout(() => setActiveView('main'), 500)
       return () => clearTimeout(timer)
     }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsSidebarOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [isSidebarOpen])
 
   return (
@@ -94,6 +99,8 @@ export function Header() {
                 onClick={() => setIsSidebarOpen(true)}
                 className="text-white p-2 hover:text-gold transition-colors -ml-2"
                 aria-label="Open menu"
+                aria-expanded={isSidebarOpen}
+                aria-controls="site-navigation-drawer"
               >
                 <Menu size={28} />
               </button>
@@ -164,16 +171,21 @@ export function Header() {
 
       {/* Sidebar Overlay */}
       <div 
-        className={`fixed inset-0 bg-black/60 z-[50] transition-opacity duration-300 backdrop-blur-sm ${
+        className={`fixed inset-0 bg-black/60 z-[70] transition-opacity duration-300 backdrop-blur-sm ${
           isSidebarOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
         }`} 
         onClick={() => setIsSidebarOpen(false)}
       />
 
       {/* Sidebar Menu (A&K Style) */}
-      <div 
-        className={`fixed top-0 left-0 h-full w-[90%] max-w-[420px] bg-navy border-r border-white/10 z-[60] transform transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
-          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+      <div
+        id="site-navigation-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation menu"
+        aria-hidden={!isSidebarOpen}
+        className={`fixed top-0 left-0 h-full w-[90%] max-w-[420px] bg-navy border-r border-white/10 z-[80] transform transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full invisible"
         }`}
       >
         <div className="relative w-full h-full overflow-hidden">
@@ -183,7 +195,9 @@ export function Header() {
             activeView === 'main' ? 'translate-x-0' : '-translate-x-full'
           }`}>
             <button 
+              type="button"
               onClick={() => setIsSidebarOpen(false)} 
+              aria-label="Close navigation menu"
               className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors p-2 z-10"
             >
               <X size={28} strokeWidth={1.5} />
@@ -267,7 +281,9 @@ export function Header() {
             activeView === 'destinations' ? 'translate-x-0' : 'translate-x-full'
           }`}>
             <button 
+              type="button"
               onClick={() => setIsSidebarOpen(false)} 
+              aria-label="Close navigation menu"
               className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors p-2 z-10"
             >
               <X size={28} strokeWidth={1.5} />
@@ -303,7 +319,9 @@ export function Header() {
             activeView === 'itineraries' ? 'translate-x-0' : 'translate-x-full'
           }`}>
             <button 
+              type="button"
               onClick={() => setIsSidebarOpen(false)} 
+              aria-label="Close navigation menu"
               className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors p-2 z-10"
             >
               <X size={28} strokeWidth={1.5} />
@@ -344,7 +362,9 @@ export function Header() {
             activeView === 'about' ? 'translate-x-0' : 'translate-x-full'
           }`}>
             <button 
+              type="button"
               onClick={() => setIsSidebarOpen(false)} 
+              aria-label="Close navigation menu"
               className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors p-2 z-10"
             >
               <X size={28} strokeWidth={1.5} />
@@ -377,7 +397,9 @@ export function Header() {
             activeView === 'travel-ideas' ? 'translate-x-0' : 'translate-x-full'
           }`}>
             <button 
+              type="button"
               onClick={() => setIsSidebarOpen(false)} 
+              aria-label="Close navigation menu"
               className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors p-2 z-10"
             >
               <X size={28} strokeWidth={1.5} />

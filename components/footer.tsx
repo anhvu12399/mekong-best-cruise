@@ -337,7 +337,7 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 py-8">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 pt-8 pb-24 md:py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-white/50">
             <div className="space-y-1.5 max-w-3xl">
               <p className="font-medium text-white/80">

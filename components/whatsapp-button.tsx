@@ -63,9 +63,9 @@ export function WhatsAppButton() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
       {expanded && (
-        <div className="absolute bottom-16 right-0 bg-[#0f172a] border border-[#c9a962]/30 text-white shadow-2xl p-5 w-64 mb-4 origin-bottom-right animate-in fade-in zoom-in-95 duration-200">
+        <div className="absolute bottom-14 sm:bottom-16 right-0 bg-[#0f172a] border border-[#c9a962]/30 text-white shadow-2xl p-5 w-64 mb-4 origin-bottom-right animate-in fade-in zoom-in-95 duration-200">
           <button
             onClick={() => setExpanded(false)}
             className="absolute top-3 right-3 text-white/40 hover:text-white transition-colors"
@@ -103,7 +103,7 @@ export function WhatsAppButton() {
       <button
         onClick={() => setExpanded((prev) => !prev)}
         aria-label="Contact us on WhatsApp"
-        className={`relative flex items-center justify-center w-14 h-14 rounded-full bg-[#0f172a] border border-[#c9a962]/50 text-[#c9a962] shadow-2xl hover:bg-[#c9a962] hover:text-[#0f172a] hover:shadow-[0_0_24px_rgba(201,169,98,0.3)] transition-all duration-300 ${expanded ? "scale-90 bg-[#c9a962] text-[#0f172a]" : "scale-100"}`}
+        className={`relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#0f172a] border border-[#c9a962]/50 text-[#c9a962] shadow-2xl hover:bg-[#c9a962] hover:text-[#0f172a] hover:shadow-[0_0_24px_rgba(201,169,98,0.3)] transition-all duration-300 ${expanded ? "scale-90 bg-[#c9a962] text-[#0f172a]" : "scale-100"}`}
       >
         {!expanded && (
           <span className="absolute inset-0 rounded-full border border-[#c9a962]/50 animate-ping pointer-events-none duration-1000" />
