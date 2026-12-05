@@ -94,7 +94,7 @@ export function GET(request: NextRequest) {
         "invalid_limit",
         "Invalid parameter: limit",
         `limit must be an integer between 1 and 60; received '${limitRaw}'.`,
-        "Use ?limit=48.",
+        "Use ?limit=52.",
       )
     }
     limit = l

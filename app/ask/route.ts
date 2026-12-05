@@ -94,15 +94,19 @@ function handleAsk(query: string, limit = 6) {
           name: BRAND_NAME,
           url: SITE_URL,
         },
-        offers: {
-          "@type": "AggregateOffer",
-          lowPrice: posPrices.length ? Math.min(...posPrices) : s.fromUsdPerPerson,
-          highPrice: posPrices.length ? Math.max(...posPrices) : s.fromUsdPerPerson,
-          offerCount: posPrices.length || 1,
-          priceCurrency: "USD",
-          url: s.url,
-          description: s.basis,
-        },
+        ...(posPrices.length
+          ? {
+              offers: {
+                "@type": "AggregateOffer",
+                lowPrice: Math.min(...posPrices),
+                highPrice: Math.max(...posPrices),
+                offerCount: posPrices.length,
+                priceCurrency: "USD",
+                url: s.url,
+                description: s.basis,
+              },
+            }
+          : {}),
       },
     }
   })

@@ -6,7 +6,7 @@ import Link from "next/link"
 import { ChevronLeft, ChevronRight, Check, Wind, Grid, Droplets, Lock, Coffee, Scissors, ArrowRight, Maximize2, X, Camera } from "lucide-react"
 import { ShipData } from "../data"
 
-export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData; totalShips?: number }) {
+export default function ShipsClient({ data, totalShips = 52 }: { data: ShipData; totalShips?: number }) {
   const [activeSection, setActiveSection] = useState("overview")
 
   const isUpperMekong = data.corridor === "upper-mekong"
@@ -1017,11 +1017,23 @@ export default function ShipsClient({ data, totalShips = 48 }: { data: ShipData;
                    <p className="text-[#777] text-sm font-light mb-5 min-h-[2.75rem] flex items-center justify-center">{data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap")}</p>
                    <div className="mt-auto w-full">
                      <p className="text-[#8B4A2A] text-sm font-bold tracking-widest uppercase mb-1">
-                       {(data.pricing?.sevenNight?.from ?? 0) > 0 ? `From $${data.pricing.sevenNight.from.toLocaleString()}` : "Bespoke Charter Quote"}
+                       {(data.pricing?.sevenNight?.from ?? 0) > 0
+                         ? `From $${data.pricing.sevenNight.from.toLocaleString()}`
+                         : isDelta || isUpperMekong
+                           ? "Bespoke Charter Quote"
+                           : "Launch Quote on Request"}
                      </p>
-                     <p className="text-[#777] text-[11px] mb-6">{(data.pricing?.sevenNight?.from ?? 0) > 0 ? "per person (twin-share)" : "full-vessel exclusive dates"}</p>
+                     <p className="text-[#777] text-[11px] mb-6">
+                       {(data.pricing?.sevenNight?.from ?? 0) > 0
+                         ? data.slug === "riviera-alba" || data.slug === "mekong-mystique"
+                           ? "per person (full package)"
+                           : "per person (twin-share)"
+                         : isDelta || isUpperMekong
+                           ? "full-vessel exclusive dates"
+                           : "upcoming 2027 departures"}
+                     </p>
                      <Link
-                       href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap"))}&nights=${(data.pricing?.sevenNight?.from ?? 0) > 0 && !isDelta && data.slug !== "mekong-dawn" ? 7 : isDelta ? 1 : 3}`}
+                       href={`/plan-your-journey?ship=${data.slug}&route=${encodeURIComponent(data.pricing?.sevenNight?.route || (isUpperMekong ? "Huay Xai ↔ Vientiane" : "Ho Chi Minh City ↔ Siem Reap"))}&nights=${isDelta ? 1 : data.slug === "mekong-dawn" ? 3 : 7}`}
                        className="w-full bg-navy text-white py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-gold hover:text-navy transition-colors block text-center"
                      >
                         Book With Best Price Guarantee

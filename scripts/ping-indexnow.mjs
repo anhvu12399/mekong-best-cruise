@@ -61,7 +61,7 @@ const URLS = [
   `https://${HOST}/travel-ideas/slow-day`,
   `https://${HOST}/travel-ideas/hate-crowds`,
   `https://${HOST}/travel-ideas/redefining-luxury`,
-  // Full Active Mekong Fleet (48 Vessels)
+  // Full Active Mekong Fleet (52 Vessels)
   `https://${HOST}/ships/aqua-mekong`,
   `https://${HOST}/ships/scenic-spirit`,
   `https://${HOST}/ships/apt-mekong-serenity`,
@@ -81,6 +81,10 @@ const URLS = [
   `https://${HOST}/ships/mekong-prestige`,
   `https://${HOST}/ships/victoria-mekong`,
   `https://${HOST}/ships/mekong-symphony`,
+  `https://${HOST}/ships/rv-lotus`,
+  `https://${HOST}/ships/mekong-romance`,
+  `https://${HOST}/ships/riviera-alba`,
+  `https://${HOST}/ships/mekong-mystique`,
   `https://${HOST}/ships/bassac-pandaw`,
   `https://${HOST}/ships/mekong-pandaw`,
   `https://${HOST}/ships/tonle-pandaw`,

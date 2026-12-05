@@ -138,6 +138,10 @@ const SHIP_STYLE_MAP: Record<string, string> = {
   "mekong-prestige": "Boutique French-Balcony",
   "victoria-mekong": "Eco-Boutique Comfort",
   "mekong-symphony": "Modern Comfort Cruise",
+  "rv-lotus": "Twin-Balcony Classic Premium",
+  "mekong-romance": "Vietnamese-Built Indochine Eco-Luxury (2027)",
+  "riviera-alba": "Boutique All-Suite Luxury (Sept 2027)",
+  "mekong-mystique": "Botanical Super Ship All-Inclusive (2028)",
   "bassac-pandaw": "Classic Teak Expedition",
   "mekong-pandaw": "Expedition Heritage",
   "tonle-pandaw": "Heritage Expedition",
@@ -179,8 +183,10 @@ function representativeSevenNightPrice(s: ShipData): number {
 }
 
 function classifyTier(ship: ShipData): VerifiedShipRecord["tier"] {
+  if (ship.slug === "mekong-mystique" || ship.slug === "gypsy") return "ultra-luxury"
+  if (ship.slug === "mekong-romance" || ship.slug === "riviera-alba") return "modern-luxury"
   const sevenNightFrom = ship.pricing.sevenNight.from
-  if (sevenNightFrom >= 7000 || ship.slug === "gypsy") return "ultra-luxury"
+  if (sevenNightFrom >= 7000) return "ultra-luxury"
   if (sevenNightFrom >= 3600) return "modern-luxury"
   if (sevenNightFrom >= 2400 || ship.slug === "song-xanh-sampan" || ship.slug === "mango-mekong") return "heritage-expedition"
   return "accessible-comfort"
@@ -246,7 +252,11 @@ function toVerifiedShip(ship: ShipData): VerifiedShipRecord {
 
 export const VERIFIED_SHIPS: VerifiedShipRecord[] = Object.values(shipsData)
   .map(toVerifiedShip)
-  .sort((a, b) => representativeSevenNightPrice(shipsData[a.slug]) - representativeSevenNightPrice(shipsData[b.slug]))
+  .sort(
+    (a, b) =>
+      (representativeSevenNightPrice(shipsData[a.slug]) || 999999) -
+      (representativeSevenNightPrice(shipsData[b.slug]) || 999999),
+  )
 
 export const VERIFIED_SHIP_MAP: Record<string, VerifiedShipRecord> = Object.fromEntries(
   VERIFIED_SHIPS.map((s) => [s.slug, s]),
@@ -398,7 +408,11 @@ export function filterShips(input: ShipFilterInput) {
       return { s, score }
     })
     .filter((x) => queryWords.length === 0 || x.score > 1)
-    .sort((a, b) => b.score - a.score || priceForNights(a.s, nights).from - priceForNights(b.s, nights).from)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        (priceForNights(a.s, nights).from || 999999) - (priceForNights(b.s, nights).from || 999999),
+    )
 
   const limit = Math.min(Math.max(input.limit || 20, 1), 60)
   const src = input.source || "api"
@@ -411,7 +425,9 @@ export function formatShipResult(s: VerifiedShipRecord, nights: 3 | 4 | 7 = 7, s
   const isDelta = s.corridor === "mekong-delta"
   const tariffSummary = isDelta
     ? `1N from ${formatUsd(s.pricing.threeNight.from)}${s.pricing.fourNight.from > 0 ? `, 2N from ${formatUsd(s.pricing.fourNight.from)}` : ""} pp`
-    : `from ${formatUsd(tierPrice.from)} per person for ${nights} nights`
+    : tierPrice.from > 0
+      ? `from ${formatUsd(tierPrice.from)} per person (${s.slug === "riviera-alba" ? "13–15D package" : s.slug === "mekong-mystique" ? "15D all-inclusive package" : `${nights} nights`})`
+      : "rates on request (2027 launch programme)"
   return {
     slug: s.slug,
     name: s.name,
@@ -603,8 +619,10 @@ export function estimateCruiseBudget(opts: {
     seasonality: seasonInfo,
     summary:
       pool.length === 1
-        ? `${scopeLabel} starts from ${formatUsd(lowPerPerson)} per person (${formatUsd(lowPerPerson * guests)} for ${guests} ${guests === 1 ? "guest" : "guests"}) for ${nights} nights on ${priceForNights(pool[0], nights).route}. Verified November 2026; flights excluded.`
-        : `Verified ${nights}-night ${scopeLabel} river cruises range from ${formatUsd(lowPerPerson)} to ${formatUsd(highPerPerson)} per person (median ${formatUsd(typicalPerPerson)} pp, or ${formatUsd(typicalPerPerson * guests)} for ${guests} ${guests === 1 ? "guest" : "guests"}) across ${pool.length} vessels reviewed November 2026. Flights excluded.`,
+        ? lowPerPerson > 0
+          ? `${scopeLabel} starts from ${formatUsd(lowPerPerson)} per person (${formatUsd(lowPerPerson * guests)} for ${guests} ${guests === 1 ? "guest" : "guests"}) on ${priceForNights(pool[0], nights).route}. Verified December 2026; flights excluded.`
+          : `${scopeLabel} operates upcoming 2027 sailings on ${priceForNights(pool[0], nights).route} with customized launch rates on request.`
+        : `Verified ${nights}-night ${scopeLabel} river cruises range from ${formatUsd(lowPerPerson)} to ${formatUsd(highPerPerson)} per person (median ${formatUsd(typicalPerPerson)} pp, or ${formatUsd(typicalPerPerson * guests)} for ${guests} ${guests === 1 ? "guest" : "guests"}) across ${pool.length} vessels reviewed December 2026. Flights excluded.`,
     matchingShips,
     nextSteps: {
       prefilledQuoteUrl,

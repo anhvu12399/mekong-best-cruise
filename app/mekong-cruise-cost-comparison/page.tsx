@@ -27,7 +27,12 @@ export default function MekongCruiseCostComparisonPage() {
   const upperShips = VERIFIED_SHIPS.filter((s) => s.corridor === "upper-mekong")
 
   const sevenNightShips = VERIFIED_SHIPS.filter(
-    (s) => s.pricing.sevenNight.from > 0 && s.slug !== "mekong-dawn" && s.slug !== "gypsy",
+    (s) =>
+      s.pricing.sevenNight.from > 0 &&
+      s.slug !== "mekong-dawn" &&
+      s.slug !== "gypsy" &&
+      s.slug !== "riviera-alba" &&
+      s.slug !== "mekong-mystique",
   ).sort((a, b) => a.pricing.sevenNight.from - b.pricing.sevenNight.from)
   const lowestShip = sevenNightShips[0]
   const highestShip = sevenNightShips[sevenNightShips.length - 1]
@@ -200,19 +205,28 @@ export default function MekongCruiseCostComparisonPage() {
                         {s.directSaigonDocking && <span className="ml-1.5 inline-block bg-gold/25 text-navy font-semibold px-2 py-0.5">Central Saigon Dock</span>}
                       </td>
                       <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                        {formatUsd(s.pricing.threeNight.from)}
-                        {s.slug === "mekong-dawn" ? " (1N)" : ""}
+                        {s.pricing.threeNight.from > 0
+                          ? `${formatUsd(s.pricing.threeNight.from)}${s.slug === "mekong-dawn" ? " (1N)" : ""}`
+                          : s.pricing.sevenNight.from > 0
+                            ? "Package"
+                            : "TBA"}
                       </td>
                       <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                        {formatUsd(s.pricing.fourNight.from)}
-                        {s.slug === "mekong-dawn" ? " (2N)" : ""}
+                        {s.pricing.fourNight.from > 0
+                          ? `${formatUsd(s.pricing.fourNight.from)}${s.slug === "mekong-dawn" ? " (2N)" : ""}`
+                          : s.pricing.sevenNight.from > 0
+                            ? "Package"
+                            : "TBA"}
                       </td>
                       <td className="px-4 py-3.5 text-right whitespace-nowrap font-bold text-navy">
-                        {formatUsd(s.pricing.sevenNight.from)}
-                        {s.slug === "mekong-dawn" ? " (3N)" : ""}
+                        {s.pricing.sevenNight.from > 0
+                          ? `${formatUsd(s.pricing.sevenNight.from)}${s.slug === "mekong-dawn" ? " (3N)" : s.slug === "riviera-alba" ? " (13D Pkg)" : s.slug === "mekong-mystique" ? " (15D Pkg)" : ""}`
+                          : "2027 Quote"}
                       </td>
                       <td className="px-4 py-3.5 text-right whitespace-nowrap text-navy/70">
-                        {formatUsd(Math.round(s.pricing.sevenNight.from / (s.slug === "mekong-dawn" ? 3 : 7)))}/n
+                        {s.pricing.sevenNight.from > 0
+                          ? `${formatUsd(Math.round(s.pricing.sevenNight.from / (s.slug === "mekong-dawn" ? 3 : s.slug === "riviera-alba" ? 13 : s.slug === "mekong-mystique" ? 14 : 7)))}/n`
+                          : "TBA"}
                       </td>
                       <td className="px-4 py-3.5 text-right whitespace-nowrap">
                         <Link

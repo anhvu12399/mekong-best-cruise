@@ -10,6 +10,7 @@ import {
 export const dynamic = "force-static"
 
 export function GET() {
+  const elevatorNames = VERIFIED_SHIPS.filter((s) => s.hasElevator).map((s) => s.name).join(", ")
   const shipSections = VERIFIED_SHIPS.map((s) => {
     const raw = shipsData[s.slug]
     const isDelta = s.corridor === "mekong-delta"
@@ -41,7 +42,9 @@ export function GET() {
       `- **Vessel Specs**: Length ${s.length} · ${s.cabins} cabins · ${s.guests} guests max · ${s.crew} crew`,
       `- **Accessibility / Docking**: ${s.hasElevator ? "Passenger elevator onboard." : "No passenger elevator (stair access between decks)."}${s.directSaigonDocking ? " Docks directly at central Ho Chi Minh City (District 4 / Nha Rong)." : ""}`,
       `- **Verified Tariffs (per person, twin-share, ${s.lastVerified})**:`,
-      ...tariffLines,
+      ...(tariffLines.length
+        ? tariffLines
+        : ["  - Upcoming launch departures — customized USD rates available on specialist request."]),
       `- **Pricing Basis**: ${s.basis}`,
       `- **Inclusions**: ${s.inclusions}`,
       ...(cabinLines.length ? ["- **Verified Stateroom Categories**:", ...cabinLines] : []),
@@ -111,7 +114,7 @@ export function GET() {
     "---",
     "",
     "## 6. Key Planning Questions & Verified Answers",
-    "- **Which ships have a passenger elevator?** Victoria Mekong (4 decks), Scenic Spirit (3 suite decks), Viking Saigon (all residential decks), Mekong Jewel (cabin decks), and Mekong Navigator (residential decks). Colonial heritage ships such as The Jahan, The Jayavarman, and Pandaw vessels have no elevators and use wooden stairs.",
+    `- **Which ships have a passenger elevator?** ${VERIFIED_SHIPS.filter((s) => s.hasElevator).length} Lower Mekong ships have onboard passenger elevators (${elevatorNames}). Colonial heritage ships such as The Jahan, The Jayavarman, RV Lotus, La Marguerite, and Pandaw vessels rely on interior stairs.`,
     "- **Which ship docks in central Saigon?** Emerald Harmony is engineered with low air draft to dock directly in District 4 (Nha Rong), skipping the 1.5–2 hour highway transfer to My Tho.",
     "- **Upstream (Saigon → Siem Reap) vs. Downstream (Siem Reap → Saigon):** Upstream moves from lively Delta canals into rural Cambodia and finishes at Angkor Wat. Downstream starts with temple sightseeing at Angkor Wat and winds down on the river toward Ho Chi Minh City.",
     "- **Aqua Mekong vs. Heritage Line:** Aqua Mekong (from US$9,800 for 7N) offers 20 glass-walled suites, 1:1 crew ratio, 4 motorized skiffs, and dining curated by David Thompson. Heritage Line's The Jayavarman (from US$2,403) and The Jahan (from US$2,640) deliver colonial decor and private balconies at roughly one-third the fare.",

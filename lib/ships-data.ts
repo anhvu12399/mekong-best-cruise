@@ -547,6 +547,62 @@ const ALL_VIETNAM_CAMBODIA_SHIPS: Ship[] = [
     image: "/images/mango_cruise_exterior.jpg",
     highlights: ["Exclusively operates deeper Ben Tre canals", "2 to 4 timber staterooms (max 8 guests)", "Open-air bow sunbed deck", "Handmade breakfast & family farm lunches"],
   },
+  {
+    id: "rv-lotus",
+    name: "RV Lotus",
+    type: "Premium All-Suite",
+    style: "Twin balconies in every single stateroom",
+    guests: 108,
+    cabins: 54,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Twin balconies in every suite across four intimate Indochine decks.",
+    description:
+      "Travelmarvel's dedicated 92.5m Mekong vessel carrying 108 guests across 54 outside suites—all featuring both French balconies and outside step-out balconies, an outdoor pool, Saigon Lounge, and Lotus Spa.",
+    image: "/images/rv_lotus_exterior.jpg",
+    highlights: ["Every suite has twin indoor & outdoor balconies", "58 m² forward Mekong Suites with whirlpool bath", "Complimentary beer & wine at lunch/dinner", "Sun Deck pool, Lotus Spa & Le Việt Nam Café"],
+  },
+  {
+    id: "mekong-romance",
+    name: "Mekong Romance",
+    type: "Indochine Eco-Luxury",
+    style: "Vietnamese-built 93.3m ship with 40 m² infinity pool",
+    guests: 64,
+    cabins: 32,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Vietnamese-built Indochine luxury with an infinity pool and solar hybrid power.",
+    description:
+      "Newly built in Ho Chi Minh City by SSIC for Focus Travel & Rivages du Monde—featuring 32 balcony suites from 30 m², three 4-star restaurants, solar eco-power, and a rooftop infinity pool.",
+    image: "/images/mekong_romance_exterior.jpg",
+    highlights: ["All cabins 30 m²+ with private balconies", "40 m² rooftop infinity swimming pool", "Inspired by Huynh Thuy Le Ancient House", "Three Asian & European gourmet restaurants"],
+  },
+  {
+    id: "riviera-alba",
+    name: "Riviera Alba",
+    type: "Contemporary All-Suite",
+    style: "Fifty guests across twenty-five suites (Debut Sept 2027)",
+    guests: 50,
+    cabins: 25,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Fifty guests across twenty-five suites — Riviera Travel's boutique Mekong debut.",
+    description:
+      "Riviera Travel's first ship engineered outside Europe, pairing 25 Vista and 55 m² Prestige Suites with a Sun Deck jet pool, Jacuzzi, Saigon Bar Lounge, and ultra-shallow Mekong draft.",
+    image: "/images/riviera_alba_exterior.jpg",
+    highlights: ["Intimate 50-guest capacity (32 crew)", "55 m² Prestige Suites with butler service", "Sun Deck jet pool, Jacuzzi & walking track", "Complimentary drinks with onboard meals"],
+  },
+  {
+    id: "mekong-mystique",
+    name: "Mekong Mystique",
+    type: "Ultra-Luxury Super Ship",
+    style: "Uniworld botanical Indochine Super Ship (Debut 2028)",
+    guests: 68,
+    cabins: 34,
+    regions: ["Vietnam Mekong", "Cambodia Mekong"],
+    tagline: "Botanical 1930s Indochine opulence with Uniworld's first two-story mosaic pool deck.",
+    description:
+      "Uniworld's 34-suite botanical flagship designed by Madame Diep Ngoc Le featuring Uniworld's first two-story floral mosaic pool terrace, 82.6 m² Royal Bow Suites, and all-inclusive luxury.",
+    image: "/images/mekong_mystique_exterior.jpg",
+    highlights: ["All-suite ship from 347 to 889 sq ft", "First two-story Sun Deck & mosaic pool", "All-inclusive drinks, excursions & gratuities", "Royal & Grand Suites with private butlers"],
+  },
 ]
 
 const LAOS_SHIPS: Ship[] = [

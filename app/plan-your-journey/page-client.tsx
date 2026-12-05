@@ -267,7 +267,7 @@ export default function PlanYourJourneyClient({ shipOptions }: { shipOptions: Sh
               href="/mekong-cruise-cost-comparison"
               className="inline-flex items-center gap-2 bg-navy text-cream px-7 py-3.5 text-xs font-bold tracking-wider uppercase hover:bg-navy/85 transition-colors"
             >
-              Compare All 48 Ships <ArrowRight size={15} />
+              Compare All 52 Ships <ArrowRight size={15} />
             </Link>
             <Link
               href="/"

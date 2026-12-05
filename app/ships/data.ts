@@ -4837,6 +4837,507 @@ export const shipsData: Record<string, ShipData> = {
       "/images/gypsy_bathroom.jpg"
     ],
   },
+
+  "rv-lotus": {
+    slug: "rv-lotus",
+    name: "RV Lotus",
+    operator: "Travelmarvel (APT Travel Group)",
+    operatorNote: "APT Travelmarvel's dedicated 54-suite premium Mekong river cruiser operating weekly 7-night Vietnam–Cambodia sailings across the 2026–2029 seasons.",
+    tagline: "Twin balconies in every suite across four intimate Indochine decks.",
+    heroImage: "/images/rv_lotus_exterior.jpg",
+    corridor: "lower-mekong",
+    pricingLabels: ["3 Nights (Saigon Segment)", "4 Nights (Cambodia Segment)", "8D/7N Majestic Mekong"],
+    pricing: {
+      threeNight: { from: 1290, route: "Ho Chi Minh City ↔ Phnom Penh (Seasonal Split)" },
+      fourNight: { from: 1590, route: "Phnom Penh ↔ Siem Reap (Seasonal Split)" },
+      sevenNight: { from: 2585, route: "Ho Chi Minh City ↔ Siem Reap (8 Days / 7 Nights)" },
+      basis: "Per person, twin-share Deluxe Twin Balcony Suite (cruise-only equivalent)",
+      inclusions: "21 gourmet meals onboard, selected international wine, local beer & soft drinks at lunch and dinner, shore excursions, Tour Director & port fees.",
+      lastVerified: "December 2026",
+    },
+    stats: {
+      length: "92.5m",
+      cabins: "54",
+      guests: "108",
+      crew: "50",
+    },
+    overview: {
+      title: "Travelmarvel's Twin-Balcony Mekong Flagship",
+      description: "Purpose-built for shallow-water Vietnam and Cambodia cruising (launched 2011, extensively refitted 2016), the 92.5-meter RV Lotus welcomes up to 108 guests across 54 outside suites—every single stateroom fitted with both an indoor French balcony and a private step-out veranda.",
+    },
+    design: {
+      title: "Teak & Lacquer Craftsmanship with Four Scenic Decks",
+      description: "Inspired by French-colonial Mekong estates, RV Lotus blends dark tropical hardwood trim, bright panoramic dining salons, the forward Saigon Lounge & Bar, Le Việt Nam Café, and an open-air Sun Deck pool.",
+      image: "/images/rv_lotus_lounge.jpg",
+    },
+    suites: {
+      title: "54 All-Outside Suites Featuring Dual French & Outside Balconies",
+      description: "Accommodations span 21 m² Deluxe Twin Balcony Suites across Tonle and Sadec decks, 26.9 m² Sadec Suites with whirlpool tubs, and sprawling 58 m² forward Mekong Suites with private terraces.",
+      image: "/images/rv_lotus_deluxe_suite.jpg",
+      amenities: [
+        "Every suite includes twin indoor & outdoor balconies",
+        "Sun Deck outdoor pool & loungers",
+        "Lotus Spa, Fitness Centre & Activity Room",
+        "Complimentary wine, beer & soft drinks with meals"
+      ],
+    },
+    cabins: [
+      {
+        id: "deluxe-twin-balcony-tonle",
+        name: "Deluxe Twin Balcony Suite (Tonle Deck · Cat. B/C)",
+        deck: "Tonle Deck (Main)",
+        size: "21 m² (226 sq ft)",
+        balconyType: "Indoor French balcony + private step-out outside balcony",
+        bedOrientation: "Convertible king or twin beds angled toward dual glass doors",
+        bathroom: "En-suite walk-in shower with Vietnamese botanical toiletries",
+        image: "/images/rv_lotus_deluxe_suite.jpg",
+        imageAlt: "RV Lotus Travelmarvel Deluxe Twin Balcony Suite with twin indoor-outdoor balconies",
+        description: "Generous entry-level stateroom close to the Mekong Restaurant and reception with both an indoor viewing salon and an open-air veranda.",
+        features: ["Twin indoor/outdoor balconies", "Climate control & minibar", "Writing desk & wardrobe", "Flat-screen infotainment"]
+      },
+      {
+        id: "deluxe-twin-balcony-saigon",
+        name: "Superior Twin Balcony Suite (Saigon/Sadec Deck · Cat. A/B+)",
+        deck: "Sadec & Saigon Decks",
+        size: "21 m² (226 sq ft)",
+        balconyType: "Elevated indoor French balcony + outdoor teak veranda",
+        bedOrientation: "Convertible king or twin river-facing bed setup",
+        bathroom: "Private en-suite bathroom with glass-enclosed rain shower",
+        image: "/images/rv_lotus_river_view.jpg",
+        imageAlt: "RV Lotus gliding along palm-lined Mekong tributaries in Cambodia and Vietnam",
+        description: "Elevated midship positioning near the Saigon Lounge & Bar and Le Việt Nam Café, offering heightened panoramic perspectives along the riverbanks.",
+        features: ["Prime midship elevation", "Easy lounge & café access", "Private step-out balcony", "In-room safe & hairdryer"]
+      },
+      {
+        id: "sadec-twin-balcony-suite",
+        name: "Sadec Twin Balcony Suite (Cat. S)",
+        deck: "Sadec Deck (Upper)",
+        size: "26.9 m² (290 sq ft)",
+        balconyType: "Expanded French balcony + private outside veranda with chairs",
+        bedOrientation: "Queen or twin bedding overlooking Sadec & Tonle vistas",
+        bathroom: "Upgraded bathroom featuring full shower and separate spa bath",
+        image: "/images/rv_lotus_sadec_suite.jpg",
+        imageAlt: "RV Lotus Sadec Twin Balcony Suite spacious lounge and balcony",
+        description: "Substantially wider upper-deck suite offering extra lounge seating, bespoke teak joinery, and a soaking whirlpool tub for unwinding after excursions.",
+        features: ["26.9 m² expanded layout", "En-suite spa bath & shower", "Separate sitting lounge", "Upper-deck river views"]
+      },
+      {
+        id: "mekong-suite-lotus",
+        name: "Mekong Suite (Cat. MK)",
+        deck: "Mekong Deck (Deck 3)",
+        size: "58 m² (624 sq ft)",
+        balconyType: "Massive private outdoor wrap terrace with sun loungers",
+        bedOrientation: "Fixed king bed inside dedicated forward/aft master suite",
+        bathroom: "Dual en-suite washrooms with luxury whirlpool spa tub & rain shower",
+        image: "/images/rv_lotus_mekong_suite.jpg",
+        imageAlt: "RV Lotus 58 sqm Mekong Suite private balcony terrace lifestyle",
+        description: "The pinnacle suite aboard RV Lotus featuring a separate indoor entertainment salon, two full bathrooms, whirlpool spa bath, and private open-air lounging terrace.",
+        features: ["58 m² flagship suite", "Separate lounge & entertainment zone", "Private outdoor sun loungers", "Whirlpool spa tub & twin en-suites"]
+      }
+    ],
+    decks: [
+      {
+        name: "Sun Deck (Deck 4)",
+        description: "Open-air observation terrace crowned with a refreshing swimming pool, cushioned sun loungers, and wheelhouse vistas.",
+        features: ["Outdoor Swimming Pool", "Panoramic Sun Loungers", "Open-Air Viewing Terrace"]
+      },
+      {
+        name: "Mekong Deck (Deck 3)",
+        description: "Home to the 58 m² Mekong Suites, tranquil Lotus Spa & Wellness Centre, and Fitness Centre.",
+        features: ["Mekong Suites", "Lotus Spa Centre", "Fitness Studio"]
+      },
+      {
+        name: "Sadec Deck (Deck 2)",
+        description: "Elevated social hub housing the forward Saigon Lounge & Bar, Le Việt Nam Café, and Sadec Twin Balcony Suites.",
+        features: ["Saigon Lounge & Bar", "Le Việt Nam Café", "Sadec Balcony Suites"]
+      },
+      {
+        name: "Tonle Deck (Deck 1)",
+        description: "Waterline arrival deck containing Reception, Gift Shop, Activity Room, Mekong Restaurant, and Deluxe Twin Balcony Suites.",
+        features: ["Mekong Restaurant", "Reception & Activity Room", "Deluxe Twin Balcony Suites"]
+      }
+    ],
+    dining: {
+      title: "Mekong Restaurant & Le Việt Nam Café",
+      description: "Fresh regional specialties prepared daily with Mekong market produce alongside Western classics inside the panoramic Mekong Restaurant, paired with complimentary wines and local beers at lunch and dinner.",
+      image: "/images/rv_lotus_dining.jpg",
+    },
+    gallery: [
+      "/images/rv_lotus_exterior.jpg",
+      "/images/rv_lotus_pool.jpg",
+      "/images/rv_lotus_dining.jpg",
+      "/images/rv_lotus_lounge.jpg",
+      "/images/rv_lotus_cafe_bar.jpg",
+      "/images/rv_lotus_deluxe_suite.jpg",
+      "/images/rv_lotus_sadec_suite.jpg",
+      "/images/rv_lotus_mekong_suite.jpg",
+      "/images/rv_lotus_bathroom.jpg",
+      "/images/rv_lotus_river_view.jpg"
+    ],
+  },
+
+  "mekong-romance": {
+    slug: "mekong-romance",
+    name: "Mekong Romance",
+    operator: "Focus Travel Group / Rivages du Monde",
+    operatorNote: "Vietnam's landmark 93.3-meter domestically engineered 5-star Mekong ship (launched Sept 2026 in HCMC by SSIC; debuting 2027 in partnership with Rivages du Monde).",
+    tagline: "Vietnamese-built Indochine luxury with an infinity pool and solar hybrid power.",
+    heroImage: "/images/mekong_romance_exterior.jpg",
+    corridor: "lower-mekong",
+    pricingLabels: ["Lower Mekong (On Request)", "Cambodia Segment (On Request)", "2027 Launch Programme"],
+    pricing: {
+      threeNight: { from: 0, route: "Ho Chi Minh City ↔ Phnom Penh (2027 Schedule)" },
+      fourNight: { from: 0, route: "Phnom Penh ↔ Siem Reap / Tonle Sap" },
+      sevenNight: { from: 0, route: "Ho Chi Minh City ↔ Siem Reap (Full Voyage)" },
+      basis: "Upcoming 2027 launch fares — request specialist quote for Rivages du Monde & Focus Travel departures",
+      inclusions: "All meals across three panoramic restaurants, private-balcony suite accommodation, guided Indochina shore excursions, Sky Deck & infinity pool access.",
+      lastVerified: "December 2026",
+    },
+    stats: {
+      length: "93.3m",
+      cabins: "32",
+      guests: "64",
+      crew: "46",
+    },
+    overview: {
+      title: "Indochine Heritage Architecture Meets Low-Emission Marine Engineering",
+      description: "Designed by VISEC and constructed at Saigon Shipbuilding Industry Company (SSIC) in Ho Chi Minh City (launched September 2026), the 93.3m × 14.1m Mekong Romance draws direct inspiration from Sa Dec's historic Huynh Thuy Le Ancient House—combining IMO Tier II eco-engines and solar power with an expansive rooftop infinity pool.",
+    },
+    design: {
+      title: "Huynh Thuy Le Colonial Motifs & Rooftop Infinity Pool",
+      description: "Sculpted teak paneling, blue-and-white Indochine botanical porcelain art, arched panoramic salons, and an open-air Sky Deck crowned by a 40 m² infinity-edge swimming pool overlooking sunset riverbanks.",
+      image: "/images/mekong_romance_pool.jpg",
+    },
+    suites: {
+      title: "32 Oversized Balcony Suites Starting at 30 m²",
+      description: "Every single stateroom exceeds 30 m² with floor-to-ceiling windows and a private river-facing balcony—spanning Deluxe Balcony Staterooms, Junior Balcony Suites, and corner Armateur Owner's Suites with clawfoot river-view soaking tubs.",
+      image: "/images/mekong_romance_armateur_suite.jpg",
+      amenities: [
+        "All cabins 30 m²+ with private balconies",
+        "40 m² rooftop infinity swimming pool & Sky Deck",
+        "Three 4-star Asian & European restaurants",
+        "Solar power system & IMO Tier II low-emission engines"
+      ],
+    },
+    cabins: [
+      {
+        id: "deluxe-balcony-romance",
+        name: "Deluxe Balcony Cabin",
+        deck: "Main & Upper Decks",
+        size: "30 m² (323 sq ft)",
+        balconyType: "Private furnished river balcony with floor-to-ceiling sliding glass",
+        bedOrientation: "Convertible king or twin bed set opposite botanical crane murals",
+        bathroom: "Marble-and-teak en-suite walk-in shower with Indochine vanity",
+        image: "/images/mekong_romance_deluxe.jpg",
+        imageAlt: "Mekong Romance Deluxe Balcony Cabin with crane botanical headboard",
+        description: "Generous entry-level sanctuary styled in deep walnut tones, porcelain lamps, and tranquil Vietnamese crane artwork opening straight onto your private veranda.",
+        features: ["Minimum 30 m² footprint", "Private step-out balcony", "Quiet AC & bedside charging", "Botanical porcelain accents"]
+      },
+      {
+        id: "junior-suite-romance",
+        name: "Junior Suite Balcony",
+        deck: "Upper Deck",
+        size: "38 m² (409 sq ft)",
+        balconyType: "Elevated private upper-deck balcony with outdoor lounge seating",
+        bedOrientation: "Elevated king or twin suite with separate window sitting lounge",
+        bathroom: "Spacious tiled en-suite rain shower & dual vanity basins",
+        image: "/images/mekong_romance_junior_suite.jpg",
+        imageAlt: "Mekong Romance Junior Suite Balcony with river-view lounge seating",
+        description: "Expansive upper-deck suites adding an extended riverside reading lounge, writing desk, and uninterrupted sightlines along the Tien and Tonle Sap rivers.",
+        features: ["Elevated Upper Deck vantage", "Expanded river-view sofa salon", "Private furnished balcony", "Priority shore tenders"]
+      },
+      {
+        id: "suite-armateur-romance",
+        name: "Suite Armateur (Owner's Suite)",
+        deck: "Upper Deck Bow / Stern",
+        size: "52 m²+ (560 sq ft+)",
+        balconyType: "Expansive private corner terrace with shaded daybeds",
+        bedOrientation: "Private master bedroom separate from colonial parlor living room",
+        bathroom: "Signature arched window salon housing a freestanding clawfoot soaking tub",
+        image: "/images/mekong_romance_armateur_suite.jpg",
+        imageAlt: "Mekong Romance Suite Armateur Owner Living Parlor and Sofa Salon",
+        description: "The ship's architectural centerpiece—featuring a separate French-Indochine parlor salon, wraparound river windows, and a dramatic freestanding porcelain bath framed in carved timber arches.",
+        features: ["Separate bedroom & living salon", "Clawfoot bathtub facing river", "Complimentary laundry & pressing", "Dedicated concierge care"]
+      }
+    ],
+    decks: [
+      {
+        name: "Sky & Pool Deck",
+        description: "Open-air leisure sanctuary anchored by the Mekong's landmark rooftop infinity pool, shaded sunbeds, cocktail service, and Spa & Fitness pavilion.",
+        features: ["40 m² Infinity Swimming Pool", "Sky Deck Loungers", "Wellness Spa & Fitness Room"]
+      },
+      {
+        name: "Upper Deck",
+        description: "Home to the signature Suite Armateur, Junior Balcony Suites, panoramic Salon Lounge Bar, and sunset observation bow terrace.",
+        features: ["Armateur & Junior Suites", "Bar Salon Lounge", "Panoramic Observation Windows"]
+      },
+      {
+        name: "Main Heritage Deck",
+        description: "Features Deluxe Balcony Cabins (30 m²+), colonial Foyer & Reception Atrium, boutique gallery, and three 4-star Asian & European dining salons.",
+        features: ["Grand Foyer & Reception", "Indochine Fine Dining Restaurants", "Deluxe Balcony Cabins"]
+      }
+    ],
+    dining: {
+      title: "Three Indochine Asian & European Restaurants",
+      description: "Set beneath dark coffered teak ceilings and lotus brass chandeliers, Mekong Romance showcases multi-course French-Indochine gastronomy and Delta seafood across three curated dining venues.",
+      image: "/images/mekong_romance_dining.jpg",
+    },
+    gallery: [
+      "/images/mekong_romance_exterior.jpg",
+      "/images/mekong_romance_pool.jpg",
+      "/images/mekong_romance_dining.jpg",
+      "/images/mekong_romance_lounge.jpg",
+      "/images/mekong_romance_bar.jpg",
+      "/images/mekong_romance_foyer.jpg",
+      "/images/mekong_romance_deluxe.jpg",
+      "/images/mekong_romance_junior_suite.jpg",
+      "/images/mekong_romance_armateur_suite.jpg",
+      "/images/mekong_romance_bathroom.jpg"
+    ],
+  },
+
+  "riviera-alba": {
+    slug: "riviera-alba",
+    name: "Riviera Alba",
+    operator: "Riviera Travel",
+    operatorNote: "Riviera Travel's first ship built outside Europe (maiden voyage September 2027), custom-designed for 50 guests sailing between Saigon and Siem Reap.",
+    tagline: "Fifty guests across twenty-five suites — Riviera Travel's boutique Mekong debut.",
+    heroImage: "/images/riviera_alba_exterior.jpg",
+    corridor: "lower-mekong",
+    pricingLabels: ["Short Cruise Split (Quote)", "Cambodia Split (Quote)", "13–15D Vietnam & Cambodia Package"],
+    pricing: {
+      threeNight: { from: 0, route: "Included in 13N / 15D Riviera Programme" },
+      fourNight: { from: 0, route: "Included in 13N / 15D Riviera Programme" },
+      sevenNight: { from: 5049, route: "Ho Chi Minh City ↔ Siem Reap (13N / 15D Package Rate)" },
+      basis: "Per person package rate (from US$5,049 USD / £5,339 UK incl. flights) on inaugural 2027 sailings",
+      inclusions: "All meals onboard (buffet breakfast, set-menu lunch & dinner), complimentary local wine, beer & soft drinks at meals, daily sundowners, excursions & transfers.",
+      lastVerified: "December 2026",
+    },
+    stats: {
+      length: "69.5m",
+      cabins: "25",
+      guests: "50",
+      crew: "32",
+    },
+    overview: {
+      title: "All-Suite Low-Draft Intimacy Designed Outside Europe for the First Time",
+      description: "Debuting in September 2027, the 69.5-meter Riviera Alba carries at most 50 guests in 25 suites backed by 32 crew (a standout 1.56:1 guest-to-crew ratio). Engineered with an ultra-shallow draft for low-water Mekong tributaries, it blends contemporary light timber comfort with a Sun Deck jet pool, Jacuzzi, Saigon Bar, and complimentary drinks with meals.",
+    },
+    design: {
+      title: "Contemporary Light Woods, Saigon Lounge Bar & Dusk Sun Deck",
+      description: "Flooded with natural Mekong light through floor-to-ceiling glass in the Main Restaurant, Saigon Lounge Bar, and quiet library, transitioning effortlessly outdoors to a landscaped walking track and jet-pool deck.",
+      image: "/images/riviera_alba_sundeck.jpg",
+    },
+    suites: {
+      title: "25 Spacious All-Suite Retreats (27 m² to 55 m²)",
+      description: "Divided into French-balcony Main and Upper Deck Vista Suites (27 m² / 290 sq ft) and two grand 55 m² (592 sq ft) Upper Deck Prestige Suites complete with private walk-out terraces, spa tubs, and daily butler service.",
+      image: "/images/riviera_alba_vista_suite.jpg",
+      amenities: [
+        "All-suite ship with minimum 27 m² Vista Suites",
+        "Sun Deck jet pool, Jacuzzi & walking track",
+        "Complimentary wine, beer & soft drinks with meals",
+        "Daily butler service in 55 m² Prestige Suites"
+      ],
+    },
+    cabins: [
+      {
+        id: "vista-suite-main",
+        name: "Vista Suite (Main Deck · Cat. MV)",
+        deck: "Main Deck (Midship)",
+        size: "27 m² (290 sq ft)",
+        balconyType: "Floor-to-ceiling sliding glass doors opening to a French balcony",
+        bedOrientation: "Queen or convertible twin beds with dedicated sitting lounge",
+        bathroom: "Contemporary walk-in rain shower with luxury botanical bath products",
+        image: "/images/riviera_alba_vista_suite.jpg",
+        imageAlt: "Riviera Alba Vista Suite with woven rattan headboard and panoramic river window",
+        description: "Bright 27 m² midship suite steps away from the Main Restaurant and Spa, dressed in pale oak, woven cane headboards, and unobstructed panoramic glass.",
+        features: ["27 m² generous footprint", "French-style sliding balcony", "Individual AC, TV & minibar", "Complimentary Wi-Fi & safe"]
+      },
+      {
+        id: "vista-suite-upper",
+        name: "Vista Suite (Upper Deck · Cat. UV)",
+        deck: "Upper Deck",
+        size: "27 m² (290 sq ft)",
+        balconyType: "Elevated floor-to-ceiling French balcony with river seating corner",
+        bedOrientation: "Queen or convertible twin beds aligned for high-bank vistas",
+        bathroom: "Modern en-suite walk-in shower, dressing mirror & luxury robes",
+        image: "/images/riviera_alba_upper_vista.jpg",
+        imageAlt: "Riviera Alba Upper Deck Vista Suite river-view dressing desk and lounge",
+        description: "Set cleanly along the quiet forward Upper Deck adjacent to Reception, Library Café, and Saigon Bar Lounge for sweeping elevated Mekong horizons.",
+        features: ["Elevated Upper Deck quietness", "Direct Saigon Bar & Library access", "French balcony river views", "Dedicated desk & lounge chair"]
+      },
+      {
+        id: "prestige-suite-alba",
+        name: "Prestige Suite (Upper Deck · Cat. PS)",
+        deck: "Upper Deck",
+        size: "55 m² (592 sq ft)",
+        balconyType: "Private sit-out exterior balcony furnished with outdoor table & chairs",
+        bedOrientation: "Master king/twin sleeping sanctuary plus separate private lounge parlor",
+        bathroom: "Grand en-suite spa bathtub, separate walk-in rain shower & double vanity",
+        image: "/images/riviera_alba_prestige_lounge.jpg",
+        imageAlt: "Riviera Alba 55 sqm Prestige Suite private living lounge parlor",
+        description: "Limited to just two suites aboard Riviera Alba—doubling the footprint to 55 m² with a separate lounge, private outdoor veranda, whirlpool bath, and attentive daily butler service.",
+        features: ["Limited to only 2 suites onboard", "Daily private butler service", "Separate living room & spa tub", "Private furnished outdoor balcony"]
+      }
+    ],
+    decks: [
+      {
+        name: "Sun Deck",
+        description: "Open-air sanctuary equipped with a refreshing jet pool, outdoor Jacuzzi, perimeter walking track, and shaded day loungers.",
+        features: ["Jet Pool & Outdoor Jacuzzi", "Open-Air Walking Track", "Shaded Sunset Loungers"]
+      },
+      {
+        name: "Upper Deck",
+        description: "Houses the ship's two 55 m² Prestige Suites and Upper Vista Suites forward of Reception, Coffee/Tea Lounge, Library, Gift Shop, Spa, and Saigon Bar.",
+        features: ["Saigon Bar & Lounge", "Spa, Library & Coffee Lounge", "Prestige & Upper Vista Suites"]
+      },
+      {
+        name: "Main Deck",
+        description: "Features the light-filled Main Panoramic Restaurant aft and quiet midship Main Deck Vista Suites at waterline level.",
+        features: ["Panoramic Main Restaurant", "Midship Vista Suites", "Medical & Guest Services"]
+      }
+    ],
+    dining: {
+      title: "Main Panoramic Restaurant & Complimentary Wine Pairings",
+      description: "Start the day with an expansive breakfast buffet before seated regional Asian specialties and European classics for lunch and dinner—accompanied by complimentary local wines, beer, and soft drinks.",
+      image: "/images/riviera_alba_restaurant.jpg",
+    },
+    gallery: [
+      "/images/riviera_alba_exterior.jpg",
+      "/images/riviera_alba_aerial.jpg",
+      "/images/riviera_alba_sundeck.jpg",
+      "/images/riviera_alba_restaurant.jpg",
+      "/images/riviera_alba_bistro.jpg",
+      "/images/riviera_alba_vista_suite.jpg",
+      "/images/riviera_alba_upper_vista.jpg",
+      "/images/riviera_alba_prestige_lounge.jpg",
+      "/images/riviera_alba_evening.jpg"
+    ],
+  },
+
+  "mekong-mystique": {
+    slug: "mekong-mystique",
+    name: "Mekong Mystique",
+    operator: "Uniworld Boutique River Cruises / Lotus Cruises",
+    operatorNote: "Uniworld's next-generation 34-suite French-Indochine Super Ship (debuting September 2028) designed by Madame Diep Ngoc Le alongside sister ship Mekong Jewel.",
+    tagline: "Botanical 1930s Indochine opulence with Uniworld's first two-story mosaic pool deck.",
+    heroImage: "/images/mekong_mystique_exterior.jpg",
+    corridor: "lower-mekong",
+    pricingLabels: ["Short Split (On Request)", "Cambodia Split (On Request)", "15D All-Inclusive Timeless Wonders"],
+    pricing: {
+      threeNight: { from: 0, route: "Included in 15D Uniworld Timeless Wonders" },
+      fourNight: { from: 0, route: "Included in 15D Uniworld Timeless Wonders" },
+      sevenNight: { from: 7199, route: "Ho Chi Minh City ↔ Siem Reap ↔ Hanoi (15D All-Inclusive)" },
+      basis: "Per person all-inclusive 15-day Vietnam & Cambodia package starting fare (2028 season)",
+      inclusions: "All dining, unlimited premium spirits & wines, guided shore excursions, onboard gratuities, spa/laundry in top suites & airport transfers.",
+      lastVerified: "December 2026",
+    },
+    stats: {
+      length: "79.8m",
+      cabins: "34",
+      guests: "68",
+      crew: "51",
+    },
+    overview: {
+      title: "Uniworld's 2028 Botanical & French-Indochine River Sanctuary",
+      description: "Custom-crafted in Ho Chi Minh City (1,150 GT, 79.8m × 12.8m) and debuting in September 2028, RV Mekong Mystique expands Uniworld's flagship Mekong presence alongside the Mekong Jewel. Highlights include a dramatic central spiral-staircase atrium, hand-painted botanical vanities, and Uniworld's first two-story Sun Deck anchored by a floral mosaic swimming pool.",
+    },
+    design: {
+      title: "1930s Saigon Salon Glamour & Floral Mosaic Pool Deck",
+      description: "Curated with custom silk toile wallpapers, hand-gilded mirrors, sculpted plaster ceilings, Sapphire Lounge & Bar, Jade Spirit Sky Lounge, and a sunlit two-tier open garden terrace above the Mekong.",
+      image: "/images/mekong_mystique_sundeck.jpg",
+    },
+    suites: {
+      title: "34 All-Outside Residential Suites (32 m² to 82.6 m²)",
+      description: "Every guest resides in an expansive suite—ranging from 32.2 m² (347 sq ft) French/step-out balcony Signature & Vista Suites to 61 m² Grand Suites and two palatial 82.6 m² (889 sq ft) Royal Suites with outdoor Jacuzzis and private butlers.",
+      image: "/images/mekong_mystique_royal_suite.jpg",
+      amenities: [
+        "All-suite ship (min 347 sq ft / 32.2 m²)",
+        "Two-story Sun Deck & floral mosaic swimming pool",
+        "Butler service, laundry & spa in Grand/Royal Suites",
+        "All-inclusive spirits, gourmet dining & gratuities"
+      ],
+    },
+    cabins: [
+      {
+        id: "signature-vista-suite-mystique",
+        name: "Signature & Vista Suite (Cat. A / AB / B)",
+        deck: "Orchid & Lotus Decks",
+        size: "32.2 m² (347 sq ft)",
+        balconyType: "Arched floor-to-ceiling sliding French balcony or full step-out balcony",
+        bedOrientation: "Uniworld handcrafted Savoy king or twin bed facing arched river doors",
+        bathroom: "Botanical hand-painted double vanity with marble shower & toile accents",
+        image: "/images/mekong_mystique_vista_suite.jpg",
+        imageAlt: "Uniworld Mekong Mystique Signature Suite arched French balcony and botanical decor",
+        description: "Exceptionally spacious standard accommodations draped in custom Indochine woodwork, arched French-colonial casements, and artist-painted botanical cabinetry.",
+        features: ["Generous 347 sq ft floorplan", "Hand-painted botanical bath vanity", "Marble shower & Savoir linen", "Unlimited wine & spirits included"]
+      },
+      {
+        id: "grand-suite-mystique",
+        name: "Grand Suite",
+        deck: "Upper Sun / Lotus Deck",
+        size: "61 m² (657 sq ft)",
+        balconyType: "Large furnished private step-out veranda overlooking the Mekong",
+        bedOrientation: "Separate master bedroom adjacent to full parlor living room",
+        bathroom: "Expansive double-vanity bath with free-standing soaking tub & glass rain shower",
+        image: "/images/mekong_mystique_grand_suite.jpg",
+        imageAlt: "Uniworld Mekong Mystique Grand Suite terrace and lounge parlor",
+        description: "Nearly twice the size of standard suites, offering residential-style seating, private veranda dining, complimentary daily laundry service, and dedicated butler service.",
+        features: ["657 sq ft residential suite", "Dedicated butler & laundry service", "Soaking tub & dual vanities", "Complimentary spa treatment perk"]
+      },
+      {
+        id: "royal-suite-mystique",
+        name: "Royal Suite",
+        deck: "Forward Sun Deck Bow",
+        size: "82.6 m² (889 sq ft)",
+        balconyType: "Wraparound private terrace outfitted with private outdoor hot tub / Jacuzzi",
+        bedOrientation: "Grand forward master bedroom & separate formal entertaining salon",
+        bathroom: "Signature French-toile bathroom suite with deep tub, double sinks & rain shower",
+        image: "/images/mekong_mystique_royal_suite.jpg",
+        imageAlt: "Uniworld Mekong Mystique 889 sq ft Royal Suite botanical salon",
+        description: "Crowning the forward bow on the top passenger level, only two 889 sq ft Royal Suites exist—boasting wraparound views, a private outdoor Jacuzzi, full butler care, and inclusive spa wellness.",
+        features: ["889 sq ft flagship bow suite", "Wraparound terrace & private hot tub", "Dedicated Uniworld butler", "Inclusive laundry & sauna/spa perks"]
+      }
+    ],
+    decks: [
+      {
+        name: "Two-Story Sun & Sky Deck",
+        description: "Uniworld's first dual-level top deck pairing the mosaic-tiled floral swimming pool, shaded outdoor garden terrace, and Jade Spirit Sky Lounge.",
+        features: ["Two-Story Floral Mosaic Pool", "Jade Spirit Sky Lounge", "Shaded Garden Terrace"]
+      },
+      {
+        name: "Sun & Royal Suite Level",
+        description: "Houses the forward Royal & Grand Suites alongside upper-deck Signature Suites, Diamond Alfresco open-air restaurant, and Wellness Spa.",
+        features: ["Royal & Grand Bow Suites", "Diamond Alfresco Restaurant", "Cochinchine Spa, Salon & Nail Bar"]
+      },
+      {
+        name: "Orchid Deck",
+        description: "Elevated accommodation level centered around the ornate spiral staircase foyer, Sapphire Lounge & Bar, and upper Signature Suites.",
+        features: ["Sapphire Lounge & Bar", "Grand Spiral Stair Atrium", "Orchid Deck Suites"]
+      },
+      {
+        name: "Lotus & Main Deck",
+        description: "Contains Main Deck Vista Suites alongside the flagship Emerald Dining Room and Boutique Library.",
+        features: ["Emerald Dining Room", "Reception & Library", "Vista Balcony Suites"]
+      }
+    ],
+    dining: {
+      title: "Emerald Dining Room & Diamond Alfresco",
+      description: "Enjoy locally sourced Southeast Asian tasting menus and European classics in the formal Emerald Dining Room or al fresco under lanterns at Diamond Dining—always accompanied by unlimited fine wines, craft cocktails, and spirits.",
+      image: "/images/mekong_mystique_lounge.jpg",
+    },
+    gallery: [
+      "/images/mekong_mystique_exterior.jpg",
+      "/images/mekong_mystique_sundeck.jpg",
+      "/images/mekong_mystique_lobby.jpg",
+      "/images/mekong_mystique_lounge.jpg",
+      "/images/mekong_mystique_vista_suite.jpg",
+      "/images/mekong_mystique_grand_suite.jpg",
+      "/images/mekong_mystique_royal_suite.jpg",
+      "/images/mekong_mystique_bathroom.jpg",
+      "/images/mekong_mystique_suite_bath.jpg"
+    ],
+  },
 };
 
 // Fallback data for any other ships
