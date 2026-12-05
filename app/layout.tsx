@@ -276,13 +276,6 @@ export default function RootLayout({
             gtag('config', 'AW-414204624');
           `}
         </Script>
-        {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY &&
-          !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY.startsWith("1x0000") && (
-            <Script
-              src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-              strategy="afterInteractive"
-            />
-          )}
       </head>
       <body className={`${playfair.variable} ${inter.variable} font-sans bg-[#FAF9F5] text-[#1a202c]`}>
         <SmoothScroll />

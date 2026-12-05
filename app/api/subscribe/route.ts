@@ -34,7 +34,9 @@ export async function POST(request: NextRequest) {
     if (!isAllowedOrigin(request)) {
       return NextResponse.json({ error: "Forbidden origin" }, { status: 403 })
     }
-    const { name, email, honeypot, turnstileToken } = await request.json()
+    const body = await request.json()
+    const { name, email, honeypot } = body
+    const turnstileToken = body.turnstileToken ?? body["cf-turnstile-response"]
 
     // ── Honeypot & Spam Detection ─────────────────────────────────────────
     if (honeypot && honeypot.trim() !== "") {
@@ -48,32 +50,84 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true })
     }
 
-    // ── Cloudflare Turnstile Verification (only when real secret key is configured) ──
-    const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY?.trim() || ""
-    if (TURNSTILE_SECRET_KEY && !TURNSTILE_SECRET_KEY.startsWith("1x0000")) {
+    // ── Cloudflare Turnstile Verification (canonical siteverify when live key is configured) ──
+    const turnstileSecret = (process.env.TURNSTILE_SECRET_KEY ?? process.env.TURNSTILE_SECRET ?? "").trim()
+    const turnstileSiteKey = (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "").trim()
+    const hasRealSecret = Boolean(turnstileSecret && !turnstileSecret.startsWith("1x0000"))
+    const hasRealSiteKey = Boolean(turnstileSiteKey && !turnstileSiteKey.startsWith("1x0000"))
+
+    if (hasRealSecret || hasRealSiteKey) {
+      const expectedHostnames = new Set(
+        (process.env.TURNSTILE_HOSTNAMES ?? "")
+          .split(",")
+          .map((hostname) => hostname.trim())
+          .filter(Boolean),
+      )
+
+      if (
+        !hasRealSecret ||
+        typeof turnstileToken !== "string" ||
+        turnstileToken.length === 0 ||
+        turnstileToken.length > 2048 ||
+        expectedHostnames.size === 0
+      ) {
+        return NextResponse.json(
+          { error: "Security check failed. Please refresh the page and try again." },
+          { status: 403 }
+        )
+      }
+
+      const remoteip =
+        request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        request.headers.get("cf-connecting-ip")?.trim() ||
+        undefined
+
+      let verifyData: {
+        success?: boolean
+        action?: string
+        hostname?: string
+        "error-codes"?: string[]
+      }
       try {
         const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            secret: TURNSTILE_SECRET_KEY,
-            response: turnstileToken || "",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: AbortSignal.timeout(10_000),
+          body: new URLSearchParams({
+            secret: turnstileSecret,
+            response: turnstileToken,
+            ...(remoteip ? { remoteip } : {}),
           }),
         })
 
-        const verifyData = await verifyRes.json()
-        if (!verifyData.success) {
-          console.warn("Turnstile validation failed for email:", email, verifyData["error-codes"])
-          return NextResponse.json(
-            { error: "Security check failed. Please refresh the page and try again." },
-            { status: 400 }
-          )
+        if (!verifyRes.ok) {
+          throw new Error(`siteverify ${verifyRes.status}`)
         }
+        verifyData = await verifyRes.json()
       } catch (verifyError) {
         console.error("Turnstile API communication error:", verifyError)
         return NextResponse.json(
           { error: "Unable to verify security challenge. Please try again." },
-          { status: 400 }
+          { status: 403 }
+        )
+      }
+
+      if (
+        verifyData.success !== true ||
+        verifyData.action !== "newsletter" ||
+        !verifyData.hostname ||
+        !expectedHostnames.has(verifyData.hostname)
+      ) {
+        console.warn(
+          "Turnstile validation failed for email:",
+          email,
+          verifyData["error-codes"],
+          verifyData.action,
+          verifyData.hostname
+        )
+        return NextResponse.json(
+          { error: "Security check failed. Please refresh the page and try again." },
+          { status: 403 }
         )
       }
     }

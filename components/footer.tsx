@@ -1,9 +1,39 @@
 "use client"
 
-import { useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import Script from "next/script"
 import { MapPin, Phone, Mail, ArrowRight } from "lucide-react"
+
+type TurnstileWidgetId = string
+
+type TurnstileApi = {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string
+      action: string
+      size?: "normal" | "compact" | "flexible"
+      theme?: "auto" | "light" | "dark"
+      callback: (token: string) => void
+      "expired-callback"?: () => void
+      "error-callback"?: () => void
+    },
+  ) => TurnstileWidgetId
+  reset: (widgetId: TurnstileWidgetId) => void
+  remove?: (widgetId: TurnstileWidgetId) => void
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi
+  }
+}
+
+const rawTurnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || ""
+const turnstileSiteKey =
+  rawTurnstileSiteKey && !rawTurnstileSiteKey.startsWith("1x0000") ? rawTurnstileSiteKey : ""
 
 const footerLinks = {
   journeys: [
@@ -40,10 +70,53 @@ export function Footer() {
   const [honeypot, setHoneypot] = useState("")
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [resendCooldown, setResendCooldown] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState("")
+  const turnstileContainerRef = useRef<HTMLDivElement>(null)
+  const newsletterWidgetIdRef = useRef<TurnstileWidgetId | null>(null)
+
+  const renderTurnstile = useCallback(() => {
+    if (!turnstileSiteKey) return
+    if (!turnstileContainerRef.current) return
+    if (newsletterWidgetIdRef.current !== null) return
+    if (typeof window === "undefined" || !window.turnstile?.render) return
+
+    newsletterWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+      sitekey: turnstileSiteKey,
+      action: "newsletter",
+      size: "flexible",
+      theme: "light",
+      callback: (token: string) => setTurnstileToken(token),
+      "expired-callback": () => setTurnstileToken(""),
+      "error-callback": () => setTurnstileToken(""),
+    })
+  }, [])
+
+  useEffect(() => {
+    if (!turnstileSiteKey) return
+    if (status === "success") {
+      if (newsletterWidgetIdRef.current !== null && typeof window !== "undefined") {
+        window.turnstile?.remove?.(newsletterWidgetIdRef.current)
+        newsletterWidgetIdRef.current = null
+        setTurnstileToken("")
+      }
+      return
+    }
+    renderTurnstile()
+  }, [status, renderTurnstile])
+
+  useEffect(() => {
+    return () => {
+      if (newsletterWidgetIdRef.current !== null && typeof window !== "undefined") {
+        window.turnstile?.remove?.(newsletterWidgetIdRef.current)
+        newsletterWidgetIdRef.current = null
+      }
+    }
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!email || status === "loading") return
+    if (turnstileSiteKey && !turnstileToken) return
 
     // Silently drop honeypot submissions (bots)
     if (honeypot.trim()) {
@@ -53,19 +126,14 @@ export function Footer() {
 
     setStatus("loading")
     try {
-      // Get Turnstile token from the form
-      const form = e.currentTarget as HTMLFormElement
-      const formData = new FormData(form)
-      const turnstileToken = formData.get("cf-turnstile-response") as string || ""
-
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          name: name.trim(), 
+        body: JSON.stringify({
+          name: name.trim(),
           email: email.trim(),
           honeypot: honeypot.trim(),
-          turnstileToken
+          turnstileToken,
         }),
       })
 
@@ -76,11 +144,20 @@ export function Footer() {
       }
     } catch {
       setStatus("error")
+    } finally {
+      if (turnstileSiteKey && newsletterWidgetIdRef.current !== null && typeof window !== "undefined") {
+        window.turnstile?.reset(newsletterWidgetIdRef.current)
+        setTurnstileToken("")
+      }
     }
   }
 
   const handleResend = async () => {
     if (resendCooldown) return
+    if (turnstileSiteKey) {
+      setStatus("idle")
+      return
+    }
     setResendCooldown(true)
     try {
       await fetch("/api/subscribe", {
@@ -173,18 +250,18 @@ export function Footer() {
                   />
                 </div>
 
-                {/* Cloudflare Turnstile Challenge (rendered only when live production key is configured) */}
-                {(() => {
-                  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || ""
-                  if (!turnstileSiteKey || turnstileSiteKey.startsWith("1x0000")) return null
-                  return (
-                    <div
-                      className="cf-turnstile"
-                      data-sitekey={turnstileSiteKey}
-                      data-size="flexible"
+                {/* Cloudflare Turnstile Challenge (explicit lifecycle, rendered only when live key is configured) */}
+                {turnstileSiteKey && (
+                  <>
+                    <Script
+                      id="cf-turnstile-api"
+                      src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+                      strategy="afterInteractive"
+                      onReady={renderTurnstile}
                     />
-                  )
-                })()}
+                    <div ref={turnstileContainerRef} className="min-h-[65px] flex justify-center" />
+                  </>
+                )}
 
                 {/* Row 1: Name */}
                 <input
@@ -208,7 +285,7 @@ export function Footer() {
                   />
                   <button
                     type="submit"
-                    disabled={status === "loading" || !email}
+                    disabled={status === "loading" || !email || (Boolean(turnstileSiteKey) && !turnstileToken)}
                     className="h-14 px-8 bg-navy text-cream font-medium hover:bg-navy/80 transition-colors duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
                   >
                     {status === "loading" ? (
