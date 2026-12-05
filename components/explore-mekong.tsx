@@ -33,25 +33,25 @@ export function ExploreMekong() {
   }, [])
 
   return (
-    <section className="bg-cream py-20 lg:py-24">
+    <section className="bg-cream py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
         {/* Header */}
-        <div className="text-center mb-24 lg:mb-32">
-          <span className="text-navy/50 text-xs tracking-[0.3em] uppercase font-medium block mb-8">
+        <div className="text-center mb-14 lg:mb-16">
+          <span className="text-navy/50 text-xs tracking-[0.3em] uppercase font-medium block mb-6">
             Mekong River Cruise
           </span>
-          <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl text-navy tracking-[0.2em] uppercase mb-10">
+          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-navy tracking-[0.1em] sm:tracking-[0.16em] lg:tracking-[0.2em] uppercase mb-8">
             Explore the Mekong
           </h2>
-          <div className="w-20 h-0.5 bg-gold mx-auto mb-12" />
+          <div className="w-20 h-0.5 bg-gold mx-auto mb-8" />
           <p className="max-w-2xl mx-auto text-navy/65 text-base md:text-lg leading-relaxed">
             Discover the ancient waterways of Southeast Asia, revealed by people who know every bend of the river.
           </p>
         </div>
 
         {/* Map + Destinations Grid */}
-        <div className="grid lg:grid-cols-5 gap-16 lg:gap-20 items-start">
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
 
           {/* Map — spans 3 cols */}
           <div className="lg:col-span-3">
@@ -103,14 +103,14 @@ export function ExploreMekong() {
                           strokeWidth={1.5}
                           style={{ transition: "r 0.2s ease" }}
                         />
-                        {/* Pulse effect to show it's interactive */}
+                        {/* Pulse effect anchored accurately around marker center */}
                         <circle
-                          r={12}
+                          r={11}
                           fill="none"
                           stroke="#c9a962"
-                          strokeWidth={1}
-                          className="animate-ping opacity-50 origin-center"
-                          style={{ transformOrigin: 'center' }}
+                          strokeWidth={1.25}
+                          className="animate-ping opacity-45"
+                          style={{ transformBox: "fill-box", transformOrigin: "center" }}
                         />
                         <text
                           textAnchor="middle"
@@ -164,7 +164,7 @@ export function ExploreMekong() {
           </div>
 
           {/* Destinations list — spans 2 cols */}
-          <div className="lg:col-span-2 space-y-12">
+          <div className="lg:col-span-2 space-y-8">
             {destinations.map((dest) => (
               <div key={dest.label}>
                 <h3

@@ -72,10 +72,10 @@ export function Footer() {
       if (res.ok) {
         setStatus("success")
       } else {
-        setStatus("success") // graceful success state for UX
+        setStatus("error")
       }
     } catch {
-      setStatus("success") // fallback graceful UX
+      setStatus("error")
     }
   }
 
@@ -173,12 +173,18 @@ export function Footer() {
                   />
                 </div>
 
-                {/* Cloudflare Turnstile Challenge */}
-                <div 
-                  className="cf-turnstile" 
-                  data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA"}
-                  data-size="flexible"
-                ></div>
+                {/* Cloudflare Turnstile Challenge (rendered only when live production key is configured) */}
+                {(() => {
+                  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || ""
+                  if (!turnstileSiteKey || turnstileSiteKey.startsWith("1x0000")) return null
+                  return (
+                    <div
+                      className="cf-turnstile"
+                      data-sitekey={turnstileSiteKey}
+                      data-size="flexible"
+                    />
+                  )
+                })()}
 
                 {/* Row 1: Name */}
                 <input
@@ -337,7 +343,7 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 pt-8 pb-24 md:py-8">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 pt-8 pb-24 md:py-10 md:pr-24">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-white/50">
             <div className="space-y-1.5 max-w-3xl">
               <p className="font-medium text-white/80">

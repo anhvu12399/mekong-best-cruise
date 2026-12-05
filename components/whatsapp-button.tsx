@@ -103,12 +103,9 @@ export function WhatsAppButton() {
       <button
         onClick={() => setExpanded((prev) => !prev)}
         aria-label="Contact us on WhatsApp"
-        className={`relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#0f172a] border border-[#c9a962]/50 text-[#c9a962] shadow-2xl hover:bg-[#c9a962] hover:text-[#0f172a] hover:shadow-[0_0_24px_rgba(201,169,98,0.3)] transition-all duration-300 ${expanded ? "scale-90 bg-[#c9a962] text-[#0f172a]" : "scale-100"}`}
+        className={`relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0f172a]/95 backdrop-blur-sm border border-[#c9a962]/50 text-[#c9a962] shadow-xl hover:bg-[#c9a962] hover:text-[#0f172a] transition-all duration-300 ${expanded ? "scale-90 bg-[#c9a962] text-[#0f172a]" : "scale-100"}`}
       >
-        {!expanded && (
-          <span className="absolute inset-0 rounded-full border border-[#c9a962]/50 animate-ping pointer-events-none duration-1000" />
-        )}
-        {expanded ? <X size={24} strokeWidth={2} /> : <Phone size={22} strokeWidth={2} />}
+        {expanded ? <X size={20} strokeWidth={2} /> : <Phone size={18} strokeWidth={2} />}
       </button>
     </div>
   )

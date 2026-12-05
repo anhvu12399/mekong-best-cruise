@@ -48,32 +48,34 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true })
     }
 
-    // ── Cloudflare Turnstile Verification ─────────────────────────────────
-    const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY || "1x0000000000000000000000000000000AA"
-    try {
-      const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          secret: TURNSTILE_SECRET_KEY,
-          response: turnstileToken || "",
-        }),
-      })
+    // ── Cloudflare Turnstile Verification (only when real secret key is configured) ──
+    const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY?.trim() || ""
+    if (TURNSTILE_SECRET_KEY && !TURNSTILE_SECRET_KEY.startsWith("1x0000")) {
+      try {
+        const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            secret: TURNSTILE_SECRET_KEY,
+            response: turnstileToken || "",
+          }),
+        })
 
-      const verifyData = await verifyRes.json()
-      if (!verifyData.success) {
-        console.warn("Turnstile validation failed for email:", email, verifyData["error-codes"])
+        const verifyData = await verifyRes.json()
+        if (!verifyData.success) {
+          console.warn("Turnstile validation failed for email:", email, verifyData["error-codes"])
+          return NextResponse.json(
+            { error: "Security check failed. Please refresh the page and try again." },
+            { status: 400 }
+          )
+        }
+      } catch (verifyError) {
+        console.error("Turnstile API communication error:", verifyError)
         return NextResponse.json(
-          { error: "Security check failed. Please refresh the page and try again." },
+          { error: "Unable to verify security challenge. Please try again." },
           { status: 400 }
         )
       }
-    } catch (verifyError) {
-      console.error("Turnstile API communication error:", verifyError)
-      return NextResponse.json(
-        { error: "Unable to verify security challenge. Please try again." },
-        { status: 400 }
-      )
     }
 
     if (!email || !email.includes("@")) {

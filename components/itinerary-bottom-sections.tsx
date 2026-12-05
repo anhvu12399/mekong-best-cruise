@@ -10,18 +10,21 @@ const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
 const SHIPS_LIST = [
   {
+    slug: "mekong-jewel",
     name: "Mekong Jewel",
     type: "Ultra-Luxury Suite Vessel",
     desc: "The pinnacle of contemporary luxury on the river, featuring all-suite accommodation, a swimming pool, spa, and private butler service.",
     image: "/images/mekong_jewel_exterior.jpg",
   },
   {
+    slug: "the-jahan",
     name: "The Jahan",
     type: "Romantic Heritage Vessel",
     desc: "A work of art combining Indian-British colonial styling, hand-carved details, private balconies, and unparalleled on-board space.",
     image: "/images/the_jahan_banner.jpg",
   },
   {
+    slug: "jayavarman",
     name: "Jayavarman",
     type: "Art-Deco Boutique Vessel",
     desc: "Marrying French-colonial elegance with traditional Indochinese artistry, featuring grand cabins and an open sun deck.",
@@ -192,45 +195,57 @@ export function ItineraryBottomSections({ currentSlug }: ItineraryBottomSections
               Boutique Luxury Vessels
             </h2>
             <p className="text-navy/60 text-sm md:text-base max-w-xl mx-auto mt-4 font-serif italic">
-              Choose your river sanctuary. Click on any vessel to open the journey planner and book your passage.
+              Choose your river sanctuary. Inspect cabin details, deck plans, and seasonal availability before planning your passage.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {SHIPS_LIST.map((ship) => (
-              <Link
-                key={ship.name}
-                href={`/plan-your-journey?vessel=${ship.name.toLowerCase().replace(" ", "-")}`}
+              <article
+                key={ship.slug}
                 className="group flex flex-col bg-white border border-[#e0d9ce] hover:border-[#c9a962] hover:shadow-xl transition-all duration-500 overflow-hidden rounded-sm"
               >
-                <div className="relative aspect-[3/2] overflow-hidden bg-navy/5">
+                <Link href={`/ships/${ship.slug}`} className="relative aspect-[3/2] overflow-hidden bg-navy/5 block">
                   <Image
                     src={ship.image}
                     alt={ship.name}
                     fill
-                    className="object-cover transition-transform duration-750 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 30vw"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500" />
-                </div>
+                </Link>
                 <div className="p-8 flex-grow flex flex-col justify-between">
                   <div>
                     <span className="text-[#8B4A2A] text-[9px] tracking-[0.2em] uppercase font-bold block mb-2">
                       {ship.type}
                     </span>
-                    <h3 className={`text-2xl text-navy group-hover:text-[#c9a962] transition-colors duration-300 mb-3 ${playfair.className}`}>
-                      {ship.name}
+                    <h3 className={`text-2xl text-navy mb-3 ${playfair.className}`}>
+                      <Link href={`/ships/${ship.slug}`} className="hover:text-[#8B4A2A] transition-colors duration-300">
+                        {ship.name}
+                      </Link>
                     </h3>
                     <p className="text-navy/70 text-sm leading-relaxed mb-6 font-serif">
                       {ship.desc}
                     </p>
                   </div>
-                  <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase font-bold text-navy border-b border-navy/20 pb-0.5 group-hover:text-[#8B4A2A] group-hover:border-[#8B4A2A] transition-all self-start">
-                    <span>Enquire Now</span>
-                    <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#e0d9ce]/70">
+                    <Link
+                      href={`/ships/${ship.slug}`}
+                      className="inline-flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase font-bold text-navy border-b border-navy/30 pb-0.5 hover:text-[#8B4A2A] hover:border-[#8B4A2A] transition-all"
+                    >
+                      <span>View Ship</span>
+                      <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                    <Link
+                      href={`/plan-your-journey?vessel=${ship.slug}`}
+                      className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase font-semibold text-navy/60 hover:text-navy transition-colors"
+                    >
+                      <span>Enquire</span>
+                    </Link>
                   </div>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </div>

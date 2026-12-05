@@ -100,9 +100,9 @@ export function Hero() {
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
               />
             </div>
-            {/* Gradient overlays to ensure text readability */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
+            {/* Gradient overlays to ensure crisp text readability across bright reflections */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/15" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent opacity-90" />
 
             {/* Slide-Specific Center Content */}
             <div className="absolute inset-0 z-10 flex flex-col justify-center">
@@ -118,7 +118,7 @@ export function Hero() {
                   {slide.subheading}
                 </p>
                 
-                <p className="text-xs md:text-sm text-gold font-medium tracking-widest uppercase drop-shadow-md">
+                <p className="text-xs md:text-sm text-[#F5DF9D] font-semibold tracking-widest uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
                   {slide.details}
                 </p>
                 

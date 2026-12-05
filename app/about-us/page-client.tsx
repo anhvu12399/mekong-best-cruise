@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, type ReactNode } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { ArrowRight, Star, Award, Users, Compass, Heart, Leaf, ShieldCheck, Building2, CheckCircle2 } from "lucide-react"
 
 const NAV_ITEMS = [
@@ -91,9 +92,12 @@ export function AboutUsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {})
               </button>
             ))}
           </div>
-          <button className="hidden md:flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-[#c9a962] hover:text-[#b59550] transition-colors whitespace-nowrap">
+          <Link
+            href="/plan-your-journey"
+            className="hidden md:flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-[#c9a962] hover:text-[#b59550] transition-colors whitespace-nowrap"
+          >
             Plan Your Journey <ArrowRight size={12} />
-          </button>
+          </Link>
         </div>
       </nav>
 
@@ -415,9 +419,12 @@ export function AboutUsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {})
           <p className="text-white/60 font-serif text-lg mb-12">
             Every great Mekong journey starts with a single conversation.
           </p>
-          <button className="bg-[#c9a962] text-white px-12 py-4 text-[10px] font-bold tracking-[0.25em] uppercase hover:bg-[#b59550] transition-colors">
+          <Link
+            href="/plan-your-journey"
+            className="inline-block bg-[#c9a962] text-navy px-12 py-4 text-[10px] font-bold tracking-[0.25em] uppercase hover:bg-white transition-colors"
+          >
             Start Planning
-          </button>
+          </Link>
         </div>
       </section>
 

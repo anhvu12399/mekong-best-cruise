@@ -325,9 +325,12 @@ export function SpecialistsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } =
             Tell us where you want to go, and we&apos;ll connect you with the person who knows it best.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-[#1a3a4a] text-white px-10 py-4 text-[10px] font-bold tracking-[0.25em] uppercase hover:bg-[#2a5068] transition-colors">
+            <Link
+              href="/plan-your-journey"
+              className="bg-[#1a3a4a] text-white px-10 py-4 text-[10px] font-bold tracking-[0.25em] uppercase hover:bg-[#2a5068] transition-colors inline-flex items-center justify-center"
+            >
               Plan My Journey
-            </button>
+            </Link>
             <Link href="/about-us" className="border border-[#1a3a4a] text-navy px-10 py-4 text-[10px] font-bold tracking-[0.25em] uppercase hover:bg-[#1a3a4a] hover:text-white transition-colors inline-flex items-center justify-center">
               Back to About Us
             </Link>

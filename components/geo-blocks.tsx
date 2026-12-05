@@ -234,8 +234,8 @@ export function WikimediaFigure({
         />
       </div>
       <figcaption className="px-4 py-3 bg-[#FAF8F4] border-t border-navy/10 text-xs text-navy/75 flex flex-wrap items-center justify-between gap-2">
-        <span className="leading-snug">{customCaption ?? img.caption}</span>
-        <span className="text-[11px] text-navy/60 whitespace-nowrap">
+        <span className="leading-snug min-w-0">{customCaption ?? img.caption}</span>
+        <span className="text-[11px] text-navy/60 leading-relaxed min-w-0 break-words">
           Photo: {img.author} ·{" "}
           <a
             href={img.commonsUrl}
@@ -299,19 +299,19 @@ export function AuthoritativeSourcesBox({
       <ul className="space-y-3 text-sm text-[#374151]">
         {sources.map((s) => (
           <li key={s.id} className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-dashed border-navy/10 pb-2.5 last:border-b-0 last:pb-0">
-            <div>
+            <div className="min-w-0">
               <a
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#8B4A2A] hover:text-navy underline underline-offset-2 inline-flex items-center gap-1"
+                className="font-semibold text-[#8B4A2A] hover:text-navy underline underline-offset-2 inline-flex items-baseline gap-1 break-words"
               >
-                {s.label}
-                <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>{s.label}</span>
+                <ExternalLink className="w-3 h-3 shrink-0 self-center" aria-hidden="true" />
               </a>
-              {s.note && <p className="text-xs text-navy/65 mt-0.5">{s.note}</p>}
+              {s.note && <p className="text-xs text-navy/65 mt-0.5 break-words">{s.note}</p>}
             </div>
-            <span className="text-[11px] font-medium text-navy/55 whitespace-nowrap">
+            <span className="text-[11px] font-medium text-navy/55 sm:whitespace-nowrap shrink-0">
               {s.publisher}
             </span>
           </li>

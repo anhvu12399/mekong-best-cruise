@@ -75,7 +75,7 @@ export function FeaturedDestinations() {
   }
 
   return (
-    <section className="py-20 lg:py-24 bg-[#faf8f5] relative overflow-hidden">
+    <section className="py-16 lg:py-20 bg-[#faf8f5] border-t border-navy/5 relative overflow-hidden">
       {/* Scrollbar hide styling */}
       <style dangerouslySetInnerHTML={{__html: `
         .scrollbar-none::-webkit-scrollbar { display: none; }

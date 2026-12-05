@@ -170,9 +170,12 @@ export function OneDayClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) 
               </button>
             ))}
           </div>
-          <button className="hidden md:block bg-[#c9a962] text-white px-8 py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#b59550] transition-colors">
+          <Link
+            href="/plan-your-journey?itinerary=1-day"
+            className="hidden md:block bg-[#c9a962] text-navy px-8 py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-[#b59550] transition-colors"
+          >
             Enquire Now
-          </button>
+          </Link>
         </div>
       </nav>
 
