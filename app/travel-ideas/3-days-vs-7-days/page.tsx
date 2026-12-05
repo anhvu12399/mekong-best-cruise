@@ -16,6 +16,7 @@ import {
   Compass
 } from "lucide-react"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
@@ -165,7 +166,15 @@ export default function ThreeDaysVsSevenDaysPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleJsonLd,
+              ["mekong", "mekongDelta", "tonleSap", "angkorWat"],
+              ["canTho", "phnomPenh", "siemReap", "hoChiMinhCity", "mrc"]
+            )
+          ),
+        }}
       />
       <script
         type="application/ld+json"
@@ -400,6 +409,13 @@ export default function ThreeDaysVsSevenDaysPage() {
 
           {/* Author Card for E-E-A-T */}
           <div className="max-w-4xl mx-auto mt-12">
+            <ArticleEditorialAppendix
+              wikiAsset="angkor-wat"
+              specialistId="emily"
+              includeQuote={false}
+              sourceIds={["mrc", "unescoAngkor", "vnat", "tourismCambodia", "wikiMekong"]}
+              entityKeys={["mekong", "mekongDelta", "tonleSap", "angkorWat", "phnomPenh", "canTho"]}
+            />
             <AuthorCard specialistId="emily" reviewedDate="October 2026" />
           </div>
         </section>

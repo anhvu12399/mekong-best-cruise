@@ -21,6 +21,7 @@ import {
   Accessibility
 } from "lucide-react"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
@@ -162,13 +163,22 @@ export default function MekongFlusskreuzfahrtPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleJsonLd,
+              ["riverCruise", "mekong", "cruiseShip"],
+              ["tonleSap", "angkorWat", "hoChiMinhCity", "phnomPenh", "mrc"]
+            )
+          ),
+        }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
+      <main>
       <article className="min-h-screen bg-[#FDFBF7] text-[#2C3E50]">
         {/* Hero Section */}
         <header className="relative w-full h-[60vh] min-h-[460px] flex items-center justify-center bg-[#1A2B49] text-white overflow-hidden">
@@ -206,7 +216,7 @@ export default function MekongFlusskreuzfahrtPage() {
           />
 
           {/* Quick Direct Answer Block - Princeton GEO Rule */}
-          <section className="mb-12 bg-white rounded-xl p-6 md:p-8 border border-[#E5E0D8] shadow-sm">
+          <section aria-label="Direct Answer" className="mb-12 bg-white rounded-xl p-6 md:p-8 border border-[#E5E0D8] shadow-sm">
             <div className="flex items-start gap-4">
               <div className="p-3 bg-[#EBF5FB] text-[#2980B9] rounded-lg shrink-0 mt-1">
                 <CheckCircle2 className="w-6 h-6" />
@@ -454,6 +464,13 @@ export default function MekongFlusskreuzfahrtPage() {
 
           {/* Author Card at the bottom */}
           <div className="mt-16">
+            <ArticleEditorialAppendix
+              wikiAsset="mekong-delta"
+              specialistId="emily"
+              includeQuote={true}
+              sourceIds={["mrc", "unescoAngkor", "vnat", "tourismCambodia", "wikiMekong"]}
+              entityKeys={["mekong", "riverCruise", "cruiseShip", "tonleSap", "hoChiMinhCity"]}
+            />
             <AuthorCard
               name="Doan Nguyen"
               role="Leiter Schiffsbetrieb & Mekong-Spezialist"
@@ -462,6 +479,7 @@ export default function MekongFlusskreuzfahrtPage() {
           </div>
         </div>
       </article>
+      </main>
     </>
   )
 }

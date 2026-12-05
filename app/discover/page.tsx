@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { buildTitle } from "@/lib/seo"
 import DiscoverClient from './page-client'
+import { TRUST_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
+import { PageGeoBriefing } from '@/components/page-geo-briefing'
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/discover`
@@ -18,6 +20,14 @@ export const metadata: Metadata = {
   },
 }
 
+const geoCfg = TRUST_GEO_CONFIG.discover
+const jsonLd = buildPageGeoJsonLd(geoCfg)
+
 export default function DiscoverPage() {
-  return <DiscoverClient />
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <DiscoverClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="discover-briefing" />} />
+    </>
+  )
 }

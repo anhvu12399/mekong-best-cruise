@@ -5,6 +5,8 @@ import Image from "next/image"
 import { Bodoni_Moda } from "next/font/google"
 import { Eye, ShieldAlert, Sparkles, MapPin, Anchor, HelpCircle, ArrowRight, CheckCircle2 } from "lucide-react"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
+import { StructuredDataTable } from "@/components/geo-blocks"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
@@ -151,7 +153,15 @@ export default function InsiderSecretsPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(insiderJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              insiderJsonLd,
+              ["mekong", "mekongDelta", "tonleSap"],
+              ["hoChiMinhCity", "myTho", "chauDoc", "phnomPenh", "mrc"]
+            )
+          ),
+        }}
       />
       <main className="bg-white text-[#222]">
 
@@ -461,7 +471,25 @@ export default function InsiderSecretsPage() {
           </div>
 
           {/* Author Card for E-E-A-T */}
-          <div className="max-w-[780px] mx-auto mt-12">
+          <div className="max-w-[780px] mx-auto mt-12 space-y-8">
+            <StructuredDataTable
+              id="insider-secrets-table"
+              caption="Quick Reference: 8 Verified Field Realities Along the Lower Mekong"
+              headers={["Operational Factor", "Verified Cruise Reality"]}
+              rows={[
+                ["Ho Chi Minh Embarkation", "33 of 34 Lower Mekong ships transfer ~2h by coach to My Tho; only Emerald Harmony docks in central Saigon (2.9%)."],
+                ["Chợ Gạo Canal Bottleneck", "Shallow barges use tidal Chợ Gạo link while 5-star liners meet travelers west of My Tho."],
+                ["Border Clearance (Vĩnh Xương / Kaam Samnor)", "Ships stop mid-river; pursers hold passports and issue US$30–$35 Cambodia Type-T river visas onboard."],
+                ["Cambodian USD Bill Standard", "Must be pristine post-2013 bills without creases or tiny edge tears."],
+              ]}
+            />
+            <ArticleEditorialAppendix
+              wikiAsset="saigon-river"
+              specialistId="emily"
+              includeQuote={false}
+              sourceIds={["mrc", "vnat", "tourismCambodia", "wikiMekong"]}
+              entityKeys={["mekong", "mekongDelta", "hoChiMinhCity", "phnomPenh", "tonleSap"]}
+            />
             <AuthorCard specialistId="emily" reviewedDate="October 2026" />
           </div>
         </section>

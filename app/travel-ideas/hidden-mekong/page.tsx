@@ -4,6 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Bodoni_Moda } from "next/font/google"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
 import { Clock, ArrowRight } from "lucide-react"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
@@ -98,7 +99,22 @@ export default function HiddenMekongPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleJsonLd,
+              ["mekongDelta", "benTre", "mekong"],
+              ["canTho", "saDec", "tonleSap", "mrc"],
+              [
+                {
+                  q: "Where are the quietest off-route canals in Vietnam's Mekong Delta?",
+                  a: "Ba Lai, Giồng Trôm, and tiny nipa-palm creeks connecting Bến Tre to Trà Vinh remain completely inaccessible to commercial tour buses."
+                }
+              ],
+              "https://www.mekongrivercruise.com/travel-ideas/hidden-mekong"
+            )
+          ),
+        }}
       />
       <main className="bg-white text-[#222]">
       {/* ── HERO ── */}
@@ -356,6 +372,13 @@ export default function HiddenMekongPage() {
       </section>
       {/* Author Card for E-E-A-T */}
       <div className="max-w-[720px] mx-auto px-6 py-8">
+        <ArticleEditorialAppendix
+          wikiAsset="mekong-delta"
+          specialistId="emily"
+          includeQuote={false}
+          sourceIds={["mrc", "vnat", "nsoVietnam", "wikiMekong"]}
+          entityKeys={["mekongDelta", "benTre", "saDec", "mekong"]}
+        />
         <AuthorCard specialistId="emily" reviewedDate="October 2026" />
       </div>
 

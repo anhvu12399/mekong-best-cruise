@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { buildTitle } from "@/lib/seo"
 import { MekongDeltaClient } from './page-client'
+import { ITINERARY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
+import { PageGeoBriefing } from '@/components/page-geo-briefing'
+import { buildEntityList, VERIFIED_AUTHORITY_SOURCES } from '@/lib/entity-grounding'
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/itineraries/mekong-delta`
@@ -32,6 +35,9 @@ export const metadata: Metadata = {
   },
 }
 
+const geoCfg = ITINERARY_GEO_CONFIG['mekong-delta']
+const baseGeoGraph = buildPageGeoJsonLd(geoCfg)['@graph']
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -41,6 +47,9 @@ const jsonLd = {
       name: 'Mekong By Locals: 3–4 Day Immersive Delta Journey',
       description: 'A 3-4 day private, slow-travel voyage through Ben Tre, Cai Be, and Can Tho featuring sunrise floating markets and private sampan expeditions.',
       touristType: ['Private Small Groups', 'Couples', 'Food & Culture Enthusiasts'],
+      about: buildEntityList(geoCfg.entityKeys),
+      mentions: buildEntityList(['riverCruise', 'cruiseShip', 'mrc']),
+      citation: [VERIFIED_AUTHORITY_SOURCES.mrc.href, VERIFIED_AUTHORITY_SOURCES.vnat.href],
       itinerary: [
         { '@type': 'TouristAttraction', name: 'Ben Tre Coconut Groves & Narrow Canals' },
         { '@type': 'TouristAttraction', name: 'Cai Rang Floating Market (Can Tho)' },
@@ -60,14 +69,7 @@ const jsonLd = {
         url: BASE_URL,
       },
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
-        { '@type': 'ListItem', position: 2, name: 'Itineraries', item: `${BASE_URL}/cruises` },
-        { '@type': 'ListItem', position: 3, name: 'Mekong Delta', item: PAGE_URL },
-      ],
-    },
+    ...baseGeoGraph.slice(1),
   ],
 }
 
@@ -78,7 +80,7 @@ export default function MekongDeltaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <MekongDeltaClient />
+      <MekongDeltaClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="itinerary-delta-briefing" />} />
     </>
   )
 }

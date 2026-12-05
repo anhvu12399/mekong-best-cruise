@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { buildTitle } from "@/lib/seo"
 import VietnamClient from './page-client'
+import { COUNTRY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
+import { PageGeoBriefing } from '@/components/page-geo-briefing'
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/destinations/vietnam`
@@ -38,33 +40,14 @@ export const metadata: Metadata = {
   },
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'TouristDestination',
-  name: 'Vietnam — Mekong Delta',
-  url: PAGE_URL,
-  description: 'A luxury river cruise journey through the iconic Mekong Delta, including floating markets, hidden canals, silk villages, and ancient pagodas.',
-  touristType: 'Luxury Travelers',
-  geo: { '@type': 'GeoCoordinates', latitude: 10.0452, longitude: 105.7469 },
-  includesAttraction: [
-    { '@type': 'TouristAttraction', name: 'Cai Rang Floating Market', address: { '@type': 'PostalAddress', addressLocality: 'Can Tho', addressCountry: 'VN' } },
-    { '@type': 'TouristAttraction', name: 'Sa Dec Ancient Town', address: { '@type': 'PostalAddress', addressLocality: 'Sa Dec', addressCountry: 'VN' } },
-  ],
-  breadcrumb: {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Destinations', item: `${BASE_URL}/destinations/vietnam` },
-      { '@type': 'ListItem', position: 3, name: 'Vietnam', item: PAGE_URL },
-    ],
-  },
-}
+const geoCfg = COUNTRY_GEO_CONFIG.vietnam
+const jsonLd = buildPageGeoJsonLd(geoCfg)
 
 export default function VietnamPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <VietnamClient />
+      <VietnamClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="vietnam-briefing" />} />
     </>
   )
 }

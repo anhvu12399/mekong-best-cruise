@@ -2,6 +2,9 @@ import { Metadata } from "next"
 import { buildTitle } from "@/lib/seo"
 import { VietnamCambodiaClient } from "./page-client"
 import { Header } from "@/components/header"
+import { ITINERARY_GEO_CONFIG } from "@/lib/country-itinerary-geo"
+import { PageGeoBriefing } from "@/components/page-geo-briefing"
+import { buildEntityList, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/itineraries/vietnam-cambodia`
@@ -34,6 +37,13 @@ const jsonLd = {
       name: 'Vietnam to Cambodia Mekong River Cruise (7–8 Days)',
       description: 'A 7-8 day luxury river voyage connecting Ho Chi Minh City, the Mekong Delta, Phnom Penh, and Angkor Wat (Siem Reap). Curated by licensed Indochina specialists.',
       touristType: ['Luxury Travelers', 'Couples', 'Active Seniors', 'Culture Enthusiasts'],
+      about: buildEntityList(ITINERARY_GEO_CONFIG['vietnam-cambodia'].entityKeys),
+      mentions: buildEntityList(['riverCruise', 'cruiseShip', 'mrc', 'canTho', 'saDec']),
+      citation: [
+        VERIFIED_AUTHORITY_SOURCES.mrc.href,
+        VERIFIED_AUTHORITY_SOURCES.unescoAngkor.href,
+        VERIFIED_AUTHORITY_SOURCES.vnat.href,
+      ],
       itinerary: [
         { '@type': 'TouristAttraction', name: 'My Tho Port & Tien River' },
         { '@type': 'TouristAttraction', name: 'Cai Be Floating Market' },
@@ -188,6 +198,7 @@ export default function VietnamCambodiaItineraryPage() {
       <Header />
       <main>
         <VietnamCambodiaClient />
+        <PageGeoBriefing config={ITINERARY_GEO_CONFIG['vietnam-cambodia']} sectionId="itinerary-vc-briefing" />
       </main>
     </>
   )

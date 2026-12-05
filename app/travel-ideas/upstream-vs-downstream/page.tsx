@@ -5,6 +5,7 @@ import Image from "next/image"
 import { Bodoni_Moda } from "next/font/google"
 import { Clock, ArrowRight, CheckCircle2, AlertCircle, Compass, Waves, Calendar, DollarSign } from "lucide-react"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
@@ -113,7 +114,26 @@ export default function UpstreamVsDownstreamPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleJsonLd,
+              ["mekong", "tonleSap", "angkorWat"],
+              ["hoChiMinhCity", "phnomPenh", "kampongCham", "mrc"],
+              [
+                {
+                  q: "Which Mekong River cruise direction is easier physically: upstream or downstream?",
+                  a: "Upstream (Ho Chi Minh City to Siem Reap) leaves guests fresher for Angkor Wat temple climbs, while downstream sails 15–20% faster with the current."
+                },
+                {
+                  q: "Does direction matter during Low Water season (February to July) on Tonlé Sap Lake?",
+                  a: "Both directions dock at Kampong Cham or Phnom Penh when Tonlé Sap drops below 1.2 meters and connect Siem Reap by private 4.5–5.5 hour air-conditioned coach."
+                }
+              ],
+              PAGE_URL
+            )
+          ),
+        }}
       />
       <main className="bg-white text-[#222]">
 
@@ -498,6 +518,13 @@ export default function UpstreamVsDownstreamPage() {
 
           {/* Author Card for E-E-A-T */}
           <div className="max-w-[840px] mx-auto mt-12">
+            <ArticleEditorialAppendix
+              wikiAsset="tonle-sap"
+              specialistId="tom"
+              includeQuote={false}
+              sourceIds={["mrc", "mrcPortal", "unescoAngkor", "tourismCambodia", "wikiMekong"]}
+              entityKeys={["mekong", "tonleSap", "angkorWat", "phnomPenh", "kampongCham", "hoChiMinhCity"]}
+            />
             <AuthorCard specialistId="emily" reviewedDate="October 2026" />
           </div>
         </section>

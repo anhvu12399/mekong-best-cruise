@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Plus, Minus, ChevronDown } from "lucide-react"
@@ -210,7 +210,7 @@ function AnimatedWord() {
 
 // ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
 
-export default function CruisesClient() {
+export default function CruisesClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
   return (
     <main className="min-h-screen bg-[#faf9f6] -mt-20">
 
@@ -520,6 +520,8 @@ export default function CruisesClient() {
           </div>
         </div>
       </section>
+
+      {ssrBriefing}
 
     </main>
   )

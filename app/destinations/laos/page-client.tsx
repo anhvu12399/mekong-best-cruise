@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Bodoni_Moda } from "next/font/google"
@@ -185,7 +185,7 @@ const featuredShips = [
   },
 ]
 
-export default function LaosClient() {
+export default function LaosClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
 
   return (
@@ -524,6 +524,8 @@ export default function LaosClient() {
           ))}
         </div>
       </section>
+
+      {ssrBriefing}
 
     </main>
   )

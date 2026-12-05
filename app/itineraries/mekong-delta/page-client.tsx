@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Clock, Users, MapPin, ChevronLeft, ChevronRight } from "lucide-react"
@@ -113,7 +113,7 @@ const DAYS = [
   },
 ]
 
-export function MekongDeltaClient() {
+export function MekongDeltaClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
   const [activeNav, setActiveNav] = useState("Overview")
   const [activeDay, setActiveDay] = useState(0)
   
@@ -454,6 +454,8 @@ export function MekongDeltaClient() {
           </div>
         </div>
       </section>
+
+      {ssrBriefing}
 
     </main>
   )

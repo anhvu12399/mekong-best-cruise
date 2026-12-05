@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Bodoni_Moda } from "next/font/google"
@@ -142,7 +142,7 @@ const featuredShips = [
   },
 ]
 
-export default function ChinaClient() {
+export default function ChinaClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
 
   return (
@@ -481,6 +481,8 @@ export default function ChinaClient() {
           ))}
         </div>
       </section>
+
+      {ssrBriefing}
 
     </main>
   )

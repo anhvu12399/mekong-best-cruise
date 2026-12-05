@@ -2,6 +2,9 @@ import type { Metadata } from "next"
 import ReviewItineraryClient from "./page-client"
 import { ENTITY_FACTS, SITE_URL, VERIFIED_SHIPS } from "@/lib/mekong-catalog"
 import { buildTitle } from "@/lib/seo"
+import { TRUST_GEO_CONFIG } from "@/lib/country-itinerary-geo"
+import { PageGeoBriefing } from "@/components/page-geo-briefing"
+import { buildEntityList, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding"
 
 export const metadata: Metadata = {
   title: buildTitle("Free Mekong Ship Match & Itinerary Check"),
@@ -39,6 +42,8 @@ const FAQS = [
   },
 ]
 
+const geoCfg = TRUST_GEO_CONFIG["review-my-itinerary"]
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -60,6 +65,9 @@ const jsonLd = {
       serviceType: "Mekong River Cruise Consultation & Itinerary Verification",
       url: `${SITE_URL}/review-my-itinerary`,
       provider: { "@id": `${SITE_URL}/#organization` },
+      about: buildEntityList(geoCfg.entityKeys),
+      mentions: buildEntityList(["riverCruise", "mrc", "angkorWat"]),
+      citation: [VERIFIED_AUTHORITY_SOURCES.mrc.href, VERIFIED_AUTHORITY_SOURCES.vnat.href],
       offers: {
         "@type": "Offer",
         price: "0",
@@ -93,7 +101,12 @@ export default function ReviewMyItineraryPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ReviewItineraryClient shipList={shipList} faqs={FAQS} entity={ENTITY_FACTS} />
+      <ReviewItineraryClient
+        shipList={shipList}
+        faqs={FAQS}
+        entity={ENTITY_FACTS}
+        ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="review-itinerary-briefing" />}
+      />
     </>
   )
 }

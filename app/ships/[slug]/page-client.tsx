@@ -1,12 +1,20 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronLeft, ChevronRight, Check, Wind, Grid, Droplets, Lock, Coffee, Scissors, ArrowRight, Maximize2, X, Camera } from "lucide-react"
 import { ShipData } from "../data"
 
-export default function ShipsClient({ data, totalShips = 52 }: { data: ShipData; totalShips?: number }) {
+export default function ShipsClient({
+  data,
+  totalShips = 52,
+  ssrBriefing,
+}: {
+  data: ShipData
+  totalShips?: number
+  ssrBriefing?: ReactNode
+}) {
   const [activeSection, setActiveSection] = useState("overview")
 
   const isUpperMekong = data.corridor === "upper-mekong"
@@ -1134,6 +1142,8 @@ export default function ShipsClient({ data, totalShips = 52 }: { data: ShipData;
           </div>
         </div>
       </section>
+
+      {ssrBriefing}
 
       {/* ── CTA / EARLY BIRD ── */}
       <section className="py-24 bg-[#505a5f] text-center text-white">

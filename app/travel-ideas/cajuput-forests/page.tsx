@@ -4,6 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Bodoni_Moda } from "next/font/google"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
 import { Clock, ArrowRight } from "lucide-react"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
@@ -98,7 +99,22 @@ export default function CajuputForestsPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleJsonLd,
+              ["mekongDelta", "mekong", "ecotourism"],
+              ["chauDoc", "canTho", "sustainableTourism", "mrc"],
+              [
+                {
+                  q: "When do Trà Sư Cajuput Forest waterways flood enough for scenic sampan drifting?",
+                  a: "Between August and November, annual monsoon inflows from the Mekong flood the cajuput reserve beneath emerald duckweed carpets."
+                }
+              ],
+              "https://www.mekongrivercruise.com/travel-ideas/cajuput-forests"
+            )
+          ),
+        }}
       />
       <main className="bg-white text-[#222]">
       {/* ── HERO ── */}
@@ -348,6 +364,13 @@ export default function CajuputForestsPage() {
       </section>
       {/* Author Card for E-E-A-T */}
       <div className="max-w-[720px] mx-auto px-6 py-8">
+        <ArticleEditorialAppendix
+          wikiAsset="mekong-delta"
+          specialistId="mai"
+          includeQuote={false}
+          sourceIds={["mrc", "vnat", "nsoVietnam", "wikiMekong"]}
+          entityKeys={["mekongDelta", "chauDoc", "ecotourism", "mekong"]}
+        />
         <AuthorCard specialistId="emily" reviewedDate="October 2026" />
       </div>
 

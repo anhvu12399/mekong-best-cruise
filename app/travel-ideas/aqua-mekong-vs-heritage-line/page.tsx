@@ -18,6 +18,8 @@ import {
   Accessibility
 } from "lucide-react"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
+import { DirectAnswerBox } from "@/components/geo-blocks"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
@@ -168,7 +170,15 @@ export default function AquaMekongVsHeritageLinePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleJsonLd,
+              ["riverCruise", "mekong", "tonleSap", "cruiseShip"],
+              ["angkorWat", "phnomPenh", "hoChiMinhCity", "mrc"]
+            )
+          ),
+        }}
       />
       <script
         type="application/ld+json"
@@ -204,7 +214,14 @@ export default function AquaMekongVsHeritageLinePage() {
         </section>
 
         {/* ── DIRECT ANSWER CAPSULE (AI OVERVIEW & EXECUTIVE SUMMARY) ── */}
-        <section className="max-w-[880px] mx-auto px-6 -mt-10 relative z-20">
+        <section className="max-w-[880px] mx-auto px-6 -mt-10 relative z-20 space-y-6">
+          <DirectAnswerBox
+            id="aqua-vs-heritage-short-answer"
+            eyebrow="Direct Answer · Aqua Mekong vs. Heritage Line"
+            heading="Which Luxury Mekong Ship Fits Best: Aqua Mekong, Jayavarman, or The Jahan?"
+            answer="Choose Aqua Mekong (20 suites, max 40 guests, 7N from US$9,800+ all-inclusive) if you want modern design, Michelin-consulted menus, aluminum tender skiffs, and a passenger elevator. Choose Heritage Line’s The Jahan or Jayavarman (26–27 cabins, 7N from US$2,403–$4,800+) for private verandah balconies and colonial teak charm—provided everyone in your party handles multi-deck stairs comfortably."
+            entityKeys={["mekong", "tonleSap", "angkorWat", "cruiseShip"]}
+          />
           <div className="bg-[#FAF8F5] border-2 border-gold/40 p-8 md:p-10 shadow-xl rounded-sm">
             <AuthorByline specialistId="emily" updatedDate="October 2026" readingTime="10 min read" />
             <div className="flex items-center gap-3 mb-4">
@@ -623,6 +640,13 @@ export default function AquaMekongVsHeritageLinePage() {
 
           {/* Author Card for E-E-A-T */}
           <div className="max-w-[880px] mx-auto mt-12">
+            <ArticleEditorialAppendix
+              wikiAsset="tonle-sap"
+              specialistId="tom"
+              includeQuote={false}
+              sourceIds={["mrc", "unescoAngkor", "tourismCambodia", "vnat", "wikiMekong"]}
+              entityKeys={["mekong", "tonleSap", "angkorWat", "phnomPenh", "cruiseShip"]}
+            />
             <AuthorCard specialistId="emily" reviewedDate="October 2026" />
           </div>
         </section>

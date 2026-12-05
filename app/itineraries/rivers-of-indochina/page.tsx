@@ -2,6 +2,8 @@ import { Metadata } from "next"
 import { buildTitle } from "@/lib/seo"
 import { RiversOfIndochinaClient } from "./page-client"
 import { Header } from "@/components/header"
+import { ITINERARY_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo"
+import { PageGeoBriefing } from "@/components/page-geo-briefing"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/itineraries/rivers-of-indochina`
@@ -23,12 +25,17 @@ export const metadata: Metadata = {
   alternates: { canonical: PAGE_URL },
 }
 
+const geoCfg = ITINERARY_GEO_CONFIG["rivers-of-indochina"]
+const jsonLd = buildPageGeoJsonLd(geoCfg)
+
 export default function RiversOfIndochinaPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main>
         <RiversOfIndochinaClient />
+        <PageGeoBriefing config={geoCfg} sectionId="itinerary-indochina-briefing" />
       </main>
     </>
   )

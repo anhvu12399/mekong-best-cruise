@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { buildTitle } from "@/lib/seo"
 import { PrivateCharterClient } from './page-client'
 import { Header } from "@/components/header"
+import { ITINERARY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
+import { PageGeoBriefing } from '@/components/page-geo-briefing'
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/itineraries/private-charter`
@@ -23,12 +25,17 @@ export const metadata: Metadata = {
   alternates: { canonical: PAGE_URL },
 }
 
+const geoCfg = ITINERARY_GEO_CONFIG['private-charter']
+const jsonLd = buildPageGeoJsonLd(geoCfg)
+
 export default function PrivateCharterItinerary() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main>
         <PrivateCharterClient />
+        <PageGeoBriefing config={geoCfg} sectionId="itinerary-charter-briefing" />
       </main>
     </>
   )

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { buildTitle } from "@/lib/seo"
 import ThailandClient from './page-client'
+import { COUNTRY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
+import { PageGeoBriefing } from '@/components/page-geo-briefing'
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/destinations/thailand`
@@ -32,28 +34,14 @@ export const metadata: Metadata = {
   },
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'TouristDestination',
-  name: 'Thailand — Northern Mekong & Golden Triangle',
-  url: PAGE_URL,
-  description: 'A luxury Mekong river cruise through Chiang Rai and the legendary Golden Triangle of Thailand.',
-  touristType: 'Luxury Travelers',
-  breadcrumb: {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Destinations', item: `${BASE_URL}/destinations/thailand` },
-      { '@type': 'ListItem', position: 3, name: 'Thailand', item: PAGE_URL },
-    ],
-  },
-}
+const geoCfg = COUNTRY_GEO_CONFIG.thailand
+const jsonLd = buildPageGeoJsonLd(geoCfg)
 
 export default function ThailandPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ThailandClient />
+      <ThailandClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="thailand-briefing" />} />
     </>
   )
 }

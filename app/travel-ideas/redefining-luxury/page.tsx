@@ -4,6 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Bodoni_Moda } from "next/font/google"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
 import { Clock, ArrowRight } from "lucide-react"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
@@ -98,7 +99,22 @@ export default function RedefiningLuxuryPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleJsonLd,
+              ["riverCruise", "mekong", "cruiseShip"],
+              ["mekongDelta", "luangPrabang", "tonleSap", "mrc"],
+              [
+                {
+                  q: "Can families or small groups charter a private ship on the Mekong?",
+                  a: "Yes — private vessels from 2-cabin Song Xanh sampans (4 guests) up to 20-suite Aqua Mekong charters allow unscripted routes, meal hours, and exclusive shore guides."
+                }
+              ],
+              "https://www.mekongrivercruise.com/travel-ideas/redefining-luxury"
+            )
+          ),
+        }}
       />
       <main className="bg-white text-[#222]">
       {/* ── HERO ── */}
@@ -356,6 +372,13 @@ export default function RedefiningLuxuryPage() {
       </section>
       {/* Author Card for E-E-A-T */}
       <div className="max-w-[720px] mx-auto px-6 py-8">
+        <ArticleEditorialAppendix
+          wikiAsset="mekong-sunset"
+          specialistId="emily"
+          includeQuote={false}
+          sourceIds={["mrc", "unescoLuangPrabang", "vnat", "wikiMekong"]}
+          entityKeys={["riverCruise", "mekong", "cruiseShip", "luangPrabang"]}
+        />
         <AuthorCard specialistId="emily" reviewedDate="October 2026" />
       </div>
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Bodoni_Moda } from "next/font/google"
@@ -36,7 +36,7 @@ const highlights = [
   }
 ]
 
-export default function DiscoverClient() {
+export default function DiscoverClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
   const containerRef = useRef<HTMLElement>(null)
   const imageRef = useRef<HTMLDivElement>(null)
 
@@ -216,6 +216,7 @@ export default function DiscoverClient() {
           </Link>
         </div>
       </section>
+      {ssrBriefing}
     </main>
   )
 }

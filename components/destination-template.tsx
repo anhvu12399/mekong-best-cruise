@@ -1,5 +1,6 @@
 "use client"
 
+import { type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Bodoni_Moda } from "next/font/google"
@@ -32,6 +33,7 @@ export interface DestinationProps {
   story?: string[];
   editorialImages: string[];
   journeys: JourneyRef[];
+  ssrBriefing?: ReactNode;
 }
 
 export function DestinationTemplate(props: DestinationProps) {
@@ -292,6 +294,7 @@ export function DestinationTemplate(props: DestinationProps) {
           </div>
         </div>
       </section>
+      {props.ssrBriefing}
     </main>
   )
 }

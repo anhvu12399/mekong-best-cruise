@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { buildTitle } from "@/lib/seo"
 import ChinaClient from './page-client'
+import { COUNTRY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
+import { PageGeoBriefing } from '@/components/page-geo-briefing'
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/destinations/china`
@@ -31,28 +33,14 @@ export const metadata: Metadata = {
   },
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'TouristDestination',
-  name: 'China — Yunnan & Upper Mekong (Lancang River)',
-  url: PAGE_URL,
-  description: 'An exclusive luxury cruise along China\'s Upper Mekong (Lancang), exploring Yunnan\'s ancient towns, dramatic gorges, and ethnic minority cultures.',
-  touristType: 'Luxury Travelers',
-  breadcrumb: {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Destinations', item: `${BASE_URL}/destinations/china` },
-      { '@type': 'ListItem', position: 3, name: 'China', item: PAGE_URL },
-    ],
-  },
-}
+const geoCfg = COUNTRY_GEO_CONFIG.china
+const jsonLd = buildPageGeoJsonLd(geoCfg)
 
 export default function ChinaPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ChinaClient />
+      <ChinaClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="china-briefing" />} />
     </>
   )
 }

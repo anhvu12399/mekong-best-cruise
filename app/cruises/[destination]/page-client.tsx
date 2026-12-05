@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowLeft, ArrowUpRight } from "lucide-react"
@@ -14,6 +14,7 @@ type Props = {
   heroImage: string
   description: string
   label: string // e.g. "Vietnam"
+  ssrBriefing?: ReactNode
 }
 
 // ── SHIP CARD ─────────────────────────────────────────────────────────────────
@@ -146,7 +147,7 @@ function ShipCard({ ship, index }: { ship: Ship; index: number }) {
 
 // ── MAIN ───────────────────────────────────────────────────────────────────────
 
-export default function ShipsClient({ destination, ships, heroImage, description, label }: Props) {
+export default function ShipsClient({ destination, ships, heroImage, description, label, ssrBriefing }: Props) {
   const [page, setPage] = useState(0)
   const totalPages = Math.ceil(ships.length / SHIPS_PER_PAGE)
   const paginated = ships.slice(page * SHIPS_PER_PAGE, (page + 1) * SHIPS_PER_PAGE)
@@ -277,6 +278,8 @@ export default function ShipsClient({ destination, ships, heroImage, description
           </Link>
         </div>
       </section>
+
+      {ssrBriefing}
 
     </main>
   )

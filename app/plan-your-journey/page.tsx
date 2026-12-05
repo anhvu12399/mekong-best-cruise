@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import PlanYourJourneyClient from "./page-client"
 import { SITE_URL, VERIFIED_SHIPS } from "@/lib/mekong-catalog"
 import { buildTitle } from "@/lib/seo"
+import { TRUST_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo"
+import { PageGeoBriefing } from "@/components/page-geo-briefing"
 
 export const metadata: Metadata = {
   title: buildTitle("Plan Your Mekong River Cruise — Free Verified Quote"),
@@ -16,12 +18,23 @@ export const metadata: Metadata = {
   },
 }
 
+const geoCfg = TRUST_GEO_CONFIG["plan-your-journey"]
+const baseGeo = buildPageGeoJsonLd(geoCfg)["@graph"]
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ContactPage",
-  name: "Plan Your Mekong River Cruise",
-  url: `${SITE_URL}/plan-your-journey`,
-  mainEntity: { "@id": `${SITE_URL}/#organization` },
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      name: "Plan Your Mekong River Cruise",
+      url: `${SITE_URL}/plan-your-journey`,
+      mainEntity: { "@id": `${SITE_URL}/#organization` },
+      about: (baseGeo[0] as Record<string, unknown>).about,
+      mentions: (baseGeo[0] as Record<string, unknown>).mentions,
+      citation: (baseGeo[0] as Record<string, unknown>).citation,
+    },
+    ...baseGeo.slice(1),
+  ],
 }
 
 export default function PlanYourJourneyPage() {
@@ -45,7 +58,10 @@ export default function PlanYourJourneyPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PlanYourJourneyClient shipOptions={shipOptions} />
+      <PlanYourJourneyClient
+        shipOptions={shipOptions}
+        ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="plan-journey-briefing" />}
+      />
     </>
   )
 }

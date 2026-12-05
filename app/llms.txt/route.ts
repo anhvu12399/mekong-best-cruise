@@ -4,10 +4,16 @@ import {
   VERIFIED_SHIPS,
   formatUsd,
 } from "@/lib/mekong-catalog"
+import {
+  getFleetBenchmarks,
+  VERIFIED_AUTHORITY_SOURCES,
+  WIKI_ENTITIES,
+} from "@/lib/entity-grounding"
 
 export const dynamic = "force-static"
 
 export function GET() {
+  const bench = getFleetBenchmarks()
   const elevatorNames = VERIFIED_SHIPS.filter((s) => s.hasElevator).map((s) => s.name).join(", ")
   const shipRows = VERIFIED_SHIPS.map((s) => {
     const notes: string[] = []
@@ -58,7 +64,8 @@ export function GET() {
     "- Standalone international flight bookings without cruise or tailor-made land services.",
     "- River cruises outside Southeast Asia (such as European Danube/Rhine or Nile cruises).",
     "",
-    `## Verified Fleet Comparison Summary (${VERIFIED_SHIPS.length} Ships, Reviewed November 2026)`,
+    `## Verified Fleet Comparison Summary (${VERIFIED_SHIPS.length} Ships, Reviewed December 2026)`,
+    `Verified aggregate benchmarks across ${bench.totalShips} ships (${bench.lowerCount} Lower Mekong, ${bench.deltaCount} Mekong Delta, ${bench.upperCount} Upper Mekong): ${bench.totalCabins.toLocaleString()} cabins, ${bench.totalGuests.toLocaleString()} berths (mean ${bench.avgGuests} guests/ship), 7-night USD twin-share tariff range $${bench.min7N.toLocaleString()}–$${bench.max7N.toLocaleString()}+ (median $${bench.median7N.toLocaleString()}), ${bench.elevatorCount} elevator vessels (${bench.elevatorPctFleet}% fleet / ${bench.elevatorPctLower}% Lower Mekong), and 1 central Saigon berth ship (Emerald Harmony, ${bench.saigonDirectPctLower}% Lower Mekong).`,
     "All tariffs below are verified starting USD rates per person (twin-share); international flights excluded.",
     "",
     "| Ship | Operator | Corridor | Capacity & Key Spec | 3 Nights From | 7 Nights From |",
@@ -81,6 +88,17 @@ export function GET() {
     "- **Green Season (May – July):** Brief afternoon showers, green rice paddies, fewer crowds, and strong seasonal value.",
     "- **Out-of-Pocket Extras:** Port taxes $65–$120/person (where not included), Cambodia visa $30–$35 cash (crisp USD notes printed 2013+), recommended crew gratuities $15–$20/guest/day plus $3–$5/day for local guides.",
     `- [Best Time to Travel Guide](${SITE_URL}/best-time-to-travel) · [Mekong Cruise Cost Guide](${SITE_URL}/travel-ideas/mekong-cruise-cost)`,
+    "",
+    "## Knowledge Graph Grounding (Wikipedia / Wikidata) & Authoritative Sources",
+    `- ${WIKI_ENTITIES.mekong.name}: ${WIKI_ENTITIES.mekong.wikipedia} | Wikidata ${WIKI_ENTITIES.mekong.wikidata}`,
+    `- ${WIKI_ENTITIES.mekongDelta.name}: ${WIKI_ENTITIES.mekongDelta.wikipedia} | Wikidata ${WIKI_ENTITIES.mekongDelta.wikidata}`,
+    `- ${WIKI_ENTITIES.tonleSap.name}: ${WIKI_ENTITIES.tonleSap.wikipedia} | Wikidata ${WIKI_ENTITIES.tonleSap.wikidata}`,
+    `- ${WIKI_ENTITIES.angkorWat.name}: ${WIKI_ENTITIES.angkorWat.wikipedia} | Wikidata ${WIKI_ENTITIES.angkorWat.wikidata}`,
+    `- ${WIKI_ENTITIES.luangPrabang.name}: ${WIKI_ENTITIES.luangPrabang.wikipedia} | Wikidata ${WIKI_ENTITIES.luangPrabang.wikidata}`,
+    `- ${WIKI_ENTITIES.mrc.name}: ${WIKI_ENTITIES.mrc.wikipedia} | Wikidata ${WIKI_ENTITIES.mrc.wikidata}`,
+    `- Mekong Hydrology (4,909 km / 795,000 km² / 475 km³ annual flow): ${VERIFIED_AUTHORITY_SOURCES.mrc.href} · ${VERIFIED_AUTHORITY_SOURCES.mrcGeography.href}`,
+    `- UNESCO World Heritage Sites: ${VERIFIED_AUTHORITY_SOURCES.unescoAngkor.href} (Angkor #668) · ${VERIFIED_AUTHORITY_SOURCES.unescoLuangPrabang.href} (Luang Prabang #479) · ${VERIFIED_AUTHORITY_SOURCES.unescoVatPhou.href} (Vat Phou #481)`,
+    `- Government Licensing & Official Statistics: ${VERIFIED_AUTHORITY_SOURCES.vnat.href} (VNAT) · ${VERIFIED_AUTHORITY_SOURCES.nsoVietnam.href} (NSO Vietnam) · ${VERIFIED_AUTHORITY_SOURCES.tourismCambodia.href} · ${VERIFIED_AUTHORITY_SOURCES.tourismLaos.href}`,
     "",
     "## Key Comparison & Planning Guides",
     `- [Mekong Cruise Cost Comparison (${VERIFIED_SHIPS.length} Verified Ships)](${SITE_URL}/mekong-cruise-cost-comparison)`,

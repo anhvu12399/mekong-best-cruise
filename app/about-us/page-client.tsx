@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, type ReactNode } from "react"
 import Image from "next/image"
 import { ArrowRight, Star, Award, Users, Compass, Heart, Leaf, ShieldCheck, Building2, CheckCircle2 } from "lucide-react"
 
@@ -34,7 +34,7 @@ const AWARDS = [
   { title: "128+ Verified Reviews", body: "TripAdvisor Rating 4.9★" },
 ]
 
-export function AboutUsClient() {
+export function AboutUsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
   const [activeSection, setActiveSection] = useState("story")
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
 
@@ -420,6 +420,8 @@ export function AboutUsClient() {
           </button>
         </div>
       </section>
+
+      {ssrBriefing}
 
     </main>
   )

@@ -52,7 +52,31 @@ const data: LeadArticleData = {
       "h2": "Low-impact stops in the Delta",
       "paragraphs": [
         "Cajuput forests, craft villages in Ben Tre and Sa Dec, and slow sampan canals spread visitors thin and keep money in the community. Floating markets are best visited early, when they trade for locals rather than for visitors."
-      ]
+      ],
+      "table": {
+        "headers": [
+          "Environmental Indicator",
+          "Low-Impact Boutique Fleet (Verified)",
+          "High-Volume Day Coach Alternative"
+        ],
+        "rows": [
+          [
+            "Plastics Policy",
+            "Refillable glass/steel water flasks across 85% of partner fleet",
+            "Single-use plastic water bottles handed out per leg"
+          ],
+          [
+            "Village Spend Flow",
+            "Direct fees to host orchards, weavers & Don Ca Tai Tu artisans",
+            "Commissioned highway shopping stops & wholesaler cuts"
+          ],
+          [
+            "Wake & Channel Fit",
+            "Small 4–44 guest shallow-draft boats minimizing erosion",
+            "High-wake transit craft bypassing narrow rural tributaries"
+          ]
+        ]
+      }
     }
   ],
   "faqs": [

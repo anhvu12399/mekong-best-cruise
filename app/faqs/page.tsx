@@ -2,6 +2,13 @@ import { Metadata } from "next";
 import { buildTitle } from "@/lib/seo"
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, AlertTriangle, ShieldCheck, HelpCircle, Anchor, Navigation, Compass, HeartPulse, DollarSign } from "lucide-react";
+import { buildEntityList, getFleetBenchmarks, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding";
+import {
+  DirectAnswerBox,
+  SpecialistVerdictQuote,
+  WikimediaFigure,
+  AuthoritativeSourcesBox,
+} from "@/components/geo-blocks";
 
 export const metadata: Metadata = {
   title: buildTitle("20 Essential Mekong River Cruise FAQs (2026/2027 Guide)"),
@@ -266,11 +273,21 @@ const allFaqSchemaItems = faqData.flatMap(section =>
   }))
 );
 
+const faqBench = getFleetBenchmarks();
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "name": "20 Essential Mekong River Cruise Questions & Insider Guide (2026/2027)",
   "description": "Comprehensive, verified answers to the 20 most critical questions regarding Mekong River cruise ships, water levels, senior accessibility, and hidden costs.",
+  "about": buildEntityList(["mekong", "riverCruise", "tonleSap", "mekongDelta", "angkorWat"]),
+  "mentions": buildEntityList(["hoChiMinhCity", "phnomPenh", "siemReap", "luangPrabang", "kampongCham", "mrc"]),
+  "citation": [
+    VERIFIED_AUTHORITY_SOURCES.mrc.href,
+    VERIFIED_AUTHORITY_SOURCES.unescoAngkor.href,
+    VERIFIED_AUTHORITY_SOURCES.vnat.href,
+    VERIFIED_AUTHORITY_SOURCES.tourismCambodia.href,
+  ],
   "publisher": {
     "@type": "Organization",
     "name": "Mekong River Cruise",
@@ -325,6 +342,23 @@ export default function FAQsPage() {
             ))}
           </div>
         </section>
+
+        {/* ── DIRECT ANSWER BRIEFING ── */}
+        <div className="max-w-5xl mx-auto px-6 pt-12">
+          <DirectAnswerBox
+            id="faq-direct-answer"
+            eyebrow="Direct Answer · Key Facts Across All 20 FAQs"
+            heading="The 5 Hard Numbers Every Mekong Cruise Traveler Needs Before Booking"
+            answer={`Across ${faqBench.totalShips} audited vessels, 7-night sailings run US$${faqBench.min7N.toLocaleString()}–US$${faqBench.max7N.toLocaleString()}+ (median US$${faqBench.median7N.toLocaleString()}). Only ${faqBench.elevatorCount} ships (${faqBench.elevatorPctFleet}%) carry elevators; only Emerald Harmony (${faqBench.saigonDirectPctLower}% of Lower Mekong ships) docks in central Saigon; Tonlé Sap drops below 0.8–1.2m from March–July requiring coach transfers via Kampong Cham; and cash Visa-on-Arrival fees at Kaam Samnor are US$30–$35 in crisp USD bills.`}
+            entityKeys={["mekong", "tonleSap", "angkorWat", "phnomPenh", "hoChiMinhCity"]}
+            metrics={[
+              { value: `${faqBench.elevatorCount} / ${faqBench.totalShips}`, label: "Ships With Elevators", sub: `${faqBench.elevatorPctFleet}% of total fleet` },
+              { value: "1 / 34", label: "Central Saigon Berth", sub: "Emerald Harmony only (2.9%)" },
+              { value: "< 0.8 m", label: "Apr Tonlé Sap Depth", sub: "10m seasonal swing (MRC)" },
+              { value: "$15–$20", label: "Daily Crew Gratuity", sub: "Standard budget (unless incl.)" },
+            ]}
+          />
+        </div>
 
         {/* ── FAQ SECTIONS ── */}
         <div className="max-w-5xl mx-auto px-6 py-16 lg:py-24 space-y-20">
@@ -429,6 +463,19 @@ export default function FAQsPage() {
             </section>
           ))}
         </div>
+
+        {/* ── WIKIMEDIA CONTEXT, SPECIALIST QUOTE & CITATIONS ── */}
+        <section className="max-w-5xl mx-auto px-6 pb-20 space-y-10">
+          <div className="grid md:grid-cols-2 gap-6">
+            <WikimediaFigure assetKey="tonle-sap" />
+            <WikimediaFigure assetKey="saigon-river" />
+          </div>
+          <SpecialistVerdictQuote specialistId="emily" />
+          <AuthoritativeSourcesBox
+            sourceIds={["mrc", "mrcPortal", "unescoAngkor", "vnat", "tourismCambodia", "tourismLaos", "wikiMekong"]}
+            entityKeys={["mekong", "tonleSap", "mekongDelta", "angkorWat", "hoChiMinhCity", "phnomPenh", "kampongCham", "cruiseShip"]}
+          />
+        </section>
 
         {/* ── EDITORIAL PILLAR BANNER ── */}
         <section className="bg-navy py-16 text-white text-center border-t border-[#c9a962]/30">

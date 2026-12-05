@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useCallback, useEffect, useState } from "react"
+import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { ArrowRight, Check, ShieldCheck } from "lucide-react"
@@ -65,7 +65,12 @@ type Props = {
   }
 }
 
-export default function ReviewItineraryClient({ shipList, faqs, entity }: Props) {
+export default function ReviewItineraryClient({
+  shipList,
+  faqs,
+  entity,
+  ssrBriefing,
+}: Props & { ssrBriefing?: ReactNode }) {
   const [draft, setDraft] = useState("")
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -379,6 +384,7 @@ export default function ReviewItineraryClient({ shipList, faqs, entity }: Props)
           ))}
         </div>
       </section>
+      {ssrBriefing}
     </main>
   )
 }

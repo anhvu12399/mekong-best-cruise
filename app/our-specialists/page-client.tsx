@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, MapPin, Star, ChevronLeft, ChevronRight } from "lucide-react"
@@ -80,7 +80,7 @@ const PHILOSOPHY_PANELS = [
   },
 ]
 
-export function SpecialistsClient() {
+export function SpecialistsClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
   const [activeSpecialist, setActiveSpecialist] = useState(SPECIALISTS[0])
   const [galleryIdx, setGalleryIdx] = useState(0)
 
@@ -334,6 +334,8 @@ export function SpecialistsClient() {
           </div>
         </div>
       </section>
+
+      {ssrBriefing}
 
     </main>
   )

@@ -59,36 +59,48 @@ const SPECIALISTS: Record<SpecialistId, SpecialistProfile> = {
 export function AuthorByline({ 
   specialistId = "emily",
   updatedDate = "October 2026",
-  readingTime = "6 min read"
+  readingTime = "6 min read",
+  authorName,
+  authorRole,
+  publishedDate,
+  readTime,
 }: { 
   specialistId?: SpecialistId
   updatedDate?: string
   readingTime?: string
+  authorName?: string
+  authorRole?: string
+  publishedDate?: string
+  readTime?: string
 }) {
   const author = SPECIALISTS[specialistId]
+  const displayName = authorName ?? author.name
+  const displayRole = authorRole ?? `${author.role} (${author.years} yrs experience)`
+  const displayDate = publishedDate ?? updatedDate
+  const displayRead = readTime ?? readingTime
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-3 border-y border-[#e0d9ce]/60 text-xs text-[#555] my-6">
       <div className="relative w-9 h-9 rounded-full overflow-hidden border border-gold/40 shrink-0">
         <Image
           src={author.img}
-          alt={author.name}
+          alt={displayName}
           fill
           className="object-cover"
         />
       </div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="font-semibold text-navy">
-          By <Link href="/our-specialists" className="hover:text-gold transition-colors underline decoration-gold/40 underline-offset-2">{author.name}</Link>
+          By <Link href="/our-specialists" className="hover:text-gold transition-colors underline decoration-gold/40 underline-offset-2">{displayName}</Link>
         </span>
         <span className="text-[#999]">•</span>
-        <span className="text-[#666]">{author.role} ({author.years} yrs experience)</span>
+        <span className="text-[#666]">{displayRole}</span>
         <span className="text-[#999]">•</span>
         <span className="inline-flex items-center gap-1 text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded text-[11px]">
-          <CheckCircle2 size={12} /> Fact-Checked ({updatedDate})
+          <CheckCircle2 size={12} /> Fact-Checked ({displayDate})
         </span>
         <span className="text-[#999] hidden sm:inline">•</span>
-        <span className="text-[#888] hidden sm:inline">{readingTime}</span>
+        <span className="text-[#888] hidden sm:inline">{displayRead}</span>
       </div>
     </div>
   )
@@ -99,12 +111,21 @@ export function AuthorByline({
  */
 export function AuthorCard({
   specialistId = "emily",
-  reviewedDate = "October 2026"
+  reviewedDate = "October 2026",
+  name,
+  role,
+  bio,
 }: {
   specialistId?: SpecialistId
   reviewedDate?: string
+  name?: string
+  role?: string
+  bio?: string
 }) {
   const author = SPECIALISTS[specialistId]
+  const displayName = name ?? author.name
+  const displayRole = role ?? `${author.role} · ${author.years}+ Years Mekong Expertise`
+  const displayBio = bio ?? author.bio
 
   return (
     <div className="my-12 p-6 sm:p-8 bg-[#FAF8F5] border border-[#E0D9CE] rounded-lg shadow-sm">
@@ -112,7 +133,7 @@ export function AuthorCard({
         <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-gold/60 shrink-0 shadow-sm mx-auto sm:mx-0">
           <Image
             src={author.img}
-            alt={author.name}
+            alt={displayName}
             fill
             className="object-cover"
           />
@@ -127,13 +148,13 @@ export function AuthorCard({
             </span>
           </div>
           <h4 className="font-serif text-xl text-navy font-bold">
-            {author.name}
+            {displayName}
           </h4>
           <p className="text-xs text-gold font-semibold uppercase tracking-wider">
-            {author.role} · {author.years}+ Years Mekong Expertise
+            {displayRole}
           </p>
           <p className="text-sm text-[#555] leading-relaxed pt-1">
-            {author.bio}
+            {displayBio}
           </p>
           <div className="pt-3 border-t border-[#E0D9CE] flex flex-wrap items-center justify-between gap-3 text-xs text-[#777]">
             <span className="inline-flex items-center gap-1.5 text-emerald-800 font-medium">

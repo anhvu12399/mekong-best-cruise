@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Clock, Users, MapPin, ChevronLeft, ChevronRight } from "lucide-react"
@@ -72,7 +72,7 @@ const TIMELINE = [
   }
 ]
 
-export function OneDayClient() {
+export function OneDayClient({ ssrBriefing }: { ssrBriefing?: ReactNode } = {}) {
   const [activeTab, setActiveTab] = useState("Overview")
   const [activeSegment, setActiveSegment] = useState(0)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -346,6 +346,7 @@ export function OneDayClient() {
           </div>
         </div>
       </section>
+      {ssrBriefing}
     </main>
   )
 }

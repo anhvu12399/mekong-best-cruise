@@ -1,5 +1,7 @@
 import { Metadata } from "next"
 import { OneDayClient } from "./page-client"
+import { ITINERARY_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo"
+import { PageGeoBriefing } from "@/components/page-geo-briefing"
 
 export const metadata: Metadata = {
   title: "1-Day Mindful Mekong Delta Cruise",
@@ -18,6 +20,14 @@ export const metadata: Metadata = {
   description: "A slow-paced, deeply connected 1-day journey from Ho Chi Minh City into the quiet heart of the Mekong Delta.",
 }
 
+const geoCfg = ITINERARY_GEO_CONFIG["1-day"]
+const jsonLd = buildPageGeoJsonLd(geoCfg)
+
 export default function OneDayPage() {
-  return <OneDayClient />
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <OneDayClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="itinerary-1day-briefing" />} />
+    </>
+  )
 }

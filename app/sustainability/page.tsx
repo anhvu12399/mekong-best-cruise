@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import { buildTitle } from "@/lib/seo"
 import Image from "next/image";
+import { TRUST_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo";
+import { PageGeoBriefing } from "@/components/page-geo-briefing";
 
 export const metadata: Metadata = {
   title: buildTitle("Sustainability"),
@@ -9,9 +11,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.mekongrivercruise.com/sustainability" },
 };
 
+const geoCfg = TRUST_GEO_CONFIG.sustainability;
+const jsonLd = buildPageGeoJsonLd(geoCfg);
+
 export default function SustainabilityPage() {
   return (
-    <main className="bg-white text-[#222]">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <main className="bg-white text-[#222]">
       {/* ── HERO ── */}
       <section className="relative h-[70vh] flex items-end">
         <Image
@@ -94,6 +101,8 @@ export default function SustainabilityPage() {
           </p>
         </div>
       </section>
+      <PageGeoBriefing config={geoCfg} sectionId="sustainability-briefing" />
     </main>
+    </>
   );
 }

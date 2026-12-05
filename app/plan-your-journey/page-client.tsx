@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useCallback, useEffect, useState } from "react"
+import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Phone, Mail, Clock, ChevronDown, Check, ArrowRight, ShieldCheck } from "lucide-react"
@@ -149,7 +149,13 @@ function PlanSearchParamsHydrator({
   return null
 }
 
-export default function PlanYourJourneyClient({ shipOptions }: { shipOptions: ShipOption[] }) {
+export default function PlanYourJourneyClient({
+  shipOptions,
+  ssrBriefing,
+}: {
+  shipOptions: ShipOption[]
+  ssrBriefing?: ReactNode
+}) {
   const [form, setForm] = useState<FormData>(INITIAL)
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [errors, setErrors] = useState<Partial<Record<"name" | "email", string>>>({})
@@ -654,6 +660,8 @@ export default function PlanYourJourneyClient({ shipOptions }: { shipOptions: Sh
           </div>
         </aside>
       </div>
+
+      {ssrBriefing}
 
       <style jsx global>{`
         .field-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(13,27,42,0.6); }

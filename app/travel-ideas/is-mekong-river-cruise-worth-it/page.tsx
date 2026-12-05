@@ -19,6 +19,7 @@ import {
   Compass
 } from "lucide-react"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
@@ -159,13 +160,22 @@ export default function IsMekongCruiseWorthItPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleJsonLd,
+              ["riverCruise", "mekong", "tonleSap"],
+              ["angkorWat", "phnomPenh", "hoChiMinhCity", "mrc"]
+            )
+          ),
+        }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
+      <main>
       <article className="min-h-screen bg-[#FDFBF7] text-[#2C3E50]">
         {/* Hero Section */}
         <header className="relative bg-[#1A2B49] text-white py-16 md:py-24 px-4 overflow-hidden">
@@ -428,6 +438,13 @@ export default function IsMekongCruiseWorthItPage() {
 
           {/* Author Card */}
           <div className="mt-12">
+            <ArticleEditorialAppendix
+              wikiAsset="mekong-river"
+              specialistId="tom"
+              includeQuote={true}
+              sourceIds={["mrc", "unescoAngkor", "vnat", "tourismCambodia", "wikiMekong"]}
+              entityKeys={["mekong", "riverCruise", "tonleSap", "angkorWat", "phnomPenh"]}
+            />
             <AuthorCard />
           </div>
 
@@ -457,6 +474,7 @@ export default function IsMekongCruiseWorthItPage() {
 
         </div>
       </article>
+      </main>
     </>
   )
 }

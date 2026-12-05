@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { buildTitle } from "@/lib/seo"
 import LaosClient from './page-client'
+import { COUNTRY_GEO_CONFIG, buildPageGeoJsonLd } from '@/lib/country-itinerary-geo'
+import { PageGeoBriefing } from '@/components/page-geo-briefing'
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/destinations/laos`
@@ -35,28 +37,14 @@ export const metadata: Metadata = {
   },
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'TouristDestination',
-  name: 'Laos — Upper Mekong River',
-  url: PAGE_URL,
-  description: 'Luxury river cruise through Laos, exploring the UNESCO city of Luang Prabang, the ancient Pak Ou Caves, and the mystical Golden Triangle.',
-  touristType: 'Luxury Travelers',
-  breadcrumb: {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Destinations', item: `${BASE_URL}/destinations/laos` },
-      { '@type': 'ListItem', position: 3, name: 'Laos', item: PAGE_URL },
-    ],
-  },
-}
+const geoCfg = COUNTRY_GEO_CONFIG.laos
+const jsonLd = buildPageGeoJsonLd(geoCfg)
 
 export default function LaosPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <LaosClient />
+      <LaosClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="laos-briefing" />} />
     </>
   )
 }

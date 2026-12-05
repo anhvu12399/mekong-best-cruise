@@ -12,6 +12,15 @@ const ExpeditionCruises = dynamic(() => import("@/components/expedition-cruises"
 const WhyChooseUs = dynamic(() => import("@/components/why-choose-us").then(m => ({ default: m.WhyChooseUs })))
 const TripAdvisorReviews = dynamic(() => import("@/components/tripadvisor-reviews").then(m => ({ default: m.TripAdvisorReviews })))
 
+import { buildEntityList, getFleetBenchmarks, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding"
+import {
+  DirectAnswerBox,
+  StructuredDataTable,
+  SpecialistVerdictQuote,
+  WikimediaFigure,
+  AuthoritativeSourcesBox,
+} from "@/components/geo-blocks"
+
 const BASE_URL = 'https://www.mekongrivercruise.com'
 
 export const metadata: Metadata = {
@@ -60,21 +69,72 @@ export const metadata: Metadata = {
   },
 }
 
+const fleetBench = getFleetBenchmarks()
+
+const homeFaqs = [
+  {
+    q: 'How many cruise ships operate on the Mekong River and what does a 7-night voyage cost?',
+    a: `According to our verified ${fleetBench.totalShips}-vessel fleet audit, Mekong River cruises span ${fleetBench.lowerCount} Lower Mekong ships (Vietnam–Cambodia), ${fleetBench.deltaCount} Mekong Delta overnight sampans and barges, and ${fleetBench.upperCount} Upper Mekong vessels in Laos. Verified 7-night twin-share tariffs start from US$${fleetBench.min7N.toLocaleString()}, with a fleet median of US$${fleetBench.median7N.toLocaleString()} and ultra-luxury suites reaching US$${fleetBench.max7N.toLocaleString()}+.`,
+  },
+  {
+    q: 'Which Mekong cruise ships have passenger elevators for seniors?',
+    a: `Across all ${fleetBench.totalShips} Mekong ships, only ${fleetBench.elevatorCount} Lower Mekong vessels (${fleetBench.elevatorPctFleet}% of the fleet) feature passenger elevators connecting residential decks: Scenic Spirit, Viking Saigon, Viking Tonle, Victoria Mekong, APT Mekong Serenity, Mekong Jewel, and Mekong Navigator.`,
+  },
+  {
+    q: 'How does Tonlé Sap Lake depth affect Mekong cruise itineraries?',
+    a: 'Per Mekong River Commission (MRC) hydrology records, Tonlé Sap seasonal water levels fluctuate by up to 10 meters. Between mid-February and July, depth falls below 1.2 meters, so deep-draft vessels dock at Kampong Cham or Phnom Penh and transfer passengers 4.5–5.5 hours by private air-conditioned coach to Siem Reap.',
+  },
+  {
+    q: 'Do Mekong River cruises dock directly in central Ho Chi Minh City (Saigon)?',
+    a: `Only ${fleetBench.saigonDirectCount} of ${fleetBench.lowerCount} Lower Mekong cruise vessels (${fleetBench.saigonDirectPctLower}% — Emerald Harmony) is engineered to pass Saigon River bridges and dock in District 1. The remaining 33 ships transfer guests approximately 2 hours via private coach to embark at My Tho or Cai Be.`,
+  },
+]
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  '@id': `${BASE_URL}/#webpage`,
-  url: BASE_URL,
-  name: 'Mekong River Cruise — Luxury River Journeys',
-  isPartOf: { '@id': `${BASE_URL}/#website` },
-  description:
-    'Curated luxury river cruises along the Mekong River through Vietnam, Cambodia, Laos, Thailand, Myanmar and China.',
-  breadcrumb: {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
-    ],
-  },
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${BASE_URL}/#webpage`,
+      url: BASE_URL,
+      name: 'Mekong River Cruise — Luxury River Journeys',
+      isPartOf: { '@id': `${BASE_URL}/#website` },
+      about: buildEntityList(['mekong', 'riverCruise', 'mekongDelta', 'tonleSap', 'angkorWat']),
+      mentions: buildEntityList([
+        'hoChiMinhCity',
+        'phnomPenh',
+        'siemReap',
+        'luangPrabang',
+        'canTho',
+        'goldenTriangle',
+        'mrc',
+        'cruiseShip',
+      ]),
+      citation: [
+        VERIFIED_AUTHORITY_SOURCES.mrc.href,
+        VERIFIED_AUTHORITY_SOURCES.unescoAngkor.href,
+        VERIFIED_AUTHORITY_SOURCES.unescoLuangPrabang.href,
+        VERIFIED_AUTHORITY_SOURCES.vnat.href,
+      ],
+      description:
+        'Curated luxury river cruises along the Mekong River through Vietnam, Cambodia, Laos, Thailand, Myanmar and China.',
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+        ],
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${BASE_URL}/#faq`,
+      mainEntity: homeFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
 }
 
 export default function Home() {
@@ -94,6 +154,82 @@ export default function Home() {
         <FeaturedDestinations />
         <ExpeditionCruises />
         <WhyChooseUs />
+
+        <section
+          aria-labelledby="river-intelligence-heading"
+          className="bg-[#f4f1ea] py-20 px-6 border-y border-navy/10"
+        >
+          <div className="max-w-6xl mx-auto space-y-10">
+            <div className="text-center max-w-3xl mx-auto">
+              <p className="text-[#8B4A2A] text-xs font-bold uppercase tracking-[0.25em] mb-3">
+                Verified Basin &amp; Fleet Intelligence
+              </p>
+              <h2 id="river-intelligence-heading" className="font-serif text-3xl md:text-4xl text-navy mb-4">
+                Mekong River Cruise Corridors, Tariffs &amp; Nautical Reality
+              </h2>
+              <p className="text-sm md:text-base text-navy/75 leading-relaxed">
+                Streaming 4,909 km (3,050 mi) across six riparian nations with an annual discharge of 475 km³ per the Mekong River Commission, the Mekong hosts three distinct navigable cruise sectors requiring matched vessel draft, accessibility, and seasonal timing.
+              </p>
+            </div>
+
+            <DirectAnswerBox
+              id="home-direct-answer"
+              eyebrow="Direct Answer · 52-Ship Audited Dataset"
+              heading="What Does a Mekong River Cruise Include, Where Do Ships Sail, and What Do They Cost?"
+              answer={`Across our verified ${fleetBench.totalShips}-ship directory (${fleetBench.totalCabins.toLocaleString()} cabins; ${fleetBench.totalGuests.toLocaleString()} berths; fleet average ${fleetBench.avgGuests} guests), verified 7-night Lower Mekong twin-share voyages start at US$${fleetBench.min7N.toLocaleString()} with a market median of US$${fleetBench.median7N.toLocaleString()} and ultra-luxury suites reaching US$${fleetBench.max7N.toLocaleString()}+. Exactly ${fleetBench.elevatorCount} vessels (${fleetBench.elevatorPctFleet}% fleet-wide, all on the Vietnam–Cambodia reach) offer passenger elevators, and only Emerald Harmony (${fleetBench.saigonDirectPctLower}% of Lower Mekong ships) docks directly inside District 1 Saigon.`}
+              entityKeys={['mekong', 'mekongDelta', 'tonleSap', 'angkorWat', 'riverCruise', 'mrc']}
+              metrics={[
+                { value: `${fleetBench.totalShips} Ships`, label: 'Verified Mekong Fleet', sub: `${fleetBench.lowerCount} Lower · ${fleetBench.deltaCount} Delta · ${fleetBench.upperCount} Laos` },
+                { value: `$${fleetBench.median7N.toLocaleString()}`, label: 'Median 7-Night Tariff', sub: `Range $${fleetBench.min7N.toLocaleString()}–$${fleetBench.max7N.toLocaleString()}+ USD` },
+                { value: `${fleetBench.elevatorCount} Vessels`, label: 'Elevator-Equipped', sub: `${fleetBench.elevatorPctLower}% of Lower Mekong ships` },
+                { value: '4,909 km', label: 'Mekong River Length', sub: '795,000 km² basin (MRC)' },
+              ]}
+            />
+
+            <StructuredDataTable
+              id="home-corridor-table"
+              caption="Comparison of the Three Navigable Mekong Cruise Corridors (2026/2027 Fleet Audit)"
+              headers={['Corridor', 'Ships Audited', 'Typical Durations', 'Verified USD Range', 'Seasonal & Access Reality']}
+              rows={[
+                [
+                  'Lower Mekong (Ho Chi Minh City ↔ Siem Reap)',
+                  `${fleetBench.lowerCount} ships`,
+                  '3–4N (Delta Sector) or 7N (Full Cross-Border)',
+                  '$842 – $12,900+ (7N twin-share)',
+                  '7 ships have elevators; Mar–Jul Tonlé Sap <1.2m depth requires coach transfer via Kampong Cham.',
+                ],
+                [
+                  'Vietnam Mekong Delta (Cai Be, Sa Dec, Can Tho)',
+                  `${fleetBench.deltaCount} vessels (1–22 cabins)`,
+                  '1–3 Nights (2D/1N or 3D/2N)',
+                  '$195 – $1,450+ (short sector)',
+                  'Shallow-draft wooden sampans and boutique barges; navigable year-round including narrow coconut canals.',
+                ],
+                [
+                  'Upper Mekong (Huay Xai, Luang Prabang, Vat Phou)',
+                  `${fleetBench.upperCount} boutique ships`,
+                  '2–3N, 4N, 6N, or 10N cross-border',
+                  '$685 – $5,690+ (sectored/full)',
+                  'Rocky mountain gorges & karst sanctuaries; no onboard elevators; dry season requires shallow <1.1m draft.',
+                ],
+              ]}
+              footnote="Figures calculated directly from Mekong River Cruise verified operator tariffs and vessel technical sheets (December 2026). Port fees and Cambodian river visas may apply per operator."
+            />
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <WikimediaFigure assetKey="mekong-sunset" />
+              <WikimediaFigure assetKey="angkor-wat" />
+            </div>
+
+            <SpecialistVerdictQuote specialistId="emily" />
+
+            <AuthoritativeSourcesBox
+              sourceIds={['mrc', 'mrcGeography', 'unescoAngkor', 'unescoLuangPrabang', 'vnat', 'nsoVietnam', 'wikiMekong']}
+              entityKeys={['mekong', 'mekongDelta', 'tonleSap', 'angkorWat', 'phnomPenh', 'luangPrabang', 'hoChiMinhCity', 'riverCruise']}
+            />
+          </div>
+        </section>
+
         <TripAdvisorReviews />
       </main>
     </>

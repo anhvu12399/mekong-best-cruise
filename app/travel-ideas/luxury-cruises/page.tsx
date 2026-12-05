@@ -4,6 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Bodoni_Moda } from "next/font/google"
 import { AuthorByline, AuthorCard } from "@/components/author-box"
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding"
 import { Clock, ArrowRight } from "lucide-react"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
@@ -98,7 +99,22 @@ export default function LuxuryCruisesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleJsonLd,
+              ["riverCruise", "cruiseShip", "mekong"],
+              ["tonleSap", "angkorWat", "phnomPenh", "mrc"],
+              [
+                {
+                  q: "Which Mekong River cruises offer true all-inclusive ultra-luxury service?",
+                  a: "Aqua Mekong (20 suites) and Scenic Spirit (34 suites) include private butlers, open-bar spirits, gourmet dining, daily skiff excursions, and complimentary laundry."
+                }
+              ],
+              "https://www.mekongrivercruise.com/travel-ideas/luxury-cruises"
+            )
+          ),
+        }}
       />
       <main className="bg-white text-[#222]">
       {/* ── HERO ── */}
@@ -353,6 +369,13 @@ export default function LuxuryCruisesPage() {
       </section>
       {/* Author Card for E-E-A-T */}
       <div className="max-w-[720px] mx-auto px-6 py-8">
+        <ArticleEditorialAppendix
+          wikiAsset="phnom-penh"
+          specialistId="tom"
+          includeQuote={false}
+          sourceIds={["mrc", "unescoAngkor", "tourismCambodia", "vnat", "wikiMekong"]}
+          entityKeys={["riverCruise", "cruiseShip", "mekong", "tonleSap", "angkorWat"]}
+        />
         <AuthorCard specialistId="emily" reviewedDate="October 2026" />
       </div>
 

@@ -7,6 +7,18 @@ import {
   VERIFIED_SHIPS,
   formatUsd,
 } from "@/lib/mekong-catalog"
+import {
+  buildEntityList,
+  getFleetBenchmarks,
+  VERIFIED_AUTHORITY_SOURCES,
+} from "@/lib/entity-grounding"
+import {
+  DirectAnswerBox,
+  StructuredDataTable,
+  SpecialistVerdictQuote,
+  WikimediaFigure,
+  AuthoritativeSourcesBox,
+} from "@/components/geo-blocks"
 
 export const metadata: Metadata = {
   title: buildTitle(`Mekong River Cruise Cost Comparison (${VERIFIED_SHIPS.length} Verified Ships)`),
@@ -65,9 +77,33 @@ export default function MekongCruiseCostComparisonPage() {
     },
   ]
 
+  const bench = getFleetBenchmarks()
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/mekong-cruise-cost-comparison/#webpage`,
+        url: `${SITE_URL}/mekong-cruise-cost-comparison`,
+        name: `Mekong River Cruise Cost Comparison (${VERIFIED_SHIPS.length} Verified Ships)`,
+        about: buildEntityList(["mekong", "riverCruise", "cruiseShip", "mekongDelta", "tonleSap"]),
+        mentions: buildEntityList([
+          "hoChiMinhCity",
+          "phnomPenh",
+          "siemReap",
+          "angkorWat",
+          "luangPrabang",
+          "canTho",
+          "mrc",
+        ]),
+        citation: [
+          VERIFIED_AUTHORITY_SOURCES.mrc.href,
+          VERIFIED_AUTHORITY_SOURCES.vnat.href,
+          VERIFIED_AUTHORITY_SOURCES.tourismCambodia.href,
+          VERIFIED_AUTHORITY_SOURCES.tourismLaos.href,
+        ],
+      },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -86,7 +122,8 @@ export default function MekongCruiseCostComparisonPage() {
         description:
           `Verified USD cabin tariffs, cabin capacities, operators, and accessibility specs across all ${VERIFIED_SHIPS.length} active Lower Mekong, Mekong Delta, and Laos cruise ships.`,
         url: `${SITE_URL}/mekong-cruise-cost-comparison`,
-        dateModified: "2026-12-03",
+        dateModified: "2026-12-05",
+        about: buildEntityList(["mekong", "riverCruise", "cruiseShip"]),
         creator: { "@id": `${SITE_URL}/#organization` },
         distribution: [
           {
@@ -154,6 +191,57 @@ export default function MekongCruiseCostComparisonPage() {
         </section>
 
         <div className="max-w-6xl mx-auto px-6 py-14 space-y-16">
+          <DirectAnswerBox
+            id="cost-direct-answer"
+            eyebrow="Direct Answer · 2026/2027 Verified Fleet Pricing"
+            heading="How Much Does a Mekong River Cruise Cost per Person?"
+            answer={`Across all ${bench.totalShips} audited ships, verified 7-night Lower Mekong river cruises between Ho Chi Minh City and Siem Reap start at ${formatUsd(lowest7N)} twin-share, carry a fleet median of ${formatUsd(median7N)}, and reach ${formatUsd(highest7N)}+ for ultra-luxury all-inclusive suites. Overnight Mekong Delta sampans start from $195–$480 per guest (1–2 nights), while Laos Upper Mekong sailings span $685–$5,690+. Only ${bench.elevatorCount} ships (${bench.elevatorPctFleet}%) carry elevators, and all but Emerald Harmony require 2-hour highway transfers from Saigon to My Tho or Cai Be.`}
+            entityKeys={["mekong", "mekongDelta", "tonleSap", "angkorWat", "cruiseShip"]}
+            metrics={[
+              { value: `${formatUsd(lowest7N)}`, label: "Lowest 7N Tariff", sub: `${lowestShip.name}` },
+              { value: `${formatUsd(median7N)}`, label: "7N Market Median", sub: `${bench.totalShips}-ship benchmark` },
+              { value: `${formatUsd(highest7N)}+`, label: "Ultra-Luxury Ceiling", sub: `${highestShip.name}` },
+              { value: `${bench.elevatorCount} (${bench.elevatorPctLower}%)`, label: "Lower Mekong Lifts", sub: "Senior-accessible decks" },
+            ]}
+          />
+
+          <StructuredDataTable
+            id="cost-tier-matrix"
+            caption="Mekong Cruise Cost & Inclusion Breakdown by Vessel Class (7-Night Twin-Share USD)"
+            headers={["Class Tier", "Typical 7N Tariff Range", "Passenger Capacity", "Ships With Elevators", "Representative Vessels & Key Inclusions"]}
+            rows={[
+              [
+                "Accessible Comfort & Boutique",
+                "$842 – $2,600 pp",
+                "16 – 60 guests",
+                "1 (Victoria Mekong)",
+                "Mekong Dawn, Victoria Mekong, RV La Marguerite — shore excursions, local wine/beer at meals.",
+              ],
+              [
+                "Heritage & Colonial Expedition",
+                "$2,400 – $4,950 pp",
+                "20 – 68 guests",
+                "0 (wooden stairs)",
+                "The Jahan, Jayavarman, Pandaw fleet, Mekong Princess — open-air dining, local guides, brass decor.",
+              ],
+              [
+                "Modern 5-Star River Luxury",
+                "$3,600 – $6,800 pp",
+                "32 – 108 guests",
+                "5 (Viking Saigon/Tonle, Navigator, Jewel, APT Serenity)",
+                "Viking Saigon, Viking Tonle, Mekong Jewel, AmaDara, Mekong Navigator — multi-deck lifts & French balconies.",
+              ],
+              [
+                "All-Inclusive Ultra-Luxury",
+                "$6,200 – $12,900+ pp",
+                "40 – 68 guests",
+                "1 (Scenic Spirit)",
+                "Aqua Mekong, Scenic Spirit, Emerald Harmony — free-flow spirits, private butlers, bike/kayak skiffs.",
+              ],
+            ]}
+            footnote="Compiled directly from verified operator 2026/2027 published cruise tariff schedules indexed in /api/ships."
+          />
+
           {/* Lower Mekong Table */}
           <section aria-labelledby="lower-heading">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
@@ -408,6 +496,18 @@ export default function MekongCruiseCostComparisonPage() {
               ))}
             </div>
           </section>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <WikimediaFigure assetKey="my-tho" />
+            <WikimediaFigure assetKey="tonle-sap" />
+          </div>
+
+          <SpecialistVerdictQuote specialistId="tom" />
+
+          <AuthoritativeSourcesBox
+            sourceIds={["mrc", "vnat", "nsoVietnam", "tourismCambodia", "tourismLaos", "unescoAngkor", "wikiMekong"]}
+            entityKeys={["mekong", "mekongDelta", "tonleSap", "angkorWat", "phnomPenh", "luangPrabang", "hoChiMinhCity", "riverCruise"]}
+          />
         </div>
       </main>
     </>

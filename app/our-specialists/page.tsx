@@ -1,5 +1,7 @@
 import { Metadata } from "next"
 import { SpecialistsClient } from "./page-client"
+import { TRUST_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo"
+import { PageGeoBriefing } from "@/components/page-geo-briefing"
 
 export const metadata: Metadata = {
   title: "Our Mekong River Specialists",
@@ -15,6 +17,14 @@ export const metadata: Metadata = {
   description: "Meet the people behind your journey. Our Mekong specialists have lived it, paddled it, and eaten at every hidden table worth knowing about.",
 }
 
+const geoCfg = TRUST_GEO_CONFIG["our-specialists"]
+const jsonLd = buildPageGeoJsonLd(geoCfg)
+
 export default function OurSpecialistsPage() {
-  return <SpecialistsClient />
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <SpecialistsClient ssrBriefing={<PageGeoBriefing config={geoCfg} sectionId="specialists-briefing" />} />
+    </>
+  )
 }

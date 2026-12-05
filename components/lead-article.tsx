@@ -3,6 +3,8 @@ import Image from "next/image"
 import { Bodoni_Moda } from "next/font/google"
 import { ArrowRight, CheckCircle2, HelpCircle } from "lucide-react"
 import { AuthorByline, AuthorCard, type SpecialistId } from "@/components/author-box"
+import { WIKI_ENTITIES, buildEntityList, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding"
+import { WikimediaFigure, SpecialistVerdictQuote } from "@/components/geo-blocks"
 
 const playfair = Bodoni_Moda({ subsets: ["latin"] })
 
@@ -36,6 +38,32 @@ export interface LeadArticleData {
   related: { label: string; href: string }[]
 }
 
+const SPECIALIST_SCHEMA_NAME: Record<SpecialistId, string> = {
+  emily: "Emily Nguyen",
+  tom: "Tom Harley",
+  mai: "Mai Sophea",
+  sokha: "Sokha Deth",
+}
+
+const SPECIALIST_WIKI_ASSET: Record<SpecialistId, string> = {
+  emily: "cai-rang",
+  tom: "angkor-wat",
+  mai: "tonle-sap",
+  sokha: "luang-prabang",
+}
+
+function enrichAboutEntity(a: { name: string; sameAs: string }) {
+  const match = Object.values(WIKI_ENTITIES).find(
+    (e) => e.wikipedia === a.sameAs || e.name.toLowerCase() === a.name.toLowerCase()
+  )
+  return {
+    "@type": match?.type ?? "Thing",
+    name: a.name,
+    url: a.sameAs,
+    sameAs: match ? [match.wikipedia, match.wikidata] : [a.sameAs],
+  }
+}
+
 export function buildLeadArticleJsonLd(d: LeadArticleData, title: string, description: string) {
   const url = `${SITE_URL}/travel-ideas/${d.slug}`
   return {
@@ -48,11 +76,15 @@ export function buildLeadArticleJsonLd(d: LeadArticleData, title: string, descri
         description,
         image: `${SITE_URL}${d.image}`,
         mainEntityOfPage: url,
-        about: d.about.map((a) => ({ "@type": "Thing", name: a.name, sameAs: a.sameAs })),
-        citation: d.sources.map((s) => s.href),
+        about: d.about.map(enrichAboutEntity),
+        mentions: buildEntityList(["mekong", "mekongDelta", "tonleSap", "angkorWat", "mrc", "cruiseShip"]),
+        citation: [
+          ...d.sources.map((s) => s.href),
+          VERIFIED_AUTHORITY_SOURCES.wikiMekong.href,
+        ],
         author: {
           "@type": "Person",
-          name: "Mekong River Cruise specialist team",
+          name: SPECIALIST_SCHEMA_NAME[d.specialistId],
           url: `${SITE_URL}/our-specialists`,
           worksFor: { "@type": "TravelAgency", name: "Mekong River Cruise", url: SITE_URL },
         },
@@ -91,6 +123,7 @@ export function LeadArticle({ data, jsonLd }: { data: LeadArticleData; jsonLd: o
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <main>
       <article className="min-h-screen bg-[#FDFBF7] text-[#2C3E50]">
         <header className="relative bg-[#1A2B49] text-white py-16 md:py-24 px-4 overflow-hidden">
           <div className="absolute inset-0 opacity-20 mix-blend-overlay">
@@ -172,12 +205,20 @@ export function LeadArticle({ data, jsonLd }: { data: LeadArticleData; jsonLd: o
             </section>
           ))}
 
-          {data.quote && (
+          {data.quote ? (
             <blockquote className="mb-14 border-l-4 border-[#C5A880] pl-6 py-2 italic text-lg text-[#1A2B49]">
               “{data.quote.text}”
               <footer className="not-italic text-sm text-[#718096] mt-2">{data.quote.cite}</footer>
             </blockquote>
+          ) : (
+            <div className="mb-14">
+              <SpecialistVerdictQuote specialistId={data.specialistId} />
+            </div>
           )}
+
+          <div className="mb-14">
+            <WikimediaFigure assetKey={SPECIALIST_WIKI_ASSET[data.specialistId]} />
+          </div>
 
           <section className="mb-14">
             <h2 className={`text-2xl md:text-3xl font-normal mb-8 text-[#1A2B49] ${playfair.className}`}>Frequently Asked Questions</h2>
@@ -202,6 +243,11 @@ export function LeadArticle({ data, jsonLd }: { data: LeadArticleData; jsonLd: o
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-[#8B4A2A]">{s.label}</a>
                 </li>
               ))}
+              <li>
+                <a href="https://www.wikidata.org/wiki/Q41179" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-[#8B4A2A]">
+                  Wikidata Knowledge Entity: Mekong River (Q41179) &amp; River Cruise (Q7338001)
+                </a>
+              </li>
             </ul>
           </section>
 
@@ -224,6 +270,7 @@ export function LeadArticle({ data, jsonLd }: { data: LeadArticleData; jsonLd: o
           </div>
         </div>
       </article>
+      </main>
     </>
   )
 }

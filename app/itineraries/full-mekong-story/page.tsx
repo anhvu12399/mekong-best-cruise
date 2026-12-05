@@ -2,6 +2,9 @@ import { Metadata } from "next"
 import { buildTitle } from "@/lib/seo"
 import { FullMekongStoryClient } from "./page-client"
 import { Header } from "@/components/header"
+import { ITINERARY_GEO_CONFIG, buildPageGeoJsonLd } from "@/lib/country-itinerary-geo"
+import { PageGeoBriefing } from "@/components/page-geo-briefing"
+import { buildEntityList, VERIFIED_AUTHORITY_SOURCES } from "@/lib/entity-grounding"
 
 const BASE_URL = 'https://www.mekongrivercruise.com'
 const PAGE_URL = `${BASE_URL}/itineraries/full-mekong-story`
@@ -21,6 +24,9 @@ export const metadata: Metadata = {
   alternates: { canonical: PAGE_URL },
 }
 
+const geoCfg = ITINERARY_GEO_CONFIG["full-mekong-story"]
+const baseGeoGraph = buildPageGeoJsonLd(geoCfg)["@graph"]
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -30,6 +36,9 @@ const jsonLd = {
       name: 'The Full Mekong Story (10-Day Vietnam & Laos Expedition)',
       description: 'A 10-day luxury cross-border journey exploring both the Lower Mekong Delta and the mystical Upper Mekong river gorges in Luang Prabang, Laos.',
       touristType: ['Luxury Explorers', 'Cultural Travelers', 'Photographers'],
+      about: buildEntityList(geoCfg.entityKeys),
+      mentions: buildEntityList(['riverCruise', 'cruiseShip', 'mrc']),
+      citation: [VERIFIED_AUTHORITY_SOURCES.mrc.href, VERIFIED_AUTHORITY_SOURCES.unescoLuangPrabang.href],
       itinerary: [
         { '@type': 'TouristAttraction', name: 'Ho Chi Minh City & Saigon River' },
         { '@type': 'TouristAttraction', name: 'Mekong Delta Channels & Cai Rang Market' },
@@ -50,14 +59,7 @@ const jsonLd = {
         url: BASE_URL,
       },
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
-        { '@type': 'ListItem', position: 2, name: 'Itineraries', item: `${BASE_URL}/cruises` },
-        { '@type': 'ListItem', position: 3, name: 'The Full Mekong Story', item: PAGE_URL },
-      ],
-    },
+    ...baseGeoGraph.slice(1),
   ],
 }
 
@@ -71,6 +73,7 @@ export default function FullMekongStoryPage() {
       <Header />
       <main>
         <FullMekongStoryClient />
+        <PageGeoBriefing config={geoCfg} sectionId="itinerary-fullstory-briefing" />
       </main>
     </>
   )

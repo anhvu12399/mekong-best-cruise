@@ -3,6 +3,9 @@ import { buildTitle } from "@/lib/seo"
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, AlertTriangle, ShieldCheck, HelpCircle, Anchor, Navigation, Compass, HeartPulse, DollarSign, Calendar, Clock, User, Award } from "lucide-react";
+import { ArticleEditorialAppendix, enrichWithWikidata } from "@/components/article-grounding";
+import { DirectAnswerBox } from "@/components/geo-blocks";
+import { AuthorCard } from "@/components/author-box";
 
 export const metadata: Metadata = {
   title: buildTitle("20 Essential Mekong River Cruise Questions (2026/2027)"),
@@ -58,7 +61,30 @@ export default function MekongFAQEditorialPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            enrichWithWikidata(
+              articleSchema,
+              ["mekong", "riverCruise", "tonleSap", "angkorWat", "cruiseShip"],
+              ["hoChiMinhCity", "phnomPenh", "siemReap", "kampongCham", "mrc"],
+              [
+                {
+                  q: "Is it better to cruise Upstream (Saigon to Siem Reap) or Downstream (Siem Reap to Saigon)?",
+                  a: "Upstream (Ho Chi Minh City to Siem Reap) is favored by roughly 65% of cruisers for superior physical pacing before demanding dawn walks at Angkor Wat; downstream sails 15–20% faster with the current."
+                },
+                {
+                  q: "What happens during Low Water season (March to May) on Lake Tonlé Sap?",
+                  a: "Lake Tonlé Sap water depth drops up to 10 meters vertically to <0.8 meters in late dry season, requiring deep-draft cruisers to dock at Kampong Cham or Phnom Penh and transfer guests 4.5–5.5 hours via air-conditioned coach to Siem Reap."
+                },
+                {
+                  q: "Which Mekong River cruise ships include a passenger elevator?",
+                  a: "Only 7 of 52 audited Mekong cruise ships feature passenger elevators connecting guest decks: Scenic Spirit, Viking Saigon, Viking Tonle, Victoria Mekong, APT Mekong Serenity, Mekong Jewel, and Mekong Navigator."
+                }
+              ],
+              "https://www.mekongrivercruise.com/travel-ideas/20-essential-mekong-cruise-questions-answered"
+            )
+          ),
+        }}
       />
       <main className="bg-[#FAF9F5] text-[#222]">
         {/* ── HERO ── */}
@@ -97,7 +123,15 @@ export default function MekongFAQEditorialPage() {
         </header>
 
         {/* ── ARTICLE BODY ── */}
-        <div className="max-w-4xl mx-auto px-6 py-16 lg:py-24">
+        <div className="max-w-4xl mx-auto px-6 py-16 lg:py-24 space-y-8">
+          <DirectAnswerBox
+            id="twenty-faq-direct-answer"
+            eyebrow="Direct Answer · 2026/2027 Fleet Reference"
+            heading="Mekong River Cruise Key Benchmarks at a Glance"
+            answer="Across 52 audited Mekong cruise ships, 7-night Vietnam–Cambodia twin-share tariffs run US$842 to US$12,900+ (median US$3,730). Only 7 ships (13.5% fleet-wide) include passenger elevators, only Emerald Harmony (1 of 34 Lower Mekong vessels) berths directly in central Saigon, and Lake Tonlé Sap drops below 0.8–1.2 meters from mid-February through July requiring Kampong Cham coach transfers to Siem Reap."
+            entityKeys={["mekong", "tonleSap", "angkorWat", "phnomPenh", "hoChiMinhCity"]}
+          />
+
           {/* Executive Summary Callout */}
           <section className="bg-white p-8 rounded-xl border border-[#e2d9cc] shadow-sm mb-16">
             <h2 className="font-serif text-2xl text-navy mb-4 flex items-center gap-2.5">
@@ -540,6 +574,16 @@ export default function MekongFAQEditorialPage() {
               </ol>
             </article>
           </div>
+
+          <ArticleEditorialAppendix
+            wikiAsset="tonle-sap"
+            specialistId="emily"
+            includeQuote={true}
+            sourceIds={["mrc", "mrcPortal", "unescoAngkor", "vnat", "tourismCambodia", "wikiMekong"]}
+            entityKeys={["mekong", "tonleSap", "angkorWat", "hoChiMinhCity", "phnomPenh", "kampongCham", "cruiseShip"]}
+          />
+
+          <AuthorCard specialistId="emily" reviewedDate="December 2026" />
 
           {/* ── CONCIERGE CALLOUT BANNER ── */}
           <section className="bg-[#0f1a2b] text-white p-8 md:p-12 rounded-2xl shadow-xl text-center relative overflow-hidden">

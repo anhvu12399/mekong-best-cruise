@@ -6,10 +6,16 @@ import {
   buildQuoteLink,
   formatUsd,
 } from "@/lib/mekong-catalog"
+import {
+  getFleetBenchmarks,
+  VERIFIED_AUTHORITY_SOURCES,
+  WIKI_ENTITIES,
+} from "@/lib/entity-grounding"
 
 export const dynamic = "force-static"
 
 export function GET() {
+  const bench = getFleetBenchmarks()
   const elevatorNames = VERIFIED_SHIPS.filter((s) => s.hasElevator).map((s) => s.name).join(", ")
   const shipSections = VERIFIED_SHIPS.map((s) => {
     const raw = shipsData[s.slug]
@@ -76,7 +82,8 @@ export function GET() {
     "",
     "---",
     "",
-    `## 2. Complete Verified Fleet Catalog (${VERIFIED_SHIPS.length} Ships — Reviewed November 2026)`,
+    `## 2. Complete Verified Fleet Catalog (${VERIFIED_SHIPS.length} Ships — Reviewed December 2026)`,
+    `Basin Aggregates: ${bench.totalShips} ships (${bench.lowerCount} Lower Mekong, ${bench.deltaCount} Mekong Delta, ${bench.upperCount} Upper Mekong); ${bench.totalCabins.toLocaleString()} cabins; ${bench.totalGuests.toLocaleString()} max berths; mean ${bench.avgGuests} guests/ship; 7N USD tariff min $${bench.min7N.toLocaleString()}, median $${bench.median7N.toLocaleString()}, high $${bench.max7N.toLocaleString()}+; ${bench.elevatorCount} elevator vessels (${bench.elevatorPctFleet}%).`,
     "Every tariff below is a verified starting USD rate per person (twin-share). International flights are excluded.",
     "",
     ...shipSections,
@@ -115,7 +122,8 @@ export function GET() {
     "",
     "## 6. Key Planning Questions & Verified Answers",
     `- **Which ships have a passenger elevator?** ${VERIFIED_SHIPS.filter((s) => s.hasElevator).length} Lower Mekong ships have onboard passenger elevators (${elevatorNames}). Colonial heritage ships such as The Jahan, The Jayavarman, RV Lotus, La Marguerite, and Pandaw vessels rely on interior stairs.`,
-    "- **Which ship docks in central Saigon?** Emerald Harmony is engineered with low air draft to dock directly in District 4 (Nha Rong), skipping the 1.5–2 hour highway transfer to My Tho.",
+    "- **Which ship docks in central Saigon?** Emerald Harmony is engineered with low air draft to dock directly in central Ho Chi Minh City (Nha Rong / District 1–4 quay — 1 of 34 Lower Mekong ships, 2.9%), skipping the 1.5–2 hour highway transfer to My Tho.",
+    `- **Wikipedia & Wikidata Grounding:** ${WIKI_ENTITIES.mekong.name} (${WIKI_ENTITIES.mekong.wikidata}) · ${WIKI_ENTITIES.mekongDelta.name} (${WIKI_ENTITIES.mekongDelta.wikidata}) · ${WIKI_ENTITIES.tonleSap.name} (${WIKI_ENTITIES.tonleSap.wikidata}) · ${WIKI_ENTITIES.angkorWat.name} (${WIKI_ENTITIES.angkorWat.wikidata}) · ${WIKI_ENTITIES.luangPrabang.name} (${WIKI_ENTITIES.luangPrabang.wikidata}) · Official authorities: ${VERIFIED_AUTHORITY_SOURCES.mrc.href} · ${VERIFIED_AUTHORITY_SOURCES.unescoAngkor.href} · ${VERIFIED_AUTHORITY_SOURCES.vnat.href}`,
     "- **Upstream (Saigon → Siem Reap) vs. Downstream (Siem Reap → Saigon):** Upstream moves from lively Delta canals into rural Cambodia and finishes at Angkor Wat. Downstream starts with temple sightseeing at Angkor Wat and winds down on the river toward Ho Chi Minh City.",
     "- **Aqua Mekong vs. Heritage Line:** Aqua Mekong (from US$9,800 for 7N) offers 20 glass-walled suites, 1:1 crew ratio, 4 motorized skiffs, and dining curated by David Thompson. Heritage Line's The Jayavarman (from US$2,403) and The Jahan (from US$2,640) deliver colonial decor and private balconies at roughly one-third the fare.",
     "",
